@@ -8,6 +8,7 @@ idx=int(args[0]); seconds=float(args[1]); out=args[2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 s=bpy.context.scene
 s.render.engine='BLENDER_EEVEE'
+if hasattr(s, 'eevee') and hasattr(s.eevee, 'taa_render_samples'): s.eevee.taa_render_samples=12
 s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_percentage=100
 s.render.fps=24; s.frame_start=1; s.frame_end=max(2,round(seconds*24))
 s.render.image_settings.file_format='PNG'; s.render.filepath=out+'/frame_'
@@ -18,6 +19,11 @@ def mat(name,c,rough=.8):
  p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough
  return m
 sand=mat('sand',(.64,.40,.21)); road=mat('path',(.85,.61,.34)); stone=mat('limestone',(.78,.57,.37)); wood=mat('wood',(.19,.08,.035)); leaf=mat('olive',(.15,.29,.13)); skin=mat('skin',(.60,.32,.17)); hair=mat('hair',(.07,.035,.018)); grey=mat('gray beard',(.65,.60,.51)); eye=mat('eyes',(.035,.022,.015)); white=mat('linen',(.84,.76,.57)); teal=mat('teal wool',(.045,.25,.29)); rust=mat('ochre wool',(.47,.19,.045)); rag=mat('dusty linen',(.24,.23,.16)); gold=mat('gold',(.83,.51,.08),.3); pigmat=mat('pig',(.58,.30,.26))
+sclera=mat('warm ivory eyes',(.92,.87,.75),.5)
+iris=mat('warm brown iris',(.19,.085,.036),.4)
+cheek=mat('inner ear',(.38,.14,.09))
+lip=mat('natural lips',(.39,.15,.105))
+shadow=mat('mouth and nostrils',(.075,.028,.018))
 def objmat(o,m):
  o.data.materials.append(m);return o
 def ell(name,loc,scale,m,parent=None):
@@ -29,7 +35,7 @@ def ell(name,loc,scale,m,parent=None):
 def cube(name,loc,scale,m,bevel=.06):
  bpy.ops.mesh.primitive_cube_add(size=1,location=loc);o=bpy.context.object;o.name=name;o.dimensions=scale;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);objmat(o,m)
  if bevel:
-  mod=o.modifiers.new('soft edges','BEVEL');mod.width=bevel;mod.segments=3;o.modifiers.new('normals','WEIGHTED_NORMAL')
+  mod=o.modifiers.new('soft edges','BEVEL');mod.width=bevel;mod.segments=3
  return o
 def empty(name,loc,parent=None):
  o=bpy.data.objects.new(name,None);s.collection.objects.link(o);o.parent=parent;o.location=loc;return o
@@ -40,16 +46,41 @@ def person(name,x,y,robe,old=False):
  ell('belt',(0,0,1.04),(.38,.235,.065),wood,root)
  ell('neck',(0,0,1.67),(.105,.1,.13),skin,root)
  head=empty('head',(0,0,1.89),root)
- ell('face',(0,-.014,0),(.225,.19,.28),skin,head)
- ell('hair',(0,.045,.09),(.232,.18,.23),grey if old else hair,head)
- ell('forehead',(0,-.08,.045),(.201,.145,.21),skin,head)
+ # Faces face the camera along local -Y. Features sit outside the skin mesh.
+ complexion=skin
+ ell('face',(0,-.014,0),(.225,.19,.28),complexion,head)
+ ell('hair',(0,.065,.10),(.232,.17,.235),grey if old else hair,head)
+ ell('forehead',(0,-.065,.055),(.195,.135,.195),complexion,head)
+ ell('jaw',(0,-.018,-.115),(.175,.163,.145),complexion,head)
  for side in [-1,1]:
-  ell('ear',(side*.22,0,-.02),(.045,.04,.075),skin,head)
-  ell('eye',(side*.082,-.172,.01),(.035,.019,.025),eye,head)
-  b=ell('brow',(side*.082,-.17,.055),(.055,.018,.013),grey if old else hair,head)
- ell('nose',(0,-.195,-.043),(.042,.04,.055),skin,head)
- ell('beard',(0,-.07,-.16),(.15,.14,.13),grey if old else hair,head)
- ell('mouth',(0,-.195,-.12),(.054,.012,.012),wood,head)
+  ell('ear',(side*.22,-.004,-.018),(.046,.042,.075),complexion,head)
+  ell('inner ear',(side*.242,-.025,-.018),(.017,.018,.039),cheek,head)
+  ell('cheek',(side*.127,-.166,-.071),(.083,.052,.063),complexion,head)
+  # White sclera, dark iris, pupil and catchlight are separate geometry.
+  ell('eye socket',(side*.082,-.201,.029),(.055,.028,.039),complexion,head)
+  ell('eye white',(side*.082,-.222,.027),(.046,.024,.028),sclera,head)
+  ell('iris',(side*.082,-.245,.027),(.022,.008,.022),iris,head)
+  ell('pupil',(side*.082,-.252,.027),(.012,.004,.014),eye,head)
+  ell('catchlight',(side*.082-.007,-.256,.035),(.006,.002,.006),sclera,head)
+  ell('upper lid',(side*.082,-.221,.052),(.048,.014,.009),complexion,head)
+  b=ell('brow',(side*.082,-.218,.083),(.053,.016,.013),grey if old else hair,head)
+  b.rotation_euler.y=side*.08
+  if old:
+   ell('temple hair',(side*.181,.006,.087),(.048,.095,.13),grey,head)
+ ell('nose bridge',(0,-.195,.005),(.034,.046,.077),complexion,head)
+ ell('nose tip',(0,-.232,-.050),(.047,.043,.035),complexion,head)
+ for side in [-1,1]:
+  ell('nostril',(side*.023,-.253,-.067),(.013,.005,.007),shadow,head)
+ if old:
+  ell('beard',(0,-.064,-.181),(.171,.150,.153),grey,head)
+  for side in [-1,1]:ell('moustache',(side*.047,-.195,-.092),(.060,.027,.026),grey,head)
+ else:
+  ell('short beard',(0,-.040,-.195),(.145,.133,.089),hair,head)
+ # A visible lip line in front of the beard and skin.
+ ell('lower lip',(0,-.220,-.137),(.060,.018,.014),lip,head)
+ ell('mouth',(0,-.237,-.124),(.055,.009,.009),shadow,head)
+ for side in [-1,1]:
+  ell('mouth corner',(side*.053,-.228,-.124),(.012,.009,.012),lip,head)
  arms=[];legs=[]
  for side in [-1,1]:
   a=empty('shoulder',(side*.34,0,1.52),root);ell('sleeve',(0,0,-.20),(.125,.13,.25),robe,a)
@@ -59,6 +90,19 @@ def person(name,x,y,robe,old=False):
  return root,head,arms,legs
 def pose(p,frame,loc,yaw=0,walk=0,phase=0,reach=0,bow=0):
  root,head,arms,legs=p;root.location=loc;root.rotation_euler.z=yaw;head.rotation_euler.x=bow
+ # Eyebrows and mouth tell the emotional arc without exaggerated faces.
+ sorrow=0.75 if idx in (2,3,4) and root.name=='son' else 0.0
+ relief=0.65 if idx in (5,6,7) else 0.0
+ for feature in head.children:
+  if feature.name.startswith('brow'):
+   side=1 if feature.location.x>0 else -1
+   feature.rotation_euler.y=side*(.08+.26*sorrow-.12*relief)
+   feature.location.z=.083+.012*sorrow+.006*sin(phase)
+   feature.keyframe_insert('rotation_euler',frame=frame)
+   feature.keyframe_insert('location',frame=frame)
+  elif feature.name.startswith('mouth') and not feature.name.startswith('mouth corner'):
+   feature.scale.z=.009*(1+.7*relief)
+   feature.keyframe_insert('scale',frame=frame)
  for j,(a,e) in enumerate(arms):
   side=(-1,1)[j];a.rotation_euler=(walk*.5*sin(phase+pi*j)-reach*.95,side*(-.12-reach*.55),0);e.rotation_euler.x=-.12-reach*.38
   for o in (a,e):o.keyframe_insert('rotation_euler',frame=frame)
@@ -128,7 +172,7 @@ for frame in range(1,s.frame_end+2,3):
  else:
   pose(father,frame,(-.34,.12,0),1.05,reach=.9,bow=.08)
   pose(son,frame,(.34,-.08,0),-1.05,reach=.9,bow=.12)
- distance=(7.2-.65*e) if idx not in (6,7) else (5.8+.4*e if idx==7 else 6.2-.7*e)
+ distance=(6.25-.48*e) if idx in (2,4) else ((7.2-.65*e) if idx not in (6,7) else (5.25+.25*e if idx==7 else 5.8-.6*e))
  cam.location=(1.0-.75*e,-distance,2.7+.18*e);cam.rotation_euler=(Vector((0,.2,1.15))-cam.location).to_track_quat('-Z','Y').to_euler();cam.keyframe_insert('location',frame=frame);cam.keyframe_insert('rotation_euler',frame=frame)
 os.makedirs(out,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out+'/scene.blend'))
