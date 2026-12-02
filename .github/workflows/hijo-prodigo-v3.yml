@@ -7,18 +7,19 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: hijo-prodigo-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 3
       matrix:
-        shot: [0, 1, 2, 3, 4, 5, 6, 7]
+        shot: [2, 4, 6]
     env:
       LIBGL_ALWAYS_SOFTWARE: '1'
     steps:
@@ -38,6 +39,17 @@ jobs:
           base=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium
           curl --fail --location --retry 3 "$base/es_ES-davefx-medium.onnx" -o models/es_ES-davefx-medium.onnx
           curl --fail --location --retry 3 "$base/es_ES-davefx-medium.onnx.json" -o models/es_ES-davefx-medium.onnx.json
+      - name: Optimize EEVEE sampling for software renderer
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p=Path('media/hijo-prodigo/render_blender.py')
+          s=p.read_text()
+          marker="s.render.engine='BLENDER_EEVEE'"
+          assert marker in s
+          s=s.replace(marker,marker+"\nif hasattr(s, 'eevee') and hasattr(s.eevee, 'taa_render_samples'): s.eevee.taa_render_samples=16")
+          p.write_text(s)
+          PY
       - name: Render shot with neural narration
         run: python media/hijo-prodigo/produce.py ${{ matrix.shot }} models/es_ES-davefx-medium.onnx
       - uses: actions/upload-artifact@v4
@@ -55,6 +67,13 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
+      - name: Recover five completed shots from original run
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46816408567
+          pattern: shot-*
+          path: shots
       - uses: actions/download-artifact@v4
         with:
           pattern: shot-*
