@@ -1,0 +1,124 @@
+name: Hijo prodigo - Blender V5 - anime
+on:
+  pull_request:
+    paths:
+      - 'media/hijo-prodigo/**'
+      - '.github/workflows/hijo-prodigo-v3.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: hijo-prodigo-v5-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        include:
+          - {shot: 0, source: 46816408567}
+          - {shot: 1, source: 46816408567}
+          - {shot: 2, source: 46831002262}
+          - {shot: 3, source: 46816408567}
+          - {shot: 4, source: 46831002262}
+          - {shot: 5, source: 46816408567}
+          - {shot: 6, source: 46831002262}
+          - {shot: 7, source: 46816408567}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      SHOT: ${{ matrix.shot }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ matrix.source }}
+          name: shot-${{ matrix.shot }}
+          path: original
+      - name: Install Blender
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri fonts-dejavu-core
+          command -v ffmpeg || sudo apt-get install -y ffmpeg
+      - name: Render anime materials and revised characters; retain original narration and subtitles
+        run: |
+          mkdir -p build
+          python - <<'PY'
+          import os, pathlib, subprocess as sp
+          i=int(os.environ['SHOT'])
+          p=next(pathlib.Path('original').rglob('shot.mp4'))
+          cap=next(pathlib.Path('original').rglob('captions.srt'))
+          frames=int(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=nb_frames','-of','default=nw=1:nk=1',str(p)]))
+          out=pathlib.Path('build')/f'shot-{i:02d}'
+          out.mkdir(parents=True,exist_ok=True)
+          sp.run(['xvfb-run','-a','blender','-b','-t','4','--python-exit-code','1','--python','media/hijo-prodigo/render_blender.py','--',str(i),str(frames/24),str(out)],check=True)
+          assert len(list(out.glob('frame_*.png')))==frames
+          style='FontName=DejaVu Sans,FontSize=18,Bold=1,Outline=2,Shadow=0,Alignment=2,MarginV=42,MarginL=14,MarginR=14'
+          sp.run(['ffmpeg','-y','-v','error','-framerate','24','-i',str(out/'frame_%04d.png'),'-i',str(p),'-map','0:v','-map','1:a','-vf',f"subtitles={cap}:force_style='{style}'",'-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','copy',str(out/'shot.mp4')],check=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v5-shot-${{ matrix.shot }}
+          path: |
+            build/shot-*/shot.mp4
+            build/shot-*/scene.blend
+          retention-days: 7
+          if-no-files-found: error
+  montage:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v5-shot-*
+          path: shots
+      - name: Assemble film, original-style score and church outro
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          mkdir -p final
+          python - <<'PY'
+          from pathlib import Path
+          import subprocess as sp
+          import math,wave,struct,base64
+          def run(*a):sp.run(list(a),check=True)
+          shots=sorted(Path('shots').rglob('shot.mp4'))
+          assert len(shots)==8,shots
+          Path('list.txt').write_text(''.join("file '"+str(p.resolve())+"'\n" for p in shots))
+          run('ffmpeg','-y','-f','concat','-safe','0','-i','list.txt','-c','copy','joined.mp4')
+          d=float(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','default=nw=1:nk=1','joined.mp4']))
+          sr=22050
+          chords=[(130.81,164.81,196,261.63),(110,130.81,164.81,220),(87.31,130.81,174.61,261.63),(98,146.83,196,246.94)]
+          samples=[0.0]*round(d*sr)
+          for k in range(int(d/.65)):
+            start=round(k*.65*sr);f=chords[(k//8)%4][[0,2,1,3,2,1,3,2][k%8]]
+            for j in range(min(round(sr*2),len(samples)-start)):
+              t=j/sr;env=(1-math.exp(-t*45))*math.exp(-t*2.2)
+              samples[start+j]+=.09*env*(math.sin(2*math.pi*f*t)+.15*math.sin(4*math.pi*f*t))
+          with wave.open('music.wav','wb') as w:
+            w.setparams((1,2,sr,0,'NONE','not compressed'))
+            w.writeframes(b''.join(struct.pack('<h',int(max(-1,min(1,v))*32767)) for v in samples))
+          run('ffmpeg','-y','-i','joined.mp4','-i','music.wav','-filter_complex','[0:a]volume=1.1[a];[1:a]volume=0.55[b];[a][b]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[aout]','-map','0:v','-map','[aout]','-c:v','copy','-c:a','aac','-b:a','192k','story.mp4')
+          Path('logo.png').write_bytes(base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAPEAAABkAQAAAAB/G+tUAAACkUlEQVR42u2WsW7VMBSGP/tGJGLoDRIDEkjJwAN0ZIFm5DH6CJ0R4roVQ0eeAPEWLAj5dmJrR8Rk0Q6wpVIHV3JzGJy09/bGKQMLUi0lV7q/j/2f//w+DtyP/2GUif/1HXH3+N/g5R24p57EA2Amd9lWU/HKMIlfwcPJNNz2k3FgNkx4fDalzzdeTOqXsZfG5yJHyqXxPfitbZq8iJwKizYRr4CPktZf3yH+TMQvxIlLxGfsF/AsGZ8LqEAyPv6qZPy8g5kokXZK37iTmHG84ABaoNnEy44IJEpQBajkVISZbCTRr1/LeySRXx2g4TsHXI3KvOPhOFQCqNT6J7RA1TGCNx4MyGgCA7/By7Y/Lrf1D2XXiwhs7a7iZtC9oOib6c15H2I8gEQjPX+6sX9DHXo1/fzHGj91TbvseqbNpj/aJjIA6AZX3OAGoA4IDSW0Q1XRaHY8QG5umLr19R8AsHvDwK7np/ZxUJLVYM4JdsmQz1p/nNkALSxX+Uce1lI4+HXbghoxoOEE38InAC8uF+tH3AxK7KIVtyPS5iJ2rD+bc1wzlF1v+MH2BmjDVH9fJvu/4idHWKKbU/EKx8EInmGGd9XhVvGtYcc4JxZpBX8EUEisjmYJrOW/csUUMhRVo454Te/OyOBQYl0zQLP1cvbZLHz05grTw35+1c2P7aWHd1SBKuQy76qQS9XlAppaY5cCdLTRo731hvpSwiUAF4G651FINIYG+KDx8Ja3/VXYm6sQ0LwCjAZQb+IpqVfm6Jh4PKLeX5ur7OKjMUid0aLiXr6miTFZDWhm7XXn0kDRBDy5DdHNGlOor5w5yMlaTG6iSD66WQPugi9Rdtf3Kgcng5s37ipTmVy6+0/SfzL+AGj3+NzlL+y1AAAAAElFTkSuQmCC'))
+          Path('thursday.txt').write_text('Jueves · 20:00 hs')
+          Path('sunday.txt').write_text('Domingos · 19:00 hs')
+          reg='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+          bold='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+          filters=f"[1:v]scale=550:-1:flags=lanczos[logo];[0:v][logo]overlay=(W-w)/2:355,drawtext=fontfile={reg}:text=Reuniones:fontsize=37:fontcolor=white:x=(w-tw)/2:y=675,drawtext=fontfile={bold}:textfile=thursday.txt:fontsize=39:fontcolor=white:x=(w-tw)/2:y=750,drawtext=fontfile={bold}:textfile=sunday.txt:fontsize=39:fontcolor=white:x=(w-tw)/2:y=818"
+          run('ffmpeg','-y','-f','lavfi','-i','color=black:s=720x1280:r=24','-i','logo.png','-filter_complex',filters,'-frames:v','1','-threads','1','card.png')
+          fade=max(0,d-1.3)
+          vf=f"[0:v]fps=24,fade=t=out:st={fade}:d=1.25,setpts=PTS-STARTPTS[v0];[0:a]aresample=48000,afade=t=out:st={max(0,d-1.5)}:d=1.5,asetpts=PTS-STARTPTS[a0];[1:v]fps=24,format=yuv420p,setsar=1,trim=duration=6,fade=t=in:st=0.25:d=0.95,fade=t=out:st=5.25:d=0.75,setpts=PTS-STARTPTS[v1];[2:a]atrim=duration=6,asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
+          run('ffmpeg','-y','-i','story.mp4','-loop','1','-framerate','24','-i','card.png','-f','lavfi','-t','6','-i','anullsrc=r=48000:cl=stereo','-filter_complex',vf,'-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','final/El_hijo_prodigo_V5.mp4')
+          PY
+          ffprobe -v error -show_streams -show_format -of json final/El_hijo_prodigo_V5.mp4 > final/verification.json
+          ffmpeg -v error -i final/El_hijo_prodigo_V5.mp4 -f null -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: El-hijo-prodigo-V5
+          path: final/
+          retention-days: 7
+          if-no-files-found: error
