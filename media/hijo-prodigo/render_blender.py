@@ -13,12 +13,60 @@ s.render.resolution_x=720; s.render.resolution_y=1280; s.render.resolution_perce
 s.render.fps=24; s.frame_start=1; s.frame_end=max(2,round(seconds*24))
 s.render.image_settings.file_format='PNG'; s.render.filepath=out+'/frame_'
 s.world=bpy.data.worlds.new('Desert sky'); s.world.color=(.3,.25,.2)
-s.view_settings.view_transform='AgX'
+s.view_settings.view_transform='Standard'
+# Use the vendored MIT normal-based cel shader when compatible. The fallback
+# implements a small, original Eevee toon shader for older Blender runners.
+import importlib.util
+toon_group=None
+try:
+ vendor=os.path.join(os.path.dirname(os.path.abspath(__file__)),'vendor','anime-cel-render')
+ spec=importlib.util.spec_from_file_location('vendored_cel',os.path.join(vendor,'build_toon.py'))
+ mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+ toon_group=mod.build_group(mod.load_spec(os.path.join(vendor,'cel_toon_spec.json')))
+ if not isinstance(toon_group,bpy.types.NodeTree):
+  toon_group=bpy.data.node_groups.get(mod.DEFAULT_GROUP_NAME)
+ if toon_group is None:raise RuntimeError('missing toon group')
+ print('V5_VENDOR_GROUP_READY',flush=True)
+except Exception as err:
+ print('V5_VENDOR_INCOMPATIBLE:',repr(err),flush=True);toon_group=None
+s.world.use_nodes=True
+wn=s.world.node_tree.nodes.get('Background')
+wn.inputs['Color'].default_value=((.52,.69,.78,1) if idx in (2,3) else (.48,.72,.87,1))
+wn.inputs['Strength'].default_value=0.8
+
 def mat(name,c,rough=.8):
  m=bpy.data.materials.new(name);m.diffuse_color=(*c,1);m.use_nodes=True
- p=m.node_tree.nodes.get('Principled BSDF');p.inputs['Base Color'].default_value=(*c,1);p.inputs['Roughness'].default_value=rough
+ nt=m.node_tree;nt.nodes.clear();n=nt.nodes;l=nt.links
+ out=n.new('ShaderNodeOutputMaterial')
+ # Art-directed palette: cool shadows, warm paper-like highlights.
+ if toon_group is not None and name in ('skin','teal wool','ochre wool','dusty linen','linen','wood','hair','gray beard'):
+  try:
+   g=n.new('ShaderNodeGroup');g.node_tree=toon_group
+   g.inputs['MColor'].default_value=(*c,1)
+   if g.inputs.get('Alpha'):g.inputs['Alpha'].default_value=1
+   if g.inputs.get('Base Alpha'):g.inputs['Base Alpha'].default_value=1
+   l.new(g.outputs['MOutput'],out.inputs['Surface'])
+   return m
+  except Exception as err:
+   print('V5_MATERIAL_FALLBACK',name,repr(err));nt.nodes.clear();out=n.new('ShaderNodeOutputMaterial')
+ dif=n.new('ShaderNodeBsdfDiffuse');dif.inputs['Color'].default_value=(.8,.8,.8,1)
+ rgb=n.new('ShaderNodeShaderToRGB');l.new(dif.outputs[0],rgb.inputs[0])
+ ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='CONSTANT'
+ # Three painted color bands. Keep faces luminous enough for small-screen viewing.
+ dark=tuple(max(.0,min(1,v*k+off)) for v,k,off in zip(c,(.60,.70,.88),(.018,.028,.055)))
+ mid=tuple(max(.0,min(1,v*.95+.018)) for v in c)
+ high=tuple(min(1,v*1.20+.08) for v in c)
+ r=ramp.color_ramp;r.elements[0].position=0.0;r.elements[0].color=(*dark,1)
+ r.elements[1].position=.57;r.elements[1].color=(*high,1)
+ r.elements.new(.29).color=(*mid,1)
+ l.new(rgb.outputs['Color'],ramp.inputs['Fac'])
+ em=n.new('ShaderNodeEmission');l.new(ramp.outputs['Color'],em.inputs['Color']);l.new(em.outputs[0],out.inputs['Surface'])
  return m
-sand=mat('sand',(.64,.40,.21)); road=mat('path',(.85,.61,.34)); stone=mat('limestone',(.78,.57,.37)); wood=mat('wood',(.19,.08,.035)); leaf=mat('olive',(.15,.29,.13)); skin=mat('skin',(.60,.32,.17)); hair=mat('hair',(.07,.035,.018)); grey=mat('gray beard',(.65,.60,.51)); eye=mat('eyes',(.035,.022,.015)); white=mat('linen',(.84,.76,.57)); teal=mat('teal wool',(.045,.25,.29)); rust=mat('ochre wool',(.47,.19,.045)); rag=mat('dusty linen',(.24,.23,.16)); gold=mat('gold',(.83,.51,.08),.3); pigmat=mat('pig',(.58,.30,.26))
+sand=mat('sand',(.34,.40,.16) if idx!=3 else (.29,.26,.18)); road=mat('path',(.78,.59,.37)); stone=mat('limestone',(.87,.70,.47)); wood=mat('wood',(.25,.13,.075)); leaf=mat('olive',(.18,.35,.12)); skin=mat('skin',(.73,.43,.25)); hair=mat('hair',(.10,.055,.038)); grey=mat('gray beard',(.69,.66,.58)); eye=mat('eyes',(.025,.018,.014)); white=mat('linen',(.86,.79,.62)); teal=mat('teal wool',(.11,.34,.39)); rust=mat('ochre wool',(.60,.28,.12)); rag=mat('dusty linen',(.35,.33,.23)); gold=mat('gold',(.86,.54,.14),.3); pigmat=mat('pig',(.65,.38,.32))
+hill_far=mat('distant blue hills',(.24,.40,.45));hill_near=mat('sage hills',(.27,.40,.25))
+grass_a=mat('grass olive',(.30,.46,.16));grass_b=mat('grass golden',(.58,.58,.22))
+roofmat=mat('terracotta roof',(.54,.24,.13));cloudmat=mat('clouds',(.88,.91,.88))
+
 sclera=mat('warm ivory eyes',(.92,.87,.75),.5)
 iris=mat('warm brown iris',(.19,.085,.036),.4)
 cheek=mat('inner ear',(.38,.14,.09))
@@ -39,17 +87,42 @@ def cube(name,loc,scale,m,bevel=.06):
  return o
 def empty(name,loc,parent=None):
  o=bpy.data.objects.new(name,None);s.collection.objects.link(o);o.parent=parent;o.location=loc;return o
+def tunic(parent,material):
+ # Single tapered garment, rather than two stacked ellipsoids.
+ rings=[(.43,.33,.22),(.51,.34,.22),(.83,.28,.18),(1.08,.23,.16),(1.36,.29,.18),(1.52,.32,.17),(1.59,.16,.12)]
+ verts=[];faces=[];N=40
+ for z,rx,ry in rings:
+  for k in range(N):
+   a=2*pi*k/N;fold=1+.045*sin(7*a)+.025*sin(11*a)
+   verts.append((rx*fold*math.cos(a),ry*fold*math.sin(a),z))
+ for j in range(len(rings)-1):
+  for k in range(N):faces.append((j*N+k,j*N+(k+1)%N,(j+1)*N+(k+1)%N,(j+1)*N+k))
+ faces.extend([tuple(range(N-1,-1,-1)),tuple((len(rings)-1)*N+k for k in range(N))])
+ me=bpy.data.meshes.new('woven robe');me.from_pydata(verts,[],faces);me.update()
+ o=bpy.data.objects.new('tunic with folds',me);s.collection.objects.link(o);o.parent=parent;objmat(o,material)
+ for p in me.polygons:p.use_smooth=True
+ sub=o.modifiers.new('soft textile folds','SUBSURF');sub.levels=1;sub.render_levels=1
+ return o
 def person(name,x,y,robe,old=False):
  root=empty(name,(x,y,0))
- body=ell('robe',(0,0,1.12),(.38,.23,.66),robe,root)
- ell('hem',(0,0,.68),(.34,.25,.34),robe,root)
- ell('belt',(0,0,1.04),(.38,.235,.065),wood,root)
+ body=tunic(root,robe)
+ ell('belt',(0,0,1.08),(.255,.184,.045),wood,root)
+ # Layered mantle creates a more recognizable period silhouette.
+ for side in [-1,1]:
+  sh=ell('mantle fold',(side*.20,-.066,1.43),(.15,.14,.22),white if old else robe,root)
+  sh.rotation_euler.y=side*.28
  ell('neck',(0,0,1.67),(.105,.1,.13),skin,root)
  head=empty('head',(0,0,1.89),root)
  # Faces face the camera along local -Y. Features sit outside the skin mesh.
  complexion=skin
  ell('face',(0,-.014,0),(.225,.19,.28),complexion,head)
- ell('hair',(0,.065,.10),(.232,.17,.235),grey if old else hair,head)
+ ell('hair',(0,.055,.12),(.232,.18,.20),grey if old else hair,head)
+ # Sculpted swept locks, avoiding the helmet-like silhouette.
+ for k in range(7):
+  a=(k-3)*.055
+  lock=ell('swept hair lock',(a,-.105,.185-.19*abs(a)),(.065,.085,.10),grey if old else hair,head)
+  lock.rotation_euler.y=-.38+.16*k
+
  ell('forehead',(0,-.065,.055),(.195,.135,.195),complexion,head)
  ell('jaw',(0,-.018,-.115),(.175,.163,.145),complexion,head)
  for side in [-1,1]:
@@ -58,8 +131,8 @@ def person(name,x,y,robe,old=False):
   ell('cheek',(side*.127,-.166,-.071),(.083,.052,.063),complexion,head)
   # White sclera, dark iris, pupil and catchlight are separate geometry.
   ell('eye socket',(side*.082,-.201,.029),(.055,.028,.039),complexion,head)
-  ell('eye white',(side*.082,-.222,.027),(.046,.024,.028),sclera,head)
-  ell('iris',(side*.082,-.245,.027),(.022,.008,.022),iris,head)
+  ell('eye white',(side*.082,-.222,.027),(.052,.024,.034),sclera,head)
+  ell('iris',(side*.082,-.245,.027),(.026,.008,.028),iris,head)
   ell('pupil',(side*.082,-.252,.027),(.012,.004,.014),eye,head)
   ell('catchlight',(side*.082-.007,-.256,.035),(.006,.002,.006),sclera,head)
   ell('upper lid',(side*.082,-.221,.052),(.048,.014,.009),complexion,head)
@@ -111,7 +184,14 @@ def pose(p,frame,loc,yaw=0,walk=0,phase=0,reach=0,bow=0):
  root.keyframe_insert('location',frame=frame);root.keyframe_insert('rotation_euler',frame=frame);head.keyframe_insert('rotation_euler',frame=frame)
 def house():
  cube('house',(0,4,1.1),(5,2.2,2.2),stone)
- cube('roof',(0,4,2.3),(5.4,2.5,.28),wood)
+ cube('roof',(0,4,2.3),(5.4,2.5,.22),roofmat)
+ for k in range(13):
+  cube('roof tile',(k*.40-2.4,2.80,2.36),(.35,.27,.10),roofmat,.035)
+ for j in range(4):
+  for k in range(10):
+   x=k*.49-2.2+(j%2)*.12
+   if abs(x)>.66 and abs(x-1.7)>.39 and abs(x+1.7)>.39:
+    cube('stone course',(x,2.886,.25+j*.43),(.44,.075,.37),stone,.025)
  cube('door',(0,2.84,.88),(.94,.14,1.76),wood)
  for x in [-1.7,1.7]:cube('window',(x,2.83,1.48),(.65,.1,.65),wood)
  for x in [-2.5,2.5]:
@@ -126,9 +206,28 @@ def pig(x,y):
  return p
 cube('ground',(0,0,-.16),(100,100,.3),sand);cube('road',(0,0,.003),(2.3,30,.018),road,.005)
 rng=Random(15)
-for i in range(16):
- x=rng.uniform(-18,18);y=rng.uniform(10,20)
- ell('distant hill',(x,y,-.9),(rng.uniform(3,7),4,rng.uniform(1.7,3.6)),sand)
+for i in range(18):
+ x=rng.uniform(-21,21);y=rng.uniform(12,24)
+ ell('distant hill',(x,y,-.9),(rng.uniform(3,7),4,rng.uniform(2.0,4.7)),hill_far if i%2 else hill_near)
+# Batched hand-painted grass clumps: one mesh, no per-blade objects.
+verts=[];faces=[]
+for i in range(650 if idx!=3 else 150):
+ x=rng.choice([-1,1])*rng.uniform(1.22,9);y=rng.uniform(-3,12)
+ for j in range(3):
+  dx=rng.uniform(-.10,.10);z=rng.uniform(.08,.29);k=len(verts)
+  verts.extend([(x+dx-.022,y,0),(x+dx+.022,y,0),(x+dx+rng.uniform(-.08,.08),y+.015,z)])
+  faces.append((k,k+1,k+2))
+me=bpy.data.meshes.new('brush grass');me.from_pydata(verts,[],faces);me.update()
+o=bpy.data.objects.new('meadow brush strokes',me);s.collection.objects.link(o);objmat(o,grass_a);o.data.materials.append(grass_b)
+for p in me.polygons:p.material_index=int(rng.random()>.79)
+# Layered shrubs frame the path and give foreground/midground depth.
+for i in range(32):
+ x=rng.choice([-1,1])*rng.uniform(1.7,7);y=rng.uniform(-1.0,9)
+ ell('wild shrub',(x,y,.14),(rng.uniform(.16,.42),.25,rng.uniform(.15,.35)),leaf if i%3 else grass_b)
+for i in range(9):
+ x=rng.uniform(-14,14);y=25;z=rng.uniform(5,8)
+ ell('painted cloud',(x,y,z),(rng.uniform(1.4,2.8),.5,rng.uniform(.22,.55)),cloudmat)
+
 for i in range(28):
  x=rng.choice([-1,1])*rng.uniform(1.4,7);y=rng.uniform(-4,8);ell('pebble',(x,y,.045),(.13,.10,.055),stone)
 if idx in (0,1,5,6,7):house();tree(-3,3);tree(3.4,4)
@@ -174,6 +273,25 @@ for frame in range(1,s.frame_end+2,3):
   pose(son,frame,(.34,-.08,0),-1.05,reach=.9,bow=.12)
  distance=(6.25-.48*e) if idx in (2,4) else ((7.2-.65*e) if idx not in (6,7) else (5.25+.25*e if idx==7 else 5.8-.6*e))
  cam.location=(1.0-.75*e,-distance,2.7+.18*e);cam.rotation_euler=(Vector((0,.2,1.15))-cam.location).to_track_quat('-Z','Y').to_euler();cam.keyframe_insert('location',frame=frame);cam.keyframe_insert('rotation_euler',frame=frame)
+# Fine contours distinguish faces and garments without outlining each grass blade.
+try:
+ s.render.use_freestyle=True
+ s.render.line_thickness=.75
+ vl=bpy.context.view_layer
+ ls=vl.freestyle_settings.linesets[0]
+ ls.linestyle.color=(.15,.095,.075);ls.linestyle.thickness=.8
+ ls.select_by_collection=True
+ coll=bpy.data.collections.new('V5 ink characters');s.collection.children.link(coll)
+ for o in list(bpy.data.objects):
+  if o.type!='MESH':continue
+  parent=o.parent
+  while parent and parent.parent:parent=parent.parent
+  if parent and parent.name in ('father','son','brother','pig'):
+   if o.name.startswith(('iris','pupil','catchlight','nostril','upper lid','brow','mouth','lower lip','inner ear')):continue
+   coll.objects.link(o)
+ ls.collection=coll
+except Exception as err:
+ print('V5_CONTOUR_OPTIONAL:',repr(err));s.render.use_freestyle=False
 os.makedirs(out,exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out+'/scene.blend'))
 bpy.ops.render.render(animation=True)

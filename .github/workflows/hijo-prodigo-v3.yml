@@ -1,4 +1,4 @@
-name: Hijo prodigo - Blender V4
+name: Hijo prodigo - Blender V5 - anime
 on:
   pull_request:
     paths:
@@ -9,12 +9,12 @@ permissions:
   contents: read
   actions: read
 concurrency:
-  group: hijo-prodigo-v4-${{ github.ref }}
+  group: hijo-prodigo-v5-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   render:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -44,7 +44,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri fonts-dejavu-core
           command -v ffmpeg || sudo apt-get install -y ffmpeg
-      - name: Render revised faces; retain exact original narration and subtitles
+      - name: Render anime materials and revised characters; retain original narration and subtitles
         run: |
           mkdir -p build
           python - <<'PY'
@@ -62,7 +62,7 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: v4-shot-${{ matrix.shot }}
+          name: v5-shot-${{ matrix.shot }}
           path: |
             build/shot-*/shot.mp4
             build/shot-*/scene.blend
@@ -75,7 +75,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          pattern: v4-shot-*
+          pattern: v5-shot-*
           path: shots
       - name: Assemble film, original-style score and church outro
         run: |
@@ -112,13 +112,13 @@ jobs:
           run('ffmpeg','-y','-f','lavfi','-i','color=black:s=720x1280:r=24','-i','logo.png','-filter_complex',filters,'-frames:v','1','-threads','1','card.png')
           fade=max(0,d-1.3)
           vf=f"[0:v]fps=24,fade=t=out:st={fade}:d=1.25,setpts=PTS-STARTPTS[v0];[0:a]aresample=48000,afade=t=out:st={max(0,d-1.5)}:d=1.5,asetpts=PTS-STARTPTS[a0];[1:v]fps=24,format=yuv420p,setsar=1,trim=duration=6,fade=t=in:st=0.25:d=0.95,fade=t=out:st=5.25:d=0.75,setpts=PTS-STARTPTS[v1];[2:a]atrim=duration=6,asetpts=PTS-STARTPTS[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]"
-          run('ffmpeg','-y','-i','story.mp4','-loop','1','-framerate','24','-i','card.png','-f','lavfi','-t','6','-i','anullsrc=r=48000:cl=stereo','-filter_complex',vf,'-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','final/El_hijo_prodigo_V4.mp4')
+          run('ffmpeg','-y','-i','story.mp4','-loop','1','-framerate','24','-i','card.png','-f','lavfi','-t','6','-i','anullsrc=r=48000:cl=stereo','-filter_complex',vf,'-map','[v]','-map','[a]','-c:v','libx264','-preset','fast','-crf','20','-pix_fmt','yuv420p','-c:a','aac','-b:a','192k','-movflags','+faststart','final/El_hijo_prodigo_V5.mp4')
           PY
-          ffprobe -v error -show_streams -show_format -of json final/El_hijo_prodigo_V4.mp4 > final/verification.json
-          ffmpeg -v error -i final/El_hijo_prodigo_V4.mp4 -f null -
+          ffprobe -v error -show_streams -show_format -of json final/El_hijo_prodigo_V5.mp4 > final/verification.json
+          ffmpeg -v error -i final/El_hijo_prodigo_V5.mp4 -f null -
       - uses: actions/upload-artifact@v4
         with:
-          name: El-hijo-prodigo-V4
+          name: El-hijo-prodigo-V5
           path: final/
           retention-days: 7
           if-no-files-found: error
