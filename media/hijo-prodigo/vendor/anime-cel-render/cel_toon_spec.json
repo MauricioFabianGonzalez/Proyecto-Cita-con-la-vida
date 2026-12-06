@@ -1,0 +1,4389 @@
+{
+ "nodes": [
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.005",
+   "loc": [
+    -4700,
+    -1256
+   ],
+   "blend": "MULTIPLY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.004",
+   "loc": [
+    -4503,
+    -1256
+   ],
+   "blend": "MULTIPLY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.012",
+   "loc": [
+    -4140,
+    -1592
+   ],
+   "blend": "MIX",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.013",
+   "loc": [
+    -3714,
+    -1221
+   ],
+   "blend": "MULTIPLY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeEmission",
+   "blid": "ShaderNodeEmission",
+   "name": "Emission",
+   "loc": [
+    -3636,
+    -1756
+   ],
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Strength",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Weight",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Emission",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "GROUP_OUTPUT",
+   "blid": "NodeGroupOutput",
+   "name": "组输出",
+   "loc": [
+    -1094,
+    -2145
+   ],
+   "inputs": [
+    [
+     0,
+     "MOutput",
+     "shader",
+     null,
+     true
+    ],
+    [
+     1,
+     "",
+     "CUSTOM",
+     null,
+     false
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMixShader",
+   "blid": "ShaderNodeMixShader",
+   "name": "混合着色器",
+   "loc": [
+    -1460,
+    -2247
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Shader",
+     "shader",
+     null,
+     true
+    ],
+    [
+     2,
+     "Shader",
+     "shader",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Shader",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeBsdfTransparent",
+   "blid": "ShaderNodeBsdfTransparent",
+   "name": "透明 BSDF",
+   "loc": [
+    -1681,
+    -2379
+   ],
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     false
+    ],
+    [
+     1,
+     "Weight",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "BSDF",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeBsdfTransparent",
+   "blid": "ShaderNodeBsdfTransparent",
+   "name": "透明 BSDF.001",
+   "loc": [
+    -1488,
+    -2394
+   ],
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     false
+    ],
+    [
+     1,
+     "Weight",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "BSDF",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMixShader",
+   "blid": "ShaderNodeMixShader",
+   "name": "混合着色器.001",
+   "loc": [
+    -1257,
+    -2147
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Shader",
+     "shader",
+     null,
+     true
+    ],
+    [
+     2,
+     "Shader",
+     "shader",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Shader",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeVectorTransform",
+   "blid": "ShaderNodeVectorTransform",
+   "name": "Vector Transform.001",
+   "loc": [
+    -3584,
+    -1741
+   ],
+   "vecspace": "VECTOR",
+   "conv": "WORLD",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeNewGeometry",
+   "blid": "ShaderNodeNewGeometry",
+   "name": "Geometry.002",
+   "loc": [
+    -3770,
+    -1706
+   ],
+   "inputs": [],
+   "outputs": [
+    [
+     0,
+     "Position",
+     "Vector"
+    ],
+    [
+     1,
+     "Normal",
+     "Vector"
+    ],
+    [
+     2,
+     "Tangent",
+     "Vector"
+    ],
+    [
+     3,
+     "True Normal",
+     "Vector"
+    ],
+    [
+     4,
+     "Incoming",
+     "Vector"
+    ],
+    [
+     5,
+     "Parametric",
+     "Vector"
+    ],
+    [
+     6,
+     "Backfacing",
+     "float"
+    ],
+    [
+     7,
+     "Pointiness",
+     "float"
+    ],
+    [
+     8,
+     "Random Per Island",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMapping",
+   "blid": "ShaderNodeMapping",
+   "name": "Mapping.001",
+   "loc": [
+    -3395,
+    -1765
+   ],
+   "vecspace": "POINT",
+   "vec": "POINT",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Location",
+     "Vector",
+     [
+      -0.5,
+      -0.5,
+      0.0
+     ],
+     false
+    ],
+    [
+     2,
+     "Rotation",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     3,
+     "Scale",
+     "Vector",
+     [
+      0.5,
+      0.5,
+      1.0
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeTexGradient",
+   "blid": "ShaderNodeTexGradient",
+   "name": "渐变纹理.001",
+   "loc": [
+    -3211,
+    -1721
+   ],
+   "grad_type": "QUADRATIC_SPHERE",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Factor",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeCombineXYZ",
+   "blid": "ShaderNodeCombineXYZ",
+   "name": "Combine XYZ.001",
+   "loc": [
+    -3573,
+    -1919
+   ],
+   "inputs": [
+    [
+     0,
+     "X",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     1,
+     "Y",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     2,
+     "Z",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "颜色渐变",
+   "loc": [
+    -3009,
+    -1683
+   ],
+   "interp": "LINEAR",
+   "els": [
+    [
+     0.0,
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     0.2,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math.003",
+   "loc": [
+    -2683,
+    -1760
+   ],
+   "op": "ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math.001",
+   "loc": [
+    -2491,
+    -1856
+   ],
+   "op": "MULTIPLY",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeEmission",
+   "blid": "ShaderNodeEmission",
+   "name": "自发光(发射).001",
+   "loc": [
+    -2561,
+    -2358
+   ],
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Strength",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Weight",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Emission",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math.007",
+   "loc": [
+    -3327,
+    -2363
+   ],
+   "op": "ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMixShader",
+   "blid": "ShaderNodeMixShader",
+   "name": "混合着色器.003",
+   "loc": [
+    -1672,
+    -2155
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Shader",
+     "shader",
+     null,
+     true
+    ],
+    [
+     2,
+     "Shader",
+     "shader",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Shader",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeFresnel",
+   "blid": "ShaderNodeFresnel",
+   "name": "Fresnel.001",
+   "loc": [
+    -2686,
+    -1984
+   ],
+   "inputs": [
+    [
+     0,
+     "IOR",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Normal",
+     "Vector",
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Factor",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math.004",
+   "loc": [
+    -3205,
+    -1907
+   ],
+   "op": "SUBTRACT",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     0.9999998807907104,
+     false
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math.008",
+   "loc": [
+    -2886,
+    -1953
+   ],
+   "op": "ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     0.9999998807907104,
+     false
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "ColorRamp.001",
+   "loc": [
+    -2313,
+    -1753
+   ],
+   "interp": "EASE",
+   "els": [
+    [
+     0.1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     0.2,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeVectorTransform",
+   "blid": "ShaderNodeVectorTransform",
+   "name": "Vector Transform",
+   "loc": [
+    -5889,
+    -1234
+   ],
+   "vecspace": "VECTOR",
+   "conv": "WORLD",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeNormalMap",
+   "blid": "ShaderNodeNormalMap",
+   "name": "法线贴图",
+   "loc": [
+    -6079,
+    -1040
+   ],
+   "inputs": [
+    [
+     0,
+     "Strength",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Color",
+     "color/vector",
+     [
+      0.5,
+      0.5,
+      1.0,
+      1.0
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Normal",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.009",
+   "loc": [
+    -4129,
+    -713
+   ],
+   "blend": "SCREEN",
+   "dt": "RGBA",
+   "clamp": false,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.008",
+   "loc": [
+    -4494,
+    -935
+   ],
+   "blend": "LINEAR_LIGHT",
+   "dt": "RGBA",
+   "clamp": false,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ],
+     false
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeTexImage",
+   "blid": "ShaderNodeTexImage",
+   "name": "图像纹理",
+   "loc": [
+    -5508,
+    -1033
+   ],
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "颜色渐变.001",
+   "loc": [
+    -5200,
+    -1107
+   ],
+   "interp": "LINEAR",
+   "els": [
+    [
+     0.0,
+     [
+      0.20000000298023224,
+      0.20000000298023224,
+      0.20000000298023224,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.001",
+   "loc": [
+    -4925,
+    -858
+   ],
+   "blend": "MIX",
+   "dt": "RGBA",
+   "clamp": false,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMapping",
+   "blid": "ShaderNodeMapping",
+   "name": "Mapping",
+   "loc": [
+    -5705,
+    -1406
+   ],
+   "vecspace": "POINT",
+   "vec": "POINT",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Location",
+     "Vector",
+     [
+      0.5,
+      0.5,
+      0.5
+     ],
+     false
+    ],
+    [
+     2,
+     "Rotation",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     3,
+     "Scale",
+     "Vector",
+     [
+      0.5,
+      0.5,
+      0.5
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合",
+   "loc": [
+    -4653,
+    -667
+   ],
+   "blend": "VALUE",
+   "dt": "RGBA",
+   "clamp": false,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     0.5,
+     false
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeCombineXYZ",
+   "blid": "ShaderNodeCombineXYZ",
+   "name": "Combine XYZ",
+   "loc": [
+    -5893,
+    -1603
+   ],
+   "inputs": [
+    [
+     0,
+     "X",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     1,
+     "Y",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Z",
+     "float",
+     0.0,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeVectorMath",
+   "blid": "ShaderNodeVectorMath",
+   "name": "Vector Math",
+   "loc": [
+    -5705,
+    -1131
+   ],
+   "op": "MULTIPLY_ADD",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Vector",
+     "Vector",
+     [
+      0.5,
+      0.5,
+      0.5
+     ],
+     false
+    ],
+    [
+     2,
+     "Vector",
+     "Vector",
+     [
+      0.5,
+      0.5,
+      0.5
+     ],
+     false
+    ],
+    [
+     3,
+     "Scale",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ],
+    [
+     1,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "GROUP_INPUT",
+   "blid": "NodeGroupInput",
+   "name": "组输入",
+   "loc": [
+    -7906,
+    -1939
+   ],
+   "outputs": [
+    [
+     0,
+     "MColor",
+     "color/vector"
+    ],
+    [
+     1,
+     "叠加颜色",
+     "color/vector"
+    ],
+    [
+     2,
+     "Alpha",
+     "float"
+    ],
+    [
+     3,
+     "Base Alpha",
+     "float"
+    ],
+    [
+     4,
+     "======",
+     "float"
+    ],
+    [
+     5,
+     "贴图亮度",
+     "float"
+    ],
+    [
+     6,
+     "对比增强",
+     "float"
+    ],
+    [
+     7,
+     "阴影颜色",
+     "color/vector"
+    ],
+    [
+     8,
+     "阴影强度",
+     "float"
+    ],
+    [
+     9,
+     "阴影黄边",
+     "float"
+    ],
+    [
+     10,
+     "虚假阴影",
+     "float"
+    ],
+    [
+     11,
+     "阴影旋转",
+     "float"
+    ],
+    [
+     12,
+     "高光通道",
+     "float"
+    ],
+    [
+     13,
+     "高光亮度",
+     "float"
+    ],
+    [
+     14,
+     "高光旋转",
+     "float"
+    ],
+    [
+     15,
+     "====边缘光====",
+     "float"
+    ],
+    [
+     16,
+     "边缘颜色",
+     "color/vector"
+    ],
+    [
+     17,
+     "边缘大小",
+     "float"
+    ],
+    [
+     18,
+     "边缘强度",
+     "float"
+    ],
+    [
+     19,
+     "边缘方向",
+     "float"
+    ],
+    [
+     20,
+     "",
+     "CUSTOM"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeBsdfDiffuse",
+   "blid": "ShaderNodeBsdfDiffuse",
+   "name": "漫射 BSDF",
+   "loc": [
+    -5218,
+    -1746
+   ],
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     [
+      0.800000011920929,
+      0.800000011920929,
+      0.800000011920929,
+      1.0
+     ],
+     false
+    ],
+    [
+     1,
+     "Roughness",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     2,
+     "Normal",
+     "Vector",
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     false
+    ],
+    [
+     3,
+     "Weight",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "BSDF",
+     "shader"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeShaderToRGB",
+   "blid": "ShaderNodeShaderToRGB",
+   "name": "Shader --> RGB",
+   "loc": [
+    -4979,
+    -1761
+   ],
+   "inputs": [
+    [
+     0,
+     "Shader",
+     "shader",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "ColorRamp.002",
+   "loc": [
+    -4728,
+    -1626
+   ],
+   "interp": "EASE",
+   "els": [
+    [
+     0.238,
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ],
+    [
+     0.269,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     0.32,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeVectorTransform",
+   "blid": "ShaderNodeVectorTransform",
+   "name": "Vector Transform.002",
+   "loc": [
+    -6515,
+    -3150
+   ],
+   "vecspace": "VECTOR",
+   "conv": "WORLD",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeNewGeometry",
+   "blid": "ShaderNodeNewGeometry",
+   "name": "Geometry.001",
+   "loc": [
+    -6701,
+    -3115
+   ],
+   "inputs": [],
+   "outputs": [
+    [
+     0,
+     "Position",
+     "Vector"
+    ],
+    [
+     1,
+     "Normal",
+     "Vector"
+    ],
+    [
+     2,
+     "Tangent",
+     "Vector"
+    ],
+    [
+     3,
+     "True Normal",
+     "Vector"
+    ],
+    [
+     4,
+     "Incoming",
+     "Vector"
+    ],
+    [
+     5,
+     "Parametric",
+     "Vector"
+    ],
+    [
+     6,
+     "Backfacing",
+     "float"
+    ],
+    [
+     7,
+     "Pointiness",
+     "float"
+    ],
+    [
+     8,
+     "Random Per Island",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeTexGradient",
+   "blid": "ShaderNodeTexGradient",
+   "name": "渐变纹理",
+   "loc": [
+    -6153,
+    -3136
+   ],
+   "grad_type": "QUADRATIC_SPHERE",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Factor",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "颜色渐变.002",
+   "loc": [
+    -5972,
+    -3113
+   ],
+   "interp": "LINEAR",
+   "els": [
+    [
+     0.0,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     0.2,
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeFresnel",
+   "blid": "ShaderNodeFresnel",
+   "name": "Fresnel",
+   "loc": [
+    -5990,
+    -3401
+   ],
+   "inputs": [
+    [
+     0,
+     "IOR",
+     "float",
+     1.4500000476837158,
+     false
+    ],
+    [
+     1,
+     "Normal",
+     "Vector",
+     [
+      0.0,
+      0.0,
+      0.0
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Factor",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.003",
+   "loc": [
+    -6741,
+    -3398
+   ],
+   "op": "SUBTRACT",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     10.0,
+     false
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "ColorRamp",
+   "loc": [
+    -5490,
+    -3114
+   ],
+   "interp": "EASE",
+   "els": [
+    [
+     0.05,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     0.08,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     0.1,
+     [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeCombineXYZ",
+   "blid": "ShaderNodeCombineXYZ",
+   "name": "Combine XYZ.002",
+   "loc": [
+    -6504,
+    -3327
+   ],
+   "inputs": [
+    [
+     0,
+     "X",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     1,
+     "Y",
+     "float",
+     0.0,
+     false
+    ],
+    [
+     2,
+     "Z",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMapping",
+   "blid": "ShaderNodeMapping",
+   "name": "Mapping.002",
+   "loc": [
+    -6316,
+    -3131
+   ],
+   "vecspace": "POINT",
+   "vec": "POINT",
+   "inputs": [
+    [
+     0,
+     "Vector",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     1,
+     "Location",
+     "Vector",
+     [
+      -0.5,
+      -0.5,
+      0.0
+     ],
+     false
+    ],
+    [
+     2,
+     "Rotation",
+     "Vector",
+     null,
+     true
+    ],
+    [
+     3,
+     "Scale",
+     "Vector",
+     [
+      0.5,
+      0.0,
+      0.5
+     ],
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Vector",
+     "Vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "Math",
+   "loc": [
+    -5680,
+    -3217
+   ],
+   "op": "MULTIPLY",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.002",
+   "loc": [
+    -3938,
+    -1277
+   ],
+   "blend": "MIX",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.006",
+   "loc": [
+    -4209,
+    -1103
+   ],
+   "blend": "MULTIPLY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeSeparateColor",
+   "blid": "ShaderNodeSeparateColor",
+   "name": "分离颜色",
+   "loc": [
+    -5817,
+    -924
+   ],
+   "mode": "HSV",
+   "inputs": [
+    [
+     0,
+     "Color",
+     "color/vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Red",
+     "float"
+    ],
+    [
+     1,
+     "Green",
+     "float"
+    ],
+    [
+     2,
+     "Blue",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.007",
+   "loc": [
+    -4834,
+    -758
+   ],
+   "blend": "COLOR",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "NodeReroute",
+   "blid": "NodeReroute",
+   "name": "转接点",
+   "loc": [
+    -5100,
+    -1246
+   ],
+   "inputs": [
+    [
+     0,
+     "Input",
+     "color/vector",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Output",
+     "color/vector"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.004",
+   "loc": [
+    -4985,
+    -1408
+   ],
+   "op": "LESS_THAN",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "颜色渐变.003",
+   "loc": [
+    -5410,
+    -1765
+   ],
+   "interp": "LINEAR",
+   "els": [
+    [
+     0.803,
+     [
+      0.6000000238418579,
+      0.6000000238418579,
+      0.6000000238418579,
+      1.0
+     ]
+    ],
+    [
+     0.9,
+     [
+      1.0,
+      0.8531801104545593,
+      0.6814245581626892,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.003",
+   "loc": [
+    -4813,
+    -1580
+   ],
+   "blend": "OVERLAY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeValToRGB",
+   "blid": "ShaderNodeValToRGB",
+   "name": "颜色渐变.004",
+   "loc": [
+    -4647,
+    -1150
+   ],
+   "interp": "LINEAR",
+   "els": [
+    [
+     0.0,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ],
+    [
+     0.5,
+     [
+      1.0,
+      0.8999999761581421,
+      0.5515663027763367,
+      1.0
+     ]
+    ],
+    [
+     1.0,
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ]
+    ]
+   ],
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Color",
+     "color/vector"
+    ],
+    [
+     1,
+     "Alpha",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.010",
+   "loc": [
+    -4580,
+    -877
+   ],
+   "blend": "MIX",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+     ],
+     false
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.002",
+   "loc": [
+    -5185,
+    -854
+   ],
+   "op": "MULTIPLY_ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     0.5,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.001",
+   "loc": [
+    -5416,
+    -817
+   ],
+   "op": "SUBTRACT",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     1.0,
+     false
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算",
+   "loc": [
+    -5602,
+    -624
+   ],
+   "op": "ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     0.5,
+     false
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMix",
+   "blid": "ShaderNodeMix",
+   "name": "混合.011",
+   "loc": [
+    -5379,
+    -564
+   ],
+   "blend": "MULTIPLY",
+   "dt": "RGBA",
+   "clamp": true,
+   "inputs": [
+    [
+     0,
+     "Factor",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Factor",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     2,
+     "A",
+     "float",
+     null,
+     false
+    ],
+    [
+     3,
+     "B",
+     "float",
+     null,
+     false
+    ],
+    [
+     4,
+     "A",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     5,
+     "B",
+     "Vector",
+     null,
+     false
+    ],
+    [
+     6,
+     "A",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     7,
+     "B",
+     "color/vector",
+     null,
+     true
+    ],
+    [
+     8,
+     "A",
+     "ROTATION",
+     null,
+     false
+    ],
+    [
+     9,
+     "B",
+     "ROTATION",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Result",
+     "float"
+    ],
+    [
+     1,
+     "Result",
+     "Vector"
+    ],
+    [
+     2,
+     "Result",
+     "color/vector"
+    ],
+    [
+     3,
+     "Result",
+     "ROTATION"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.005",
+   "loc": [
+    -4294,
+    -2047
+   ],
+   "op": "MULTIPLY",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.006",
+   "loc": [
+    -4066,
+    -2027
+   ],
+   "op": "MULTIPLY",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  },
+  {
+   "type": "ShaderNodeMath",
+   "blid": "ShaderNodeMath",
+   "name": "运算.007",
+   "loc": [
+    -3784,
+    -1975
+   ],
+   "op": "ADD",
+   "inputs": [
+    [
+     0,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     1,
+     "Value",
+     "float",
+     null,
+     true
+    ],
+    [
+     2,
+     "Value",
+     "float",
+     null,
+     false
+    ]
+   ],
+   "outputs": [
+    [
+     0,
+     "Value",
+     "float"
+    ]
+   ]
+  }
+ ],
+ "links": [
+  [
+   "混合.005",
+   2,
+   "混合.004",
+   6
+  ],
+  [
+   "组输入",
+   1,
+   "混合.004",
+   7
+  ],
+  [
+   "组输入",
+   10,
+   "混合.012",
+   0
+  ],
+  [
+   "组输入",
+   8,
+   "混合.013",
+   0
+  ],
+  [
+   "混合.013",
+   2,
+   "Emission",
+   0
+  ],
+  [
+   "组输入",
+   0,
+   "混合.005",
+   6
+  ],
+  [
+   "组输入",
+   0,
+   "混合.005",
+   7
+  ],
+  [
+   "组输入",
+   6,
+   "混合.005",
+   0
+  ],
+  [
+   "透明 BSDF",
+   0,
+   "混合着色器",
+   1
+  ],
+  [
+   "混合着色器",
+   0,
+   "混合着色器.001",
+   2
+  ],
+  [
+   "透明 BSDF.001",
+   0,
+   "混合着色器.001",
+   1
+  ],
+  [
+   "组输入",
+   2,
+   "混合着色器",
+   0
+  ],
+  [
+   "组输入",
+   3,
+   "混合着色器.001",
+   0
+  ],
+  [
+   "混合着色器.001",
+   0,
+   "组输出",
+   0
+  ],
+  [
+   "Fresnel.001",
+   0,
+   "Math.001",
+   1
+  ],
+  [
+   "Math.008",
+   0,
+   "Fresnel.001",
+   0
+  ],
+  [
+   "颜色渐变",
+   0,
+   "Math.003",
+   0
+  ],
+  [
+   "Math.007",
+   0,
+   "自发光(发射).001",
+   1
+  ],
+  [
+   "渐变纹理.001",
+   1,
+   "颜色渐变",
+   0
+  ],
+  [
+   "Math.001",
+   0,
+   "ColorRamp.001",
+   0
+  ],
+  [
+   "Geometry.002",
+   1,
+   "Vector Transform.001",
+   0
+  ],
+  [
+   "Mapping.001",
+   0,
+   "渐变纹理.001",
+   0
+  ],
+  [
+   "自发光(发射).001",
+   0,
+   "混合着色器.003",
+   2
+  ],
+  [
+   "Math.003",
+   0,
+   "Math.001",
+   0
+  ],
+  [
+   "Math.004",
+   0,
+   "Math.003",
+   1
+  ],
+  [
+   "Vector Transform.001",
+   0,
+   "Mapping.001",
+   0
+  ],
+  [
+   "Combine XYZ.001",
+   0,
+   "Mapping.001",
+   2
+  ],
+  [
+   "ColorRamp.001",
+   0,
+   "混合着色器.003",
+   0
+  ],
+  [
+   "组输入",
+   19,
+   "Combine XYZ.001",
+   2
+  ],
+  [
+   "组输入",
+   17,
+   "Math.004",
+   0
+  ],
+  [
+   "组输入",
+   16,
+   "自发光(发射).001",
+   0
+  ],
+  [
+   "Emission",
+   0,
+   "混合着色器.003",
+   1
+  ],
+  [
+   "组输入",
+   18,
+   "Math.007",
+   0
+  ],
+  [
+   "混合着色器.003",
+   0,
+   "混合着色器",
+   2
+  ],
+  [
+   "混合.001",
+   2,
+   "混合",
+   7
+  ],
+  [
+   "混合.008",
+   2,
+   "混合.009",
+   7
+  ],
+  [
+   "Vector Transform",
+   0,
+   "Vector Math",
+   0
+  ],
+  [
+   "混合",
+   2,
+   "混合.009",
+   6
+  ],
+  [
+   "法线贴图",
+   0,
+   "Vector Transform",
+   0
+  ],
+  [
+   "图像纹理",
+   0,
+   "颜色渐变.001",
+   0
+  ],
+  [
+   "颜色渐变.001",
+   0,
+   "混合.001",
+   7
+  ],
+  [
+   "颜色渐变.001",
+   0,
+   "混合.008",
+   7
+  ],
+  [
+   "颜色渐变.001",
+   0,
+   "混合.008",
+   0
+  ],
+  [
+   "Combine XYZ",
+   0,
+   "Mapping",
+   2
+  ],
+  [
+   "Vector Transform",
+   0,
+   "Mapping",
+   0
+  ],
+  [
+   "Mapping",
+   0,
+   "图像纹理",
+   0
+  ],
+  [
+   "混合.004",
+   2,
+   "混合",
+   6
+  ],
+  [
+   "混合.004",
+   2,
+   "混合.001",
+   6
+  ],
+  [
+   "组输入",
+   12,
+   "混合.001",
+   0
+  ],
+  [
+   "组输入",
+   12,
+   "混合.009",
+   0
+  ],
+  [
+   "组输入",
+   14,
+   "Combine XYZ",
+   1
+  ],
+  [
+   "混合.009",
+   2,
+   "混合.013",
+   6
+  ],
+  [
+   "Shader --> RGB",
+   0,
+   "ColorRamp.002",
+   0
+  ],
+  [
+   "漫射 BSDF",
+   0,
+   "Shader --> RGB",
+   0
+  ],
+  [
+   "ColorRamp.002",
+   0,
+   "混合.012",
+   6
+  ],
+  [
+   "Fresnel",
+   0,
+   "Math",
+   1
+  ],
+  [
+   "渐变纹理",
+   0,
+   "颜色渐变.002",
+   0
+  ],
+  [
+   "Combine XYZ.002",
+   0,
+   "Mapping.002",
+   2
+  ],
+  [
+   "Mapping.002",
+   0,
+   "渐变纹理",
+   0
+  ],
+  [
+   "Vector Transform.002",
+   0,
+   "Mapping.002",
+   0
+  ],
+  [
+   "运算.003",
+   0,
+   "Combine XYZ.002",
+   2
+  ],
+  [
+   "Geometry.001",
+   1,
+   "Vector Transform.002",
+   0
+  ],
+  [
+   "颜色渐变.002",
+   0,
+   "Math",
+   0
+  ],
+  [
+   "Math",
+   0,
+   "ColorRamp",
+   0
+  ],
+  [
+   "组输入",
+   11,
+   "运算.003",
+   1
+  ],
+  [
+   "ColorRamp",
+   0,
+   "混合.012",
+   7
+  ],
+  [
+   "颜色渐变.003",
+   0,
+   "混合.003",
+   6
+  ],
+  [
+   "混合.006",
+   2,
+   "混合.002",
+   6
+  ],
+  [
+   "混合.003",
+   2,
+   "混合.002",
+   7
+  ],
+  [
+   "分离颜色",
+   2,
+   "运算",
+   0
+  ],
+  [
+   "分离颜色",
+   2,
+   "运算.001",
+   1
+  ],
+  [
+   "运算",
+   0,
+   "混合.011",
+   0
+  ],
+  [
+   "运算.001",
+   0,
+   "运算.002",
+   0
+  ],
+  [
+   "分离颜色",
+   2,
+   "运算.002",
+   1
+  ],
+  [
+   "运算.002",
+   0,
+   "混合.007",
+   6
+  ],
+  [
+   "混合.007",
+   2,
+   "混合.010",
+   6
+  ],
+  [
+   "混合.010",
+   2,
+   "混合.006",
+   6
+  ],
+  [
+   "颜色渐变.004",
+   0,
+   "混合.006",
+   7
+  ],
+  [
+   "运算.004",
+   0,
+   "混合.002",
+   0
+  ],
+  [
+   "转接点",
+   0,
+   "颜色渐变.004",
+   0
+  ],
+  [
+   "转接点",
+   0,
+   "混合.010",
+   0
+  ],
+  [
+   "混合.011",
+   2,
+   "混合.007",
+   7
+  ],
+  [
+   "组输入",
+   7,
+   "混合.003",
+   7
+  ],
+  [
+   "混合.012",
+   2,
+   "颜色渐变.003",
+   0
+  ],
+  [
+   "混合.004",
+   2,
+   "分离颜色",
+   0
+  ],
+  [
+   "混合.004",
+   2,
+   "混合.011",
+   6
+  ],
+  [
+   "组输入",
+   9,
+   "混合.006",
+   0
+  ],
+  [
+   "组输入",
+   7,
+   "运算.004",
+   0
+  ],
+  [
+   "混合.012",
+   2,
+   "转接点",
+   0
+  ],
+  [
+   "混合.004",
+   2,
+   "混合.011",
+   7
+  ],
+  [
+   "混合.002",
+   2,
+   "混合.013",
+   7
+  ],
+  [
+   "运算.005",
+   0,
+   "运算.006",
+   0
+  ],
+  [
+   "运算.006",
+   0,
+   "运算.007",
+   0
+  ],
+  [
+   "混合.012",
+   2,
+   "运算.005",
+   0
+  ],
+  [
+   "组输入",
+   12,
+   "运算.005",
+   1
+  ],
+  [
+   "组输入",
+   13,
+   "运算.006",
+   1
+  ],
+  [
+   "组输入",
+   5,
+   "运算.007",
+   1
+  ],
+  [
+   "运算.007",
+   0,
+   "Emission",
+   1
+  ]
+ ]
+}
