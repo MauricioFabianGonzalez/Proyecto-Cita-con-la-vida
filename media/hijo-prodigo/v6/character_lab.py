@@ -53,9 +53,9 @@ def toon(name,col,attribute=None):
  d=n.new('ShaderNodeBsdfDiffuse');d.inputs['Color'].default_value=(.72,.72,.72,1)
  r=n.new('ShaderNodeShaderToRGB');l.new(d.outputs[0],r.inputs[0])
  ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='EASE'
- ramp.color_ramp.elements[0].position=.03;ramp.color_ramp.elements[0].color=(.52,.56,.65,1)
- ramp.color_ramp.elements[1].position=.66;ramp.color_ramp.elements[1].color=(1,1,.94,1)
- ramp.color_ramp.elements.new(.32).color=(.83,.85,.85,1)
+ ramp.color_ramp.elements[0].position=.08;ramp.color_ramp.elements[0].color=(.30,.32,.43,1)
+ ramp.color_ramp.elements[1].position=.85;ramp.color_ramp.elements[1].color=(1,1,.94,1)
+ ramp.color_ramp.elements.new(.48).color=(.66,.69,.77,1)
  l.new(r.outputs['Color'],ramp.inputs['Fac'])
  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
  mix.inputs[1].default_value=(*col,1)
@@ -114,16 +114,16 @@ def create_character(old):
    # Integrated pigment on the same mesh, no added cheek or chin spheres.
    chin=max(0,min(1,(6.88-y)/.24))*max(0,min(1,(z-.27)/.58))*max(0,min(1,(y-6.08)/.20))
    side=max(0,min(1,(abs(x)-.47)/.16))*max(0,min(1,(7.18-y)/.3))*max(0,min(1,(y-6.35)/.22))*max(0,min(1,(z-.05)/.4))
-   beard=max(chin,side)*.86
+   beard=max(chin,side)*.48
   tint=tuple(sk[q]*(1-beard)+hair_col[q]*beard for q in range(3))
-  lipcol=(.39,.14,.095)
-  tint=tuple(tint[q]*(1-lip*.65)+lipcol[q]*lip*.65 for q in range(3))
+  lipcol=(.35,.13,.095)
+  tint=tuple(tint[q]*(1-lip*.28)+lipcol[q]*lip*.65 for q in range(3))
   col.data[j].color=(*tint,1)
  for poly in body.data.polygons:
   rr=[raw[ids[v]] for v in poly.vertices];x=sum(v.x for v in rr)/len(rr);y=sum(v.y for v in rr)/len(rr);z=sum(v.z for v in rr)/len(rr)
   # V-neck robe around anatomical shoulders. Leave neck skin visible.
   cutoff=5.70-.42*max(0,1-abs(x)/.68) if z>0 else 5.73
-  if y<cutoff:poly.material_index=2 if abs(x)>.74 and y>4.85 else 1
+  if y<cutoff:poly.material_index=1
  # Scalp cap made from a continuous subset of the same head surface.
  scalp=[]
  for f in faces['body']:
@@ -157,14 +157,26 @@ def create_character(old):
    loc,normal,_,_=tree.ray_cast(Vector((xx,-1,zz)),Vector((0,1,0)),2)
    if loc is not None:points.append(loc+normal*.0016)
   if len(points)>=3:surface_curve('Natural brow',points,.0028,brow)
+ # Add ink accents only along the real facial surface, not floating geometry.
+ for name,pts,rad,mat in [
+  ('mouth seam',[(x,6.67-.025*(1-(x/.26)**2)) for x in [-.26,-.19,-.10,0,.10,.19,.26]],.0011, toon('Lip seam',(.25,.085,.065))),
+  ('upper eyelid L',[(.308+x,7.29+.045*sin(pi*j/6)) for j,x in enumerate([-.15,-.10,-.05,0,.05,.10,.15])],.0012,brow),
+  ('upper eyelid R',[(-.308+x,7.29+.045*sin(pi*j/6)) for j,x in enumerate([-.15,-.10,-.05,0,.05,.10,.15])],.0012,brow)]:
+  points=[]
+  for x,y in pts:
+   # Transform using local anatomical proportions, then project onto the subdivided face.
+   nearest=min(range(13380),key=lambda i:(raw[i].x-x)**2+(raw[i].y-y)**2+max(0,1.0-raw[i].z)**2)
+   v=coords[nearest];loc,normal,_,_=tree.ray_cast(Vector((v.x,-1,v.z)),Vector((0,1,0)),2)
+   if loc is not None:points.append(loc+normal*.0009)
+  if len(points)>=3:surface_curve(name,points,rad,mat)
  return body
 for old,label in [(True,'padre'),(False,'hijo')]:
  s=setup();body=create_character(old)
  # Show anatomy in true close-ups; neutral setting deliberately not the film.
  target=(0,-.055,1.68)
- area('large warm key',(-.8,-1.2,2.7),target,95,(1,.85,.69),1.0)
- area('sky fill',(.9,-.6,2.1),target,45,(.73,.85,1),1.2)
- area('edge light',(.2,.6,2.6),target,80,(1,.75,.46),.65)
+ area('large warm key',(-.8,-1.2,2.7),target,42,(1,.85,.69),.75)
+ area('sky fill',(.9,-.6,2.1),target,12,(.73,.85,1),1.2)
+ area('edge light',(.2,.6,2.6),target,30,(1,.75,.46),.65)
  bpy.ops.object.camera_add();cam=bpy.context.object;s.camera=cam;cam.data.lens=65
  for view,angle in [('frente',0),('tres_cuartos',.48)]:
   cam.location=(sin(angle)*.98,-cos(angle)*.98-.04,1.75)
