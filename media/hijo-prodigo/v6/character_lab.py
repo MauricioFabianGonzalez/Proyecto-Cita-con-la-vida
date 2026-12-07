@@ -37,7 +37,7 @@ def blend_shape(old):
   ex=abs(v.x)-.31; ey=v.y-7.29
   e=exp(-((ex/.34)**2+(ey/.27)**2))*max(0,min(1,(v.z-.65)/.45))
   v.x+=math.copysign(ex*.13*e,v.x) if ex>=0 else -math.copysign(abs(ex)*.13*e,v.x)
-  v.y+=ey*.35*e
+  v.y+=ey*.65*e
   v.z=.25+(v.z-.25)*(1+.04*w)
   v.y=5.75+(v.y-5.75)*(1+.045*w) if v.y>5.75 else v.y
   return Vector((v.x*factor,-v.z*factor,(v.y-floor)*factor))
@@ -129,16 +129,25 @@ def create_character(old):
   # V-neck robe around anatomical shoulders. Leave neck skin visible.
   cutoff=5.70-.42*max(0,1-abs(x)/.68) if z>0 else 5.73
   if y<cutoff+.16:poly.material_index=1
- # Hide the jagged material boundary beneath an independent tailored collar.
+ # Replace material-only neckline with a fitted cloth shell sampled from the torso.
+ bpy.context.view_layer.update()
+ torso=BVHTree.FromObject(body,bpy.context.evaluated_depsgraph_get())
  collar=toon('Collar linen',(.33,.12,.045) if old else (.055,.19,.20))
- verts=[]; fs=[]
- for j in range(96):
-  a=2*pi*j/96; front=max(0,-sin(a)); z=1.49-.045*front
-  for r in (0,1):
-   verts.append((cos(a)*(.078+.027*r),-.025+sin(a)*(.067+.028*r),z-.025*r))
- for j in range(96):
-  n=(j+1)%96;fs.append((2*j,2*n,2*n+1,2*j+1))
- mesh_from('Tailored collar', [Vector(v) for v in verts],fs,collar,1)
+ verts=[];fs=[];N=96
+ for j in range(5):
+  u=j/4
+  for i in range(N):
+   a=2*pi*i/N;front=max(0,-sin(a))
+   z=1.52-.055*front-.042*u
+   direction=Vector((cos(a),sin(a),0))
+   origin=Vector((0,-.025,z))+direction*.35
+   hit,normal,_,_=torso.ray_cast(origin,-direction,.35)
+   if hit is None:hit=Vector((0,-.025,z))+direction*.075
+   verts.append(hit+direction*(.003+.002*sin(pi*u)))
+ for j in range(4):
+  for i in range(N):
+   n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
+ mesh_from('Fitted cloth neckline',verts,fs,collar,1)
  # Scalp cap made from a continuous subset of the same head surface.
  scalp=[]
  for f in faces['body']:
@@ -153,22 +162,38 @@ def create_character(old):
   scalp_coords[i]=coords[i]+n*(.008+(.027 if not old else .015)*max(0,n.z)*(1+.25*sin(coords[i].x*48)))
  cap,ci=mesh_from('Continuous scalp hair',scalp_coords,scalp,hair,2)
  solid=cap.modifiers.new('hair thickness','SOLIDIFY');solid.thickness=.003
- # Sculpted locks: tapered ribbons following the scalp, with directional highlights.
- highlight=toon('Hair warm highlights',tuple(min(1,v*1.35+.018) for v in hair_col))
- for j in range(13):
-  a=-1.2+j*.20
-  pts=[]
-  for t in range(9):
-   u=t/8;theta=.30+u*1.03
-   pts.append(center+Vector((sin(a+.35*u)*sin(theta)*.108,-cos(a+.35*u)*sin(theta)*.104,cos(theta)*.135)))
-  surface_curve('Swept hair strand %02d'%j,pts,.0015,highlight)
+ # Replace floating tubular strands with a single sculpted, swept hair shell.
+ # Parametric shell is fitted to the actual evaluated head using radial rays.
+ bpy.context.view_layer.update()
+ headtree=BVHTree.FromObject(body,bpy.context.evaluated_depsgraph_get())
+ bpy.data.objects.remove(cap,do_unlink=True)
+ verts=[]; fs=[]; N=96; R=24
+ for j in range(R+1):
+  u=j/R
+  for i in range(N):
+   a=2*pi*i/N
+   front=max(0,cos(a))
+   edge=1.68-.64*front+.10*sin(3*a+.8)*front
+   theta=.025+(edge-.025)*u
+   direction=Vector((sin(a)*sin(theta),-cos(a)*sin(theta),cos(theta)))
+   hit,normal,_,_=headtree.ray_cast(center+direction*.35,-direction,.35)
+   if hit is None:hit=center+direction*.095
+   wave=(.5+.5*cos(9*a-2.5*u+.5*sin(3*a)))**3
+   volume=(.008 if old else .013)+(.010 if old else .019)*sin(pi*u*.85)*wave
+   taper=min(1,(1-u)*12+.20)
+   verts.append(hit+direction*volume*taper)
+ for j in range(R):
+  for i in range(N):
+   n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
+ shell,_=mesh_from('Sculpted continuous swept hair',verts,fs,hair,2)
+ solid=shell.modifiers.new('Closed hair edge','SOLIDIFY');solid.thickness=.002
  # Anatomically placed eyes use the upstream eye helper geometry.
  for side in ('l','r'):
   ef=faces['helper-'+side+'-eye'];eye,ei=mesh_from('Eye '+side,coords,ef,ivory,2)
   pts=[coords[i] for i in ei];c=sum(pts,Vector())/len(pts);front=min(v.y for v in pts);rx=(max(v.x for v in pts)-min(v.x for v in pts))/2
   # Flat curved iris and pupil sit within the exposed eyeball.
-  ell('Iris '+side,(c.x,front-.0006,c.z), (rx*.48,.0015,rx*.53),iris)
-  ell('Pupil '+side,(c.x,front-.0020,c.z),(rx*.22,.0008,rx*.25),pupil)
+  ell('Iris '+side,(c.x,front-.0006,c.z), (rx*.60,.0015,rx*.65),iris)
+  ell('Pupil '+side,(c.x,front-.0020,c.z),(rx*.27,.0008,rx*.30),pupil)
   ell('Eye highlight '+side,(c.x-rx*.13,front-.0028,c.z+rx*.19),(rx*.075,.0005,rx*.085),catch)
  # Eyebrows follow the actual surface by ray casting. No floating blocks.
  bpy.context.view_layer.update();tree=BVHTree.FromObject(body,bpy.context.evaluated_depsgraph_get())
@@ -177,10 +202,10 @@ def create_character(old):
   ec=sum((coords[i] for i in eyeids),Vector())/len(eyeids)
   points=[]
   for j in range(7):
-   t=j/6;xx=ec.x+side*(t-.5)*.046;zz=ec.z+.030+.008*sin(pi*t)-.004*t
+   t=j/6;xx=ec.x+side*(t-.5)*.046;zz=ec.z+.023+.004*sin(pi*t)-.003*t
    loc,normal,_,_=tree.ray_cast(Vector((xx,-1,zz)),Vector((0,1,0)),2)
    if loc is not None:points.append(loc+normal*.0016)
-  if len(points)>=3:surface_curve('Natural brow',points,.0017,brow)
+  if len(points)>=3:surface_curve('Natural brow',points,.0014,brow)
  # Add ink accents only along the real facial surface, not floating geometry.
  for name,pts,rad,mat in [
   ('mouth seam',[(x,6.67-.025*(1-(x/.26)**2)) for x in [-.26,-.19,-.10,0,.10,.19,.26]],.0011, toon('Lip seam',(.25,.085,.065))),
