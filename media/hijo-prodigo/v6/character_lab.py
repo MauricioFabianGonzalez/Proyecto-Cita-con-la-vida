@@ -37,7 +37,7 @@ def blend_shape(old):
   ex=abs(v.x)-.31; ey=v.y-7.29
   e=exp(-((ex/.34)**2+(ey/.27)**2))*max(0,min(1,(v.z-.65)/.45))
   v.x+=math.copysign(ex*.13*e,v.x) if ex>=0 else -math.copysign(abs(ex)*.13*e,v.x)
-  v.y+=ey*.65*e
+  v.y+=ey*.35*e
   v.z=.25+(v.z-.25)*(1+.04*w)
   v.y=5.75+(v.y-5.75)*(1+.045*w) if v.y>5.75 else v.y
   return Vector((v.x*factor,-v.z*factor,(v.y-floor)*factor))
@@ -57,10 +57,11 @@ def toon(name,col,attribute=None):
  t=m.node_tree;t.nodes.clear();n=t.nodes;l=t.links
  d=n.new('ShaderNodeBsdfDiffuse');d.inputs['Color'].default_value=(.72,.72,.72,1)
  r=n.new('ShaderNodeShaderToRGB');l.new(d.outputs[0],r.inputs[0])
- ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='EASE'
+ ramp=n.new('ShaderNodeValToRGB');ramp.color_ramp.interpolation='LINEAR'
  ramp.color_ramp.elements[0].position=.08;ramp.color_ramp.elements[0].color=(.30,.32,.43,1)
  ramp.color_ramp.elements[1].position=.85;ramp.color_ramp.elements[1].color=(1,1,.94,1)
- ramp.color_ramp.elements.new(.48).color=(.66,.69,.77,1)
+ ramp.color_ramp.elements.new(.43).color=(.63,.65,.73,1)
+ ramp.color_ramp.elements.new(.46).color=(.84,.85,.87,1)
  l.new(r.outputs['Color'],ramp.inputs['Fac'])
  mix=n.new('ShaderNodeMixRGB');mix.blend_type='MULTIPLY';mix.inputs[0].default_value=1
  mix.inputs[1].default_value=(*col,1)
@@ -119,35 +120,17 @@ def create_character(old):
    # Integrated pigment on the same mesh, no added cheek or chin spheres.
    chin=max(0,min(1,(6.88-y)/.24))*max(0,min(1,(z-.27)/.58))*max(0,min(1,(y-6.08)/.20))
    side=max(0,min(1,(abs(x)-.47)/.16))*max(0,min(1,(7.18-y)/.3))*max(0,min(1,(y-6.35)/.22))*max(0,min(1,(z-.05)/.4))
-   beard=max(chin,side)*.48
+   beard=max(chin,side)*.75
   tint=tuple(sk[q]*(1-beard)+hair_col[q]*beard for q in range(3))
   lipcol=(.35,.13,.095)
-  tint=tuple(tint[q]*(1-lip*.45)+lipcol[q]*lip*.45 for q in range(3))
+  tint=tuple(tint[q]*(1-lip*.70)+lipcol[q]*lip*.45 for q in range(3))
   col.data[j].color=(*tint,1)
  for poly in body.data.polygons:
   rr=[raw[ids[v]] for v in poly.vertices];x=sum(v.x for v in rr)/len(rr);y=sum(v.y for v in rr)/len(rr);z=sum(v.z for v in rr)/len(rr)
   # V-neck robe around anatomical shoulders. Leave neck skin visible.
   cutoff=5.70-.42*max(0,1-abs(x)/.68) if z>0 else 5.73
-  if y<cutoff+.16:poly.material_index=1
- # Replace material-only neckline with a fitted cloth shell sampled from the torso.
- bpy.context.view_layer.update()
- torso=BVHTree.FromObject(body,bpy.context.evaluated_depsgraph_get())
- collar=toon('Collar linen',(.33,.12,.045) if old else (.055,.19,.20))
- verts=[];fs=[];N=96
- for j in range(5):
-  u=j/4
-  for i in range(N):
-   a=2*pi*i/N;front=max(0,-sin(a))
-   z=1.52-.055*front-.042*u
-   direction=Vector((cos(a),sin(a),0))
-   origin=Vector((0,-.025,z))+direction*.35
-   hit,normal,_,_=torso.ray_cast(origin,-direction,.35)
-   if hit is None:hit=Vector((0,-.025,z))+direction*.075
-   verts.append(hit+direction*(.003+.002*sin(pi*u)))
- for j in range(4):
-  for i in range(N):
-   n=(i+1)%N;fs.append((j*N+i,j*N+n,(j+1)*N+n,(j+1)*N+i))
- mesh_from('Fitted cloth neckline',verts,fs,collar,1)
+  if y<cutoff:poly.material_index=1
+ # No overlapping collar shell: it intersected the shoulders in revision 4.
  # Scalp cap made from a continuous subset of the same head surface.
  scalp=[]
  for f in faces['body']:
@@ -173,13 +156,13 @@ def create_character(old):
   for i in range(N):
    a=2*pi*i/N
    front=max(0,cos(a))
-   edge=1.68-.64*front+.10*sin(3*a+.8)*front
+   edge=(1.85 if old else 1.78)-(.98 if old else .70)*front+(.13 if old else .28)*sin(a+.6)*front+.07*sin(5*a)*front
    theta=.025+(edge-.025)*u
    direction=Vector((sin(a)*sin(theta),-cos(a)*sin(theta),cos(theta)))
    hit,normal,_,_=headtree.ray_cast(center+direction*.35,-direction,.35)
    if hit is None:hit=center+direction*.095
-   wave=(.5+.5*cos(9*a-2.5*u+.5*sin(3*a)))**3
-   volume=(.008 if old else .013)+(.010 if old else .019)*sin(pi*u*.85)*wave
+   wave=(.5+.5*cos(12*a-4.5*u+1.2*sin(3*a)))**4
+   volume=(.004 if old else .008)+(.008 if old else .020)*sin(pi*u*.85)*wave
    taper=min(1,(1-u)*12+.20)
    verts.append(hit+direction*volume*taper)
  for j in range(R):
@@ -192,7 +175,7 @@ def create_character(old):
   ef=faces['helper-'+side+'-eye'];eye,ei=mesh_from('Eye '+side,coords,ef,ivory,2)
   pts=[coords[i] for i in ei];c=sum(pts,Vector())/len(pts);front=min(v.y for v in pts);rx=(max(v.x for v in pts)-min(v.x for v in pts))/2
   # Flat curved iris and pupil sit within the exposed eyeball.
-  ell('Iris '+side,(c.x,front-.0006,c.z), (rx*.60,.0015,rx*.65),iris)
+  ell('Iris '+side,(c.x,front-.0006,c.z), (rx*.52,.0015,rx*.57),iris)
   ell('Pupil '+side,(c.x,front-.0020,c.z),(rx*.27,.0008,rx*.30),pupil)
   ell('Eye highlight '+side,(c.x-rx*.13,front-.0028,c.z+rx*.19),(rx*.075,.0005,rx*.085),catch)
  # Eyebrows follow the actual surface by ray casting. No floating blocks.
@@ -206,18 +189,7 @@ def create_character(old):
    loc,normal,_,_=tree.ray_cast(Vector((xx,-1,zz)),Vector((0,1,0)),2)
    if loc is not None:points.append(loc+normal*.0016)
   if len(points)>=3:surface_curve('Natural brow',points,.0014,brow)
- # Add ink accents only along the real facial surface, not floating geometry.
- for name,pts,rad,mat in [
-  ('mouth seam',[(x,6.67-.025*(1-(x/.26)**2)) for x in [-.26,-.19,-.10,0,.10,.19,.26]],.0011, toon('Lip seam',(.25,.085,.065))),
-  ('upper eyelid L',[(.308+x,7.29+.045*sin(pi*j/6)) for j,x in enumerate([-.15,-.10,-.05,0,.05,.10,.15])],.0012,brow),
-  ('upper eyelid R',[(-.308+x,7.29+.045*sin(pi*j/6)) for j,x in enumerate([-.15,-.10,-.05,0,.05,.10,.15])],.0012,brow)]:
-  points=[]
-  for x,y in pts:
-   # Transform using local anatomical proportions, then project onto the subdivided face.
-   nearest=min(range(13380),key=lambda i:(raw[i].x-x)**2+(raw[i].y-y)**2+max(0,1.0-raw[i].z)**2)
-   v=coords[nearest];loc,normal,_,_=tree.ray_cast(Vector((v.x,-1,v.z)),Vector((0,1,0)),2)
-   if loc is not None:points.append(loc+normal*.0009)
-  if len(points)>=3:surface_curve(name,points,rad,mat)
+ # No guessed mouth or eyelid curves: the anatomical surface defines both.
  return body
 for old,label in [(True,'padre'),(False,'hijo')]:
  s=setup();body=create_character(old)
