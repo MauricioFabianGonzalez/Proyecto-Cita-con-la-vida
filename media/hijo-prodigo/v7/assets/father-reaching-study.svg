@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 720">
+<title>Original V7 character study — father, three-quarter reaching pose</title>
+<defs><linearGradient id="robe" x2="1" y2="1"><stop stop-color="#d6a65e"/><stop offset="1" stop-color="#94613e"/></linearGradient><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#f3d0a1"/><stop offset="1" stop-color="#bd8062"/></linearGradient></defs>
+<g stroke="#594438" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#74513c" d="M155 621 Q144 652 125 669 Q120 680 160 681 L192 674 201 626 M253 624 L262 669 Q289 687 315 674 Q317 666 292 651 L283 621"/>
+<path fill="url(#robe)" d="M171 248 Q210 230 254 249 Q286 272 285 335 L300 627 Q231 653 146 630 L165 372 Q142 304 171 248Z"/>
+<path fill="#b47e48" stroke="none" d="M196 363 Q184 495 175 624 L197 629 Q220 474 211 370 M255 369 Q278 510 269 634 L286 630 270 371"/>
+<path fill="#e8d7ae" d="M176 249 Q152 252 139 281 L124 370 163 390 187 306 Q219 327 257 278 L268 253 249 239 Q213 270 176 249Z"/>
+<path fill="#c8b58d" stroke="none" d="M145 285 Q150 333 137 365 L158 375 174 302Z"/>
+<path fill="#78553e" d="M165 376 Q222 391 286 371 L287 388 Q226 408 164 393Z"/>
+<g id="reaching-arm"><path fill="#e8d7ae" d="M263 271 Q285 261 303 288 L335 337 385 306 401 333 Q354 383 327 378 Q305 373 275 340Z"/><path fill="url(#skin)" d="M383 309 L399 294 418 286 Q425 285 424 291 L410 302 438 294 Q446 295 441 301 L419 312 440 308 Q447 310 440 315 L420 324 433 324 Q440 328 432 332 L400 339Z"/></g>
+<path fill="url(#skin)" d="M192 211 L190 250 Q217 273 246 245 L240 207Z"/>
+<g id="head"><path fill="#8b8276" d="M168 161 Q150 103 180 80 Q221 50 263 83 Q286 105 276 151 L260 201 176 198Z"/>
+<path fill="url(#skin)" d="M180 119 Q203 99 245 110 Q266 124 265 153 L274 170 Q276 177 262 180 L258 203 Q245 230 218 235 Q188 228 178 200 L173 172 Q158 175 157 158 Q156 144 173 148Z"/>
+<path fill="#c5bdb0" d="M172 149 Q166 118 185 100 Q207 82 245 103 Q229 78 201 83 Q170 90 163 119Z"/>
+<path fill="#b4aa9a" d="M175 176 Q184 185 193 183 Q204 200 221 194 Q237 185 259 184 L258 206 Q248 233 218 245 Q184 230 177 204Z"/>
+<path fill="#ded4c3" stroke="none" d="M184 192 Q196 222 218 235 Q237 225 248 202 Q231 216 219 218 Q200 213 184 192Z"/>
+<path fill="none" d="M191 143 Q203 135 214 141 M239 140 Q250 136 258 143 M193 151 Q204 146 213 152 M240 151 Q249 147 256 152"/>
+<path fill="#493b32" stroke="none" d="M203 148 Q210 147 209 155 Q204 159 202 153Z M249 148 Q255 148 254 155 Q249 158 248 153Z"/>
+<path fill="none" d="M231 151 Q229 163 224 170 Q228 174 235 172 M213 188 Q231 195 244 184 M183 158 Q178 153 174 159 M187 166 L192 170 M254 164 L258 166"/>
+<path fill="none" stroke="#e2d9c9" stroke-width="1.6" d="M175 118 Q185 93 212 94 M181 110 Q205 91 230 101 M187 200 Q196 220 210 228 M239 216 L249 202"/>
+</g></g></svg>
