@@ -32,7 +32,12 @@ def blend_shape(old):
  def transform(v):
   w=max(0,min(1,(v.y-5.75)/.9));w=w*w*(3-2*w)
   v=v.copy()
-  v.x*=1+.075*w
+  v.x*=1+.10*w
+  # Enlarge the eye region smoothly, retaining the original eyelid topology.
+  ex=abs(v.x)-.31; ey=v.y-7.29
+  e=exp(-((ex/.34)**2+(ey/.27)**2))*max(0,min(1,(v.z-.65)/.45))
+  v.x+=math.copysign(ex*.13*e,v.x) if ex>=0 else -math.copysign(abs(ex)*.13*e,v.x)
+  v.y+=ey*.35*e
   v.z=.25+(v.z-.25)*(1+.04*w)
   v.y=5.75+(v.y-5.75)*(1+.045*w) if v.y>5.75 else v.y
   return Vector((v.x*factor,-v.z*factor,(v.y-floor)*factor))
@@ -117,13 +122,23 @@ def create_character(old):
    beard=max(chin,side)*.48
   tint=tuple(sk[q]*(1-beard)+hair_col[q]*beard for q in range(3))
   lipcol=(.35,.13,.095)
-  tint=tuple(tint[q]*(1-lip*.28)+lipcol[q]*lip*.65 for q in range(3))
+  tint=tuple(tint[q]*(1-lip*.45)+lipcol[q]*lip*.45 for q in range(3))
   col.data[j].color=(*tint,1)
  for poly in body.data.polygons:
   rr=[raw[ids[v]] for v in poly.vertices];x=sum(v.x for v in rr)/len(rr);y=sum(v.y for v in rr)/len(rr);z=sum(v.z for v in rr)/len(rr)
   # V-neck robe around anatomical shoulders. Leave neck skin visible.
   cutoff=5.70-.42*max(0,1-abs(x)/.68) if z>0 else 5.73
-  if y<cutoff:poly.material_index=1
+  if y<cutoff+.16:poly.material_index=1
+ # Hide the jagged material boundary beneath an independent tailored collar.
+ collar=toon('Collar linen',(.33,.12,.045) if old else (.055,.19,.20))
+ verts=[]; fs=[]
+ for j in range(96):
+  a=2*pi*j/96; front=max(0,-sin(a)); z=1.49-.045*front
+  for r in (0,1):
+   verts.append((cos(a)*(.078+.027*r),-.025+sin(a)*(.067+.028*r),z-.025*r))
+ for j in range(96):
+  n=(j+1)%96;fs.append((2*j,2*n,2*n+1,2*j+1))
+ mesh_from('Tailored collar', [Vector(v) for v in verts],fs,collar,1)
  # Scalp cap made from a continuous subset of the same head surface.
  scalp=[]
  for f in faces['body']:
@@ -135,9 +150,18 @@ def create_character(old):
  for i in set(j for f in scalp for j in f):
   n=(coords[i]-center).normalized()
   # One coherent surface with subdued volume.
-  scalp_coords[i]=coords[i]+n*(.008+(.010 if not old else .005)*max(0,n.z))
+  scalp_coords[i]=coords[i]+n*(.008+(.027 if not old else .015)*max(0,n.z)*(1+.25*sin(coords[i].x*48)))
  cap,ci=mesh_from('Continuous scalp hair',scalp_coords,scalp,hair,2)
  solid=cap.modifiers.new('hair thickness','SOLIDIFY');solid.thickness=.003
+ # Sculpted locks: tapered ribbons following the scalp, with directional highlights.
+ highlight=toon('Hair warm highlights',tuple(min(1,v*1.35+.018) for v in hair_col))
+ for j in range(13):
+  a=-1.2+j*.20
+  pts=[]
+  for t in range(9):
+   u=t/8;theta=.30+u*1.03
+   pts.append(center+Vector((sin(a+.35*u)*sin(theta)*.108,-cos(a+.35*u)*sin(theta)*.104,cos(theta)*.135)))
+  surface_curve('Swept hair strand %02d'%j,pts,.0015,highlight)
  # Anatomically placed eyes use the upstream eye helper geometry.
  for side in ('l','r'):
   ef=faces['helper-'+side+'-eye'];eye,ei=mesh_from('Eye '+side,coords,ef,ivory,2)
@@ -156,7 +180,7 @@ def create_character(old):
    t=j/6;xx=ec.x+side*(t-.5)*.046;zz=ec.z+.030+.008*sin(pi*t)-.004*t
    loc,normal,_,_=tree.ray_cast(Vector((xx,-1,zz)),Vector((0,1,0)),2)
    if loc is not None:points.append(loc+normal*.0016)
-  if len(points)>=3:surface_curve('Natural brow',points,.0028,brow)
+  if len(points)>=3:surface_curve('Natural brow',points,.0017,brow)
  # Add ink accents only along the real facial surface, not floating geometry.
  for name,pts,rad,mat in [
   ('mouth seam',[(x,6.67-.025*(1-(x/.26)**2)) for x in [-.26,-.19,-.10,0,.10,.19,.26]],.0011, toon('Lip seam',(.25,.085,.065))),
