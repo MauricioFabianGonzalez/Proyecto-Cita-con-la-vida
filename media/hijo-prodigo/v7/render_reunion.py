@@ -52,19 +52,21 @@ def frame(t):
         py=420+(i*47.3)%430+3*math.sin(t*.8+i)
         alpha=.10+.12*(.5+.5*math.sin(t*1.3+i))
         E.SubElement(scene,tag('circle'),cx=f'{px:.2f}',cy=f'{py:.2f}',r=str(.5+(i%3)*.35),fill='#ffe6b3',opacity=f'{alpha:.3f}')
-    fx=155+48*approach; sx=385-91*approach
+    fx=155+58*approach; sx=385-104*approach
+    # Ease into shoulder contact rather than leaving a gap at the hold.
+    fx+=7*embrace; sx-=7*embrace
     for x in (fx,sx):
         E.SubElement(scene,tag('ellipse'),cx=str(x),cy='812',rx='43',ry='10',fill='#493b29',opacity='.23')
     father=load('father-reaching-study.svg')
     son=load('son-returning-study.svg')
-    rotate(father,'reaching-arm',-18*(1-approach)+22*embrace,275,278)
+    rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
     rotate(father,'head',5*embrace+1.2*breathe,218,242)
-    rotate(son,'near-arm',-23*(1-approach)-16*embrace,176,270)
+    rotate(son,'near-arm',-23*(1-approach)+12*embrace,176,270)
     rotate(son,'far-arm',8*walk,270,275)
     rotate(son,'legs',4*walk,235,495)
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
-    character(scene,father,fx,810-2*breathe,.58,5*embrace,'f_')
-    character(scene,son,sx,810-abs(walk)*8,.55,-8*embrace,'s_')
+    character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
+    character(scene,son,sx,810-abs(walk)*8,.55,4*embrace,'s_')
     fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
     scene.append(fg)
     return E.tostring(scene,encoding='utf-8')
