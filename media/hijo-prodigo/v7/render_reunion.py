@@ -86,6 +86,12 @@ def frame(t):
     character(scene,son,sx,810-abs(walk)*8,.55,4*embrace,'s_')
     fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
     scene.append(fg)
+    # Near-plane olive, independent of the painted background. Keep the
+    # trunk outside the actors' silhouettes and let the canopy frame the sky.
+    olive=E.parse(ROOT/'art'/'olive-grove-painted-overlay.svg').getroot()
+    olive.set('width','540'); olive.set('height','960')
+    near=E.SubElement(scene,tag('g'),transform=f'translate({-14-12*approach:.3f} {-2*approach:.3f}) scale(1.025)')
+    near.append(olive)
     return E.tostring(scene,encoding='utf-8')
 
 def main():
