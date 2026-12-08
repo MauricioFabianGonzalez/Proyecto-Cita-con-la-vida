@@ -34,7 +34,24 @@ def character(scene, original, x,y,scale, tilt, prefix):
     g=E.SubElement(scene,tag('g'),transform=f'translate({x} {y}) scale({scale}) rotate({tilt} 240 675) translate(-240 -675)')
     g.append(node)
 
+def closeup(t):
+    # Editorial cut to a separately drawn embrace; animate the two arms
+    # around their shoulder pivots, then settle into a quiet hold.
+    scene=E.parse(ROOT/'embrace-pose-study.svg').getroot()
+    scene.set('width','720'); scene.set('height','1280')
+    settle=smooth((t-3.65)/1.05)
+    breath=math.sin((t-3.65)*3.0)
+    figures=next(e for e in scene if e.tag==tag('g') and e.get('stroke')=='#634d42')
+    paths=list(figures)
+    # The last four paths are sleeve/hand pairs, in depth order.
+    for pair,pivot,angle in [(paths[-4:-2],(510,700),-9*(1-settle)+.5*breath),(paths[-2:],(180,785),12*(1-settle)-.6*breath)]:
+        for p in pair:
+            p.set('transform',f'rotate({angle:.3f} {pivot[0]} {pivot[1]})')
+    return E.tostring(scene,encoding='utf-8')
+
 def frame(t):
+    if t>=3.65:
+        return closeup(t)
     approach=smooth((t-.35)/3.3)
     embrace=smooth((t-3.2)/1.15)
     walk=math.sin(t*math.pi*2*1.5)*(1-approach)
