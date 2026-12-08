@@ -40,12 +40,18 @@ def frame(t):
     walk=math.sin(t*math.pi*2*1.5)*(1-approach)
     breathe=math.sin(t*2.4)
     scene=E.Element(tag('svg'),width='720',height='1280',viewBox='0 0 540 960')
-    bg=load('reunion-landscape.svg')
+    bg=load('reunion-landscape-textured.svg')
     fg=group(bg,'foreground')
     bg.remove(fg)
     bg.set('width','540'); bg.set('height','960')
     group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
     scene.append(bg)
+    # Warm airborne dust, individually drifting in world space.
+    for i in range(28):
+        px=(i*83.71+ t*(2.1+i%4))%540
+        py=420+(i*47.3)%430+3*math.sin(t*.8+i)
+        alpha=.10+.12*(.5+.5*math.sin(t*1.3+i))
+        E.SubElement(scene,tag('circle'),cx=f'{px:.2f}',cy=f'{py:.2f}',r=str(.5+(i%3)*.35),fill='#ffe6b3',opacity=f'{alpha:.3f}')
     fx=155+48*approach; sx=385-91*approach
     for x in (fx,sx):
         E.SubElement(scene,tag('ellipse'),cx=str(x),cy='812',rx='43',ry='10',fill='#493b29',opacity='.23')
