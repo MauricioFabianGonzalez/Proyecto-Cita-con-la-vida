@@ -1,0 +1,74 @@
+"""Original V7 motion study. Requires Python 3, cairosvg, ffmpeg.
+Run from any directory: python render_reunion.py
+No network, paid services or published website changes.
+This is a blocking/rig test, not an approved artistic shot.
+"""
+from pathlib import Path
+import copy, math, subprocess, tempfile
+import xml.etree.ElementTree as E
+import cairosvg
+
+ROOT = Path(__file__).resolve().parent
+NS = 'http://www.w3.org/2000/svg'
+E.register_namespace('', NS)
+def tag(s): return '{'+NS+'}'+s
+def load(name): return E.parse(ROOT/'assets'/name).getroot()
+def group(root, ident):
+    return next(e for e in root.iter() if e.get('id') == ident)
+def smooth(x):
+    x=max(0,min(1,x))
+    return x*x*(3-2*x)
+def rotate(root, ident, angle, x,y):
+    group(root,ident).set('transform',f'rotate({angle} {x} {y})')
+def character(scene, original, x,y,scale, tilt, prefix):
+    node=copy.deepcopy(original)
+    # Avoid duplicate gradient IDs between nested SVGs.
+    ids={e.get('id'):prefix+e.get('id') for e in node.iter() if e.get('id')}
+    for e in node.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,ids[v])
+            else:
+                for old,new in ids.items(): v=v.replace('url(#'+old+')','url(#'+new+')')
+                e.set(k,v)
+    node.set('width','480'); node.set('height','720')
+    g=E.SubElement(scene,tag('g'),transform=f'translate({x} {y}) scale({scale}) rotate({tilt} 240 675) translate(-240 -675)')
+    g.append(node)
+
+def frame(t):
+    approach=smooth((t-.35)/3.3)
+    embrace=smooth((t-3.2)/1.15)
+    walk=math.sin(t*math.pi*2*1.5)*(1-approach)
+    breathe=math.sin(t*2.4)
+    scene=E.Element(tag('svg'),width='720',height='1280',viewBox='0 0 540 960')
+    bg=load('reunion-landscape.svg')
+    fg=group(bg,'foreground')
+    bg.remove(fg)
+    bg.set('width','540'); bg.set('height','960')
+    group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
+    scene.append(bg)
+    fx=155+48*approach; sx=385-91*approach
+    for x in (fx,sx):
+        E.SubElement(scene,tag('ellipse'),cx=str(x),cy='812',rx='43',ry='10',fill='#493b29',opacity='.23')
+    father=load('father-reaching-study.svg')
+    son=load('son-returning-study.svg')
+    rotate(father,'reaching-arm',-18*(1-approach)+22*embrace,275,278)
+    rotate(father,'head',5*embrace+1.2*breathe,218,242)
+    rotate(son,'near-arm',-23*(1-approach)-16*embrace,176,270)
+    rotate(son,'far-arm',8*walk,270,275)
+    rotate(son,'legs',4*walk,235,495)
+    rotate(son,'head',-10*embrace+1.5*breathe,220,245)
+    character(scene,father,fx,810-2*breathe,.58,5*embrace,'f_')
+    character(scene,son,sx,810-abs(walk)*8,.55,-8*embrace,'s_')
+    fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
+    scene.append(fg)
+    return E.tostring(scene,encoding='utf-8')
+
+def main():
+    output=ROOT/'reunion-motion-study.mp4'
+    if output.exists(): raise SystemExit('Existing render; move it before rerendering.')
+    with tempfile.TemporaryDirectory() as d:
+        for i in range(144):
+            cairosvg.svg2png(bytestring=frame(i/24),write_to=str(Path(d)/f'{i:04d}.png'))
+        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-framerate','24','-i',str(Path(d)/'%04d.png'),'-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height,r_frame_rate:format=duration','-of','json',str(output)],check=True)
+if __name__=='__main__': main()
