@@ -47,6 +47,26 @@ def closeup(t):
     for pair,pivot,angle in [(paths[-4:-2],(510,700),-5*(1-settle)+.5*breath),(paths[-2:],(180,785),7*(1-settle)-.6*breath)]:
         for p in pair:
             p.set('transform',f'rotate({angle:.3f} {pivot[0]} {pivot[1]})')
+    # Composite the atmosphere in output-pixel coordinates, independent of
+    # the embrace drawing's native viewBox. CairoSVG does not implement
+    # turbulence; use deterministic, translucent paper flecks instead.
+    view = [float(v) for v in scene.get('viewBox','0 0 720 1280').split()]
+    atmosphere=load('embrace-atmosphere.svg')
+    for child in list(atmosphere):
+        if child.get('filter') == 'url(#paper)':
+            atmosphere.remove(child)
+    atmosphere.set('x',str(view[0])); atmosphere.set('y',str(view[1]))
+    atmosphere.set('width',str(view[2])); atmosphere.set('height',str(view[3]))
+    scene.append(atmosphere)
+    import random
+    rng=random.Random(27)
+    grain=E.SubElement(scene,tag('g'),opacity='.12')
+    for _ in range(1100):
+        x=view[0]+rng.random()*view[2]
+        y=view[1]+rng.random()*view[3]
+        E.SubElement(grain,tag('circle'),cx=f'{x:.2f}',cy=f'{y:.2f}',
+                     r=f'{rng.uniform(.18,.65)*view[2]/720:.3f}',
+                     fill=rng.choice(('#fff1d4','#694b37')))
     return E.tostring(scene,encoding='utf-8')
 
 def frame(t):
