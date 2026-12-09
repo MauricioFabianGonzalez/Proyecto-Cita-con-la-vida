@@ -79,6 +79,15 @@ def closeup(t):
     atmosphere.set('x',str(view[0])); atmosphere.set('y',str(view[1]))
     atmosphere.set('width',str(view[2])); atmosphere.set('height',str(view[3]))
     scene.append(atmosphere)
+    # Foreground olive in the close shot: subtle wind-driven sway, with
+    # its root outside the frame and leaves confined to the lower left.
+    olive=load('olive-foreground.svg')
+    olive.set('width',str(view[2])); olive.set('height',str(view[3]))
+    olive.set('x',str(view[0])); olive.set('y',str(view[1]))
+    pivot_x=view[0]; pivot_y=view[1]+view[3]
+    sway=1.4*math.sin((t-3.65)*1.8)
+    near=E.SubElement(scene,tag('g'),transform=f'translate({-view[2]*.025*settle:.3f} 0) rotate({sway:.3f} {pivot_x} {pivot_y})')
+    near.append(olive)
     import random
     rng=random.Random(27)
     grain=E.SubElement(scene,tag('g'),opacity='.12')
