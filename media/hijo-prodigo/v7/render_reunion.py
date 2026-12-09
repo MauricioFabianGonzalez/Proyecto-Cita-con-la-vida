@@ -47,6 +47,27 @@ def closeup(t):
     for pair,pivot,angle in [(paths[-4:-2],(510,700),-5*(1-settle)+.5*breath),(paths[-2:],(180,785),7*(1-settle)-.6*breath)]:
         for p in pair:
             p.set('transform',f'rotate({angle:.3f} {pivot[0]} {pivot[1]})')
+    # Replace the schematic foreground hand with the original articulated
+    # hand study. Keep the wrist anchored to the sleeve and inherit its
+    # shoulder rotation so the hand never slides independently.
+    old_hand=paths[-1]
+    hand=load('embrace-hand-study.svg')
+    hand.set('width','480'); hand.set('height','300')
+    # Namespace the study's paint servers before nesting.
+    for e in hand.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,'embrace_hand_'+v)
+            else: e.set(k,v.replace('url(#skin)','url(#embrace_hand_skin)').replace('url(#cloth)','url(#embrace_hand_cloth)'))
+    # The sleeve already exists in the pose; omit the study's extra cuff.
+    artwork=next(e for e in hand if e.tag==tag('g'))
+    for child in list(artwork)[:2]:
+        artwork.remove(child)
+    wrist=E.Element(tag('g'),transform=old_hand.get('transform',''))
+    placement=E.SubElement(wrist,tag('g'),transform='translate(497 789) rotate(-48) scale(.29) translate(-119 -181)')
+    placement.append(hand)
+    index=list(figures).index(old_hand)
+    figures.remove(old_hand)
+    figures.insert(index,wrist)
     # Composite the atmosphere in output-pixel coordinates, independent of
     # the embrace drawing's native viewBox. CairoSVG does not implement
     # turbulence; use deterministic, translucent paper flecks instead.
