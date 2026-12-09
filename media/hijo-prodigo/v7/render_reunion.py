@@ -44,7 +44,7 @@ def closeup(t):
     figures=next(e for e in scene if e.tag==tag('g') and e.get('stroke')=='#634d42')
     paths=list(figures)
     # The last four paths are sleeve/hand pairs, in depth order.
-    for pair,pivot,angle in [(paths[-4:-2],(510,700),-9*(1-settle)+.5*breath),(paths[-2:],(180,785),12*(1-settle)-.6*breath)]:
+    for pair,pivot,angle in [(paths[-4:-2],(510,700),-5*(1-settle)+.5*breath),(paths[-2:],(180,785),7*(1-settle)-.6*breath)]:
         for p in pair:
             p.set('transform',f'rotate({angle:.3f} {pivot[0]} {pivot[1]})')
     return E.tostring(scene,encoding='utf-8')
@@ -52,9 +52,11 @@ def closeup(t):
 def frame(t):
     if t>=3.65:
         return closeup(t)
-    approach=smooth((t-.35)/3.3)
-    embrace=smooth((t-3.2)/1.15)
-    walk=math.sin(t*math.pi*2*1.5)*(1-approach)
+    approach=smooth((t-.35)/2.85)
+    # Finish the contact before the editorial cut; otherwise the wide shot
+    # jumps from an unfinished reach to a fully closed embrace.
+    embrace=smooth((t-2.85)/.75)
+    walk=math.sin(t*math.pi*2*1.5)*(1-smooth((t-2.55)/.65))
     breathe=math.sin(t*2.4)
     scene=E.Element(tag('svg'),width='720',height='1280',viewBox='0 0 540 960')
     bg=load('reunion-landscape-textured.svg')
