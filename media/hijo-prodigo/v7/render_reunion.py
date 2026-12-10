@@ -147,7 +147,20 @@ def frame(t):
     rotate(father,'head',5*embrace+1.2*breathe,218,242)
     rotate(son,'near-arm',-23*(1-approach)+12*embrace,176,270)
     rotate(son,'far-arm',8*walk,270,275)
-    rotate(son,'legs',4*walk,235,495)
+    # Alternate the independently drawn legs around their hip pivots.
+    legs=group(son,'legs')
+    for shape in list(legs):
+        halves=shape.get('d').split(' M',1)
+        if len(halves)!=2:
+            raise ValueError('Expected two leg subpaths')
+        for side,d in enumerate((halves[0],'M'+halves[1])):
+            part=copy.deepcopy(shape)
+            part.set('d',d)
+            pivot=207 if side==0 else 258
+            angle=(1 if side==0 else -1)*9*walk
+            part.set('transform',f'rotate({angle:.3f} {pivot} 495)')
+            legs.append(part)
+        legs.remove(shape)
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
     character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
     character(scene,son,sx,810-abs(walk)*8,.55,4*embrace,'s_')
