@@ -228,11 +228,11 @@ def frame(t):
     art=next(e for e in study if e.tag==tag('g'))
     parts=list(art)
     # Keep only the head, excluding the bust, neck and collar.
-    for i in (0,1,15,16):
+    for i in (0,1,14,15):
         art.remove(parts[i])
     blink=max(0,1-abs(t-1.15)/.105)
     closed=max(blink,smooth((t-3.05)/.48))
-    for p in parts[9:12]:
+    for p in parts[8:11]:
         p.set('opacity',f'{1-closed:.3f}')
     E.SubElement(art,tag('path'),d='M94 126 Q108 131 122 126 M150 124 Q161 129 172 124',fill='none',stroke='#634333',opacity=f'{closed:.3f}')
     for e in study.iter():
