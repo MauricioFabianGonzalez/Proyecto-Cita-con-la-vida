@@ -161,6 +161,17 @@ def frame(t):
             part.set('transform',f'rotate({angle:.3f} {pivot} 495)')
             legs.append(part)
         legs.remove(shape)
+    # Draw a brief blink and a soft closing of the eyes as contact nears.
+    # Preserve the original eye shapes outside the blink interval.
+    head=group(son,'head')
+    blink=max(0,1-abs(t-1.15)/.105)
+    closed=max(blink,smooth((t-3.05)/.48))
+    for p in list(head):
+        d=p.get('d','')
+        if d.startswith(('M172 154','M177 151','M179 151')):
+            p.set('opacity',f'{1-closed:.3f}')
+    if closed>.001:
+        E.SubElement(head,tag('path'),d='M172 154 Q182 158 192 154 M208 154 Q219 158 230 154',fill='none',stroke='#634637',**{'stroke-width':'1.7','opacity':f'{closed:.3f}'})
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
     character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
     character(scene,son,sx,810-abs(walk)*8,.55,4*embrace,'s_')
