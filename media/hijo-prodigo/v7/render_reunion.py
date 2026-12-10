@@ -68,6 +68,21 @@ def closeup(t):
     index=list(figures).index(old_hand)
     figures.remove(old_hand)
     figures.insert(index,wrist)
+    # Cloth shading must follow the sleeve, not float over the animated arm.
+    # The pose's final two groups contain the painted fold overlays.
+    # Move the sleeve-specific paths into the corresponding rotating pair.
+    overlays=[e for e in scene if e.tag==tag('g') and e is not figures]
+    for overlay in overlays:
+        for p in list(overlay):
+            d=p.get('d','')
+            if d.startswith(('M205 787','M202 778','M206 805','M367 890')):
+                overlay.remove(p)
+                p.set('transform',paths[-2].get('transform',''))
+                figures.insert(list(figures).index(wrist),p)
+            elif d.startswith('M257 748'):
+                overlay.remove(p)
+                p.set('transform',paths[-4].get('transform',''))
+                figures.insert(list(figures).index(paths[-3]),p)
     # Composite the atmosphere in output-pixel coordinates, independent of
     # the embrace drawing's native viewBox. CairoSVG does not implement
     # turbulence; use deterministic, translucent paper flecks instead.
