@@ -172,24 +172,37 @@ def frame(t):
     rotate(father,'head',5*embrace+1.2*breathe,218,242)
     rotate(son,'near-arm',-23*(1-approach)+12*embrace,176,270)
     rotate(son,'far-arm',8*walk,270,275)
-    # Alternate the independently drawn legs around their hip pivots.
+    # World-space foot contacts: draw continuous cloth around the IK chain.
     legs=group(son,'legs')
-    for shape in list(legs):
-        halves=shape.get('d').split(' M',1)
-        if len(halves)!=2:
-            raise ValueError('Expected two leg subpaths')
-        for side,d in enumerate((halves[0],'M'+halves[1])):
-            part=copy.deepcopy(shape)
-            part.set('d',d)
-            pivot=207 if side==0 else 258
-            angle=(1 if side==0 else -1)*9*walk
-            # Lift only the swing foot; the opposite leg bears weight.
-            # Apply the same transform to trousers and sandal subpaths.
-            swing=max(0,(1 if side==0 else -1)*walk)
-            lift=14*swing
-            part.set('transform',f'translate(0 {-lift:.3f}) rotate({angle:.3f} {pivot} 495)')
-            legs.append(part)
-        legs.remove(shape)
+    for shape in list(legs): legs.remove(shape)
+    from foot_contact import knee_position, ankle_path
+    scale=.55
+    # Body transform is kept upright in the walking shot so planted feet
+    # remain fixed in scene coordinates. The head and arms carry the lean.
+    body_y=810-abs(walk)*2
+    def center_at(time):
+        return 385-104*smooth((time-.35)/2.85)-7*smooth((time-2.85)/.75)
+    for side,offset in enumerate((-25,25)):
+        cycle=max(0,(t-.35)*1.5)+side*.5
+        n=math.floor(cycle); phase=cycle-n
+        begin=.35+(n-side*.5)/1.5
+        finish=begin+1/1.5
+        start=(center_at(begin)+offset*scale,810)
+        end=(center_at(finish)+offset*scale,810)
+        ankle_world=ankle_path(start,end,phase,lift=9)
+        ax=240+(ankle_world[0]-sx)/scale
+        ay=675+(ankle_world[1]-body_y)/scale-17
+        hip=(240+offset,495)
+        knee=knee_position(hip,(ax,ay),94,94,bend=1)
+        kx,ky=knee
+        hx,hy=hip
+        # Single continuous silhouette avoids seams at the bent knee.
+        E.SubElement(legs,tag('path'),fill='#88745c',
+            d=f'M{hx-22} {hy} Q{kx-24} {ky-12} {kx-20} {ky} L{ax-16} {ay} Q{ax} {ay+8} {ax+17} {ay} L{kx+20} {ky} Q{kx+24} {ky-12} {hx+22} {hy} Z')
+        E.SubElement(legs,tag('path'),fill='none',stroke='#b09a79',
+            d=f'M{hx-9} {hy+25} Q{kx-10} {ky} {ax-7} {ay-8}')
+        E.SubElement(legs,tag('path'),fill='#74513c',
+            d=f'M{ax-15} {ay-4} Q{ax-23} {ay+8} {ax-40} {ay+12} Q{ax-46} {ay+17} {ax-28} {ay+17} L{ax+15} {ay+17} Q{ax+22} {ay+13} {ax+16} {ay-4} Z')
     # Draw a brief blink and a soft closing of the eyes as contact nears.
     # Preserve the original eye shapes outside the blink interval.
     head=group(son,'head')
@@ -203,7 +216,7 @@ def frame(t):
         E.SubElement(head,tag('path'),d='M172 154 Q182 158 192 154 M208 154 Q219 158 230 154',fill='none',stroke='#634637',**{'stroke-width':'1.7','opacity':f'{closed:.3f}'})
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
     character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
-    character(scene,son,sx,810-abs(walk)*2,.55,4*embrace,'s_')
+    character(scene,son,sx,body_y,.55,0,'s_')
     fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
     scene.append(fg)
     # Near-plane olive, independent of the painted background. Keep the
