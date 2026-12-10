@@ -148,8 +148,24 @@ def frame(t):
     fx=155+58*approach; sx=385-104*approach
     # Ease into shoulder contact rather than leaving a gap at the hold.
     fx+=7*embrace; sx-=7*embrace
-    for x in (fx,sx):
-        E.SubElement(scene,tag('ellipse'),cx=str(x),cy='812',rx='43',ry='10',fill='#493b29',opacity='.23')
+    # Layered contact shadows soften the hard ellipse and keep the
+    # walking figure grounded as its weight transfers between feet.
+    for x, lift in ((fx,0),(sx,abs(walk)*8)):
+        for j in range(8):
+            E.SubElement(scene,tag('ellipse'),cx=f'{x+2*j:.2f}',cy=f'{812+j*.65:.2f}',
+                         rx=f'{27+j*3+lift*.5:.2f}',ry=f'{4+j*1.2:.2f}',
+                         fill='#493b29',opacity=f'{(.045 if j<4 else .025)*(1-lift*.035):.3f}')
+    # Small dust puffs follow the alternating footfalls, not the camera.
+    for step in range(5):
+        impact=.35+step/1.5
+        age=t-impact
+        if 0<=age<.55:
+            at=smooth((impact-.35)/2.85)
+            foot=385-104*at+(-1 if step%2 else 1)*12
+            for k in range(6):
+                E.SubElement(scene,tag('ellipse'),cx=f'{foot+(k-2.5)*age*17:.2f}',
+                             cy=f'{810-age*(8+k*2):.2f}',rx=f'{1+age*5:.2f}',ry=f'{.6+age*2:.2f}',
+                             fill='#d9bc8a',opacity=f'{.22*(1-age/.55):.3f}')
     father=load('father-reaching-study.svg')
     son=load('son-returning-study.svg')
     rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
