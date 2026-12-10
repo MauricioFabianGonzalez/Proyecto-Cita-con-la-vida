@@ -222,17 +222,28 @@ def frame(t):
             d=f'M{hx-9} {hy+25} Q{kx-10} {ky} {ax-7} {ay-8}')
         E.SubElement(legs,tag('path'),fill='#74513c',
             d=f'M{ax-15} {ay-4} Q{ax-23} {ay+8} {ax-40} {ay+12} Q{ax-46} {ay+17} {ax-28} {ay+17} L{ax+15} {ay+17} Q{ax+22} {ay+13} {ax+16} {ay-4} Z')
-    # Draw a brief blink and a soft closing of the eyes as contact nears.
-    # Preserve the original eye shapes outside the blink interval.
+    # Original portrait faces right; mirror it toward the father.
     head=group(son,'head')
+    study=load('son-expression-study.svg')
+    art=next(e for e in study if e.tag==tag('g'))
+    parts=list(art)
+    # Keep only the head, excluding the bust, neck and collar.
+    for i in (0,1,15,16):
+        art.remove(parts[i])
     blink=max(0,1-abs(t-1.15)/.105)
     closed=max(blink,smooth((t-3.05)/.48))
-    for p in list(head):
-        d=p.get('d','')
-        if d.startswith(('M172 154','M177 151','M179 151')):
-            p.set('opacity',f'{1-closed:.3f}')
-    if closed>.001:
-        E.SubElement(head,tag('path'),d='M172 154 Q182 158 192 154 M208 154 Q219 158 230 154',fill='none',stroke='#634637',**{'stroke-width':'1.7','opacity':f'{closed:.3f}'})
+    for p in parts[9:12]:
+        p.set('opacity',f'{1-closed:.3f}')
+    E.SubElement(art,tag('path'),d='M94 126 Q108 131 122 126 M150 124 Q161 129 172 124',fill='none',stroke='#634333',opacity=f'{closed:.3f}')
+    for e in study.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,'son_portrait_'+v)
+            else: e.set(k,v.replace('url(#skin)','url(#son_portrait_skin)').replace('url(#cloth)','url(#son_portrait_cloth)'))
+    study.set('width','240'); study.set('height','300')
+    for p in list(head): head.remove(p)
+    # Crown y=24 maps to 65; chin y=207 maps to 233.
+    placement=E.SubElement(head,tag('g'),transform='translate(322 43) scale(-.92 .92)')
+    placement.append(study)
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
     character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
     character(scene,son,sx,body_y,.55,0,'s_')
