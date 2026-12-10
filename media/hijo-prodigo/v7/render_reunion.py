@@ -130,6 +130,15 @@ def frame(t):
     bg.set('width','540'); bg.set('height','960')
     group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
     scene.append(bg)
+    # Soft atmospheric wash: break the flat distant silhouettes with
+    # translucent, irregular horizontal strokes, behind the actors.
+    haze=E.SubElement(scene,tag('g'),opacity='.22')
+    for i in range(36):
+        x=(i*73.17)%540
+        y=315+(i*31.71)%180
+        w=18+(i*13)%64
+        E.SubElement(haze,tag('path'),d=f'M{x:.2f} {y:.2f} q{w*.45:.2f} -4 {w:.2f} 1',
+                     fill='none',stroke='#e8d4ad',**{'stroke-width':str(1+i%3),'stroke-linecap':'round','opacity':'.35'})
     # Warm airborne dust, individually drifting in world space.
     for i in range(28):
         px=(i*83.71+ t*(2.1+i%4))%540
