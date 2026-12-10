@@ -169,6 +169,25 @@ def frame(t):
     father=load('father-reaching-study.svg')
     son=load('son-returning-study.svg')
     rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
+    # Use the original three-quarter expression study as the articulated
+    # head, retaining the existing body, neck and shoulder silhouette.
+    study=load('father-expression-study-02.svg')
+    art=next(e for e in study if e.tag==tag('g'))
+    # First three paths are the bust garments and neck; the rig owns those.
+    for p in list(art)[:3]:
+        art.remove(p)
+    # Match the study's chin and crown to the existing head pivot.
+    study.set('width','360'); study.set('height','420')
+    head=group(father,'head')
+    for p in list(head): head.remove(p)
+    # Avoid collisions with the body's skin gradient before character()
+    # applies its scene-wide prefix.
+    for e in study.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,'portrait_'+v)
+            else: e.set(k,v.replace('url(#skin)','url(#portrait_skin)').replace('url(#hair)','url(#portrait_hair)'))
+    placement=E.SubElement(head,tag('g'),transform='translate(106 51) scale(.61)')
+    placement.append(study)
     rotate(father,'head',5*embrace+1.2*breathe,218,242)
     rotate(son,'near-arm',-23*(1-approach)+12*embrace,176,270)
     rotate(son,'far-arm',8*walk,270,275)
