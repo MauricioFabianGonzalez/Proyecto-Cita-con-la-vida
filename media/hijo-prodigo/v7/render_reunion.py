@@ -150,7 +150,7 @@ def frame(t):
     fx+=7*embrace; sx-=7*embrace
     # Layered contact shadows soften the hard ellipse and keep the
     # walking figure grounded as its weight transfers between feet.
-    for x, lift in ((fx,0),(sx,abs(walk)*8)):
+    for x, lift in ((fx,0),(sx,abs(walk)*2)):
         for j in range(8):
             E.SubElement(scene,tag('ellipse'),cx=f'{x+2*j:.2f}',cy=f'{812+j*.65:.2f}',
                          rx=f'{27+j*3+lift*.5:.2f}',ry=f'{4+j*1.2:.2f}',
@@ -183,7 +183,11 @@ def frame(t):
             part.set('d',d)
             pivot=207 if side==0 else 258
             angle=(1 if side==0 else -1)*9*walk
-            part.set('transform',f'rotate({angle:.3f} {pivot} 495)')
+            # Lift only the swing foot; the opposite leg bears weight.
+            # Apply the same transform to trousers and sandal subpaths.
+            swing=max(0,(1 if side==0 else -1)*walk)
+            lift=14*swing
+            part.set('transform',f'translate(0 {-lift:.3f}) rotate({angle:.3f} {pivot} 495)')
             legs.append(part)
         legs.remove(shape)
     # Draw a brief blink and a soft closing of the eyes as contact nears.
@@ -199,7 +203,7 @@ def frame(t):
         E.SubElement(head,tag('path'),d='M172 154 Q182 158 192 154 M208 154 Q219 158 230 154',fill='none',stroke='#634637',**{'stroke-width':'1.7','opacity':f'{closed:.3f}'})
     rotate(son,'head',-10*embrace+1.5*breathe,220,245)
     character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
-    character(scene,son,sx,810-abs(walk)*8,.55,4*embrace,'s_')
+    character(scene,son,sx,810-abs(walk)*2,.55,4*embrace,'s_')
     fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
     scene.append(fg)
     # Near-plane olive, independent of the painted background. Keep the
