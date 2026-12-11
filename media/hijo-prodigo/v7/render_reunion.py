@@ -43,6 +43,27 @@ def closeup(t):
     breath=math.sin((t-3.65)*3.0)
     figures=next(e for e in scene if e.tag==tag('g') and e.get('stroke')=='#634d42')
     paths=list(figures)
+    # Replace the old schematic close-up heads with the original profile
+    # study. Preserve necks and torso layering; fit each profile to its
+    # existing crown and chin landmarks. Both faces look inward.
+    profiles=load('reunion-face-study-refinement.svg')
+    defs=next(e for e in scene if e.tag==tag('defs'))
+    paint=copy.deepcopy(group(profiles,'skin'))
+    paint.set('id','profile_skin')
+    defs.append(paint)
+    for ident,old,placement in (
+        ('son',paths[2:7],'translate(520 388) scale(-1.03 1.03)'),
+        ('father',paths[10:16],'translate(174 407) scale(1.08)'),
+    ):
+        profile=copy.deepcopy(group(profiles,ident))
+        profile.attrib.pop('transform',None)
+        for e in profile.iter():
+            if e.get('fill')=='url(#skin)': e.set('fill','url(#profile_skin)')
+        # Profile art uses local coordinates; retain original neck below.
+        profile.set('transform',placement)
+        index=list(figures).index(old[0])
+        for element in old: figures.remove(element)
+        figures.insert(index,profile)
     # The last four paths are sleeve/hand pairs, in depth order.
     for pair,pivot,angle in [(paths[-4:-2],(510,700),-5*(1-settle)+.5*breath),(paths[-2:],(180,785),7*(1-settle)-.6*breath)]:
         for p in pair:
