@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480">
+<defs><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#edc39b"/><stop offset="1" stop-color="#ae7153"/></linearGradient><linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="#e7d4af"/><stop offset="1" stop-color="#9b805e"/></linearGradient></defs>
+<!-- Independent continuous head-neck-shoulder studies; transparent canvas. -->
+<g id="father" stroke="#594337" stroke-width="2.5" stroke-linejoin="round">
+<path fill="url(#skin)" d="M73 385 Q91 337 124 321 L133 275 Q110 251 108 218 Q94 192 104 152 Q118 111 164 104 Q208 101 229 137 Q242 158 238 181 L251 207 Q254 214 239 219 L237 237 Q234 261 209 270 L205 313 Q247 334 264 385Z"/>
+<path fill="#aaa69b" d="M108 218 Q82 189 97 148 Q111 99 163 96 Q211 93 232 139 Q210 126 191 132 Q165 153 133 156 L129 192 Q111 177 108 218Z"/>
+<path fill="#b9b3a4" d="M139 231 Q156 249 181 246 Q206 237 237 237 Q232 264 207 281 Q177 290 155 271Z"/>
+<path fill="url(#cloth)" d="M73 385 Q85 345 124 321 Q160 350 205 313 Q248 333 264 385 L279 451 H58Z"/>
+<path fill="none" stroke-linecap="round" d="M199 181 Q212 174 225 181 M206 194 Q215 199 222 194 M221 225 Q230 227 237 223 M145 205 Q131 192 129 208 Q130 222 143 225 M124 331 Q139 372 132 441 M205 325 Q193 364 207 440"/>
+</g>
+<g id="son" stroke="#49382e" stroke-width="2.5" stroke-linejoin="round">
+<path fill="url(#skin)" d="M356 389 Q373 342 415 320 L423 277 Q398 266 391 243 L387 225 Q373 221 378 213 L391 189 Q386 157 406 132 Q432 103 474 114 Q522 126 528 175 Q531 221 506 250 L502 320 Q548 340 566 389Z"/>
+<path fill="#4d352a" d="M391 189 Q375 153 400 123 Q424 94 463 105 Q500 96 523 132 Q548 166 526 216 L507 229 Q519 199 504 190 Q490 184 486 207 Q469 178 471 151 Q436 171 410 153 Q400 171 391 189Z"/>
+<path fill="#37646b" d="M356 389 Q374 341 415 320 Q453 347 502 320 Q549 339 566 389 L580 451 H341Z"/>
+<path fill="none" stroke-linecap="round" d="M399 187 Q412 180 425 186 M399 199 Q409 204 417 199 M389 240 Q401 245 410 238 M490 208 Q501 194 506 205 Q510 218 497 225 M415 330 Q430 376 421 443 M502 331 Q486 378 496 441"/>
+</g></svg>
