@@ -178,13 +178,23 @@ def frame(t):
     fx=155+58*approach; sx=385-104*approach
     # Ease into shoulder contact rather than leaving a gap at the hold.
     fx+=7*embrace; sx-=7*embrace
-    # Layered contact shadows soften the hard ellipse and keep the
-    # walking figure grounded as its weight transfers between feet.
-    for x, lift in ((fx,0),(sx,abs(walk)*2)):
-        for j in range(8):
-            E.SubElement(scene,tag('ellipse'),cx=f'{x+2*j:.2f}',cy=f'{812+j*.65:.2f}',
-                         rx=f'{27+j*3+lift*.5:.2f}',ry=f'{4+j*1.2:.2f}',
-                         fill='#493b29',opacity=f'{(.045 if j<4 else .025)*(1-lift*.035):.3f}')
+    # Painted contact layer, anchored to each actor in world coordinates.
+    # Keep dust separate from the shadow so it can dissipate after landing.
+    for idx,(x,lift) in enumerate(((fx,0),(sx,abs(walk)*2))):
+        contact=load('reunion-ground-contact.svg')
+        ids={e.get('id'):f'contact{idx}_'+e.get('id') for e in contact.iter() if e.get('id')}
+        for e in contact.iter():
+            for k,v in list(e.attrib.items()):
+                if k=='id': e.set(k,ids[v])
+                else:
+                    for old,new in ids.items():
+                        v=v.replace('url(#'+old+')','url(#'+new+')')
+                    e.set(k,v)
+        group(contact,ids['dust']).set('opacity',f'{(.12 if idx==0 else .65*(1-embrace)):.3f}')
+        contact.set('width','108'); contact.set('height','30')
+        contact.set('x',f'{x-54:.3f}'); contact.set('y','791')
+        contact.set('opacity',f'{1-lift*.07:.3f}')
+        scene.append(contact)
     # Small dust puffs follow the alternating footfalls, not the camera.
     for step in range(5):
         impact=.35+step/1.5
