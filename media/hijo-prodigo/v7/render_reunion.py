@@ -223,13 +223,16 @@ def frame(t):
     def center_at(time):
         return 385-104*smooth((time-.35)/2.85)-7*smooth((time-2.85)/.75)
     for side,offset in enumerate((-25,25)):
-        cycle=max(0,(t-.35)*1.5)+side*.5
+        cycle=max(0,(min(t,3.60)-.35)*1.5)+side*.5
         n=math.floor(cycle); phase=cycle-n
         begin=.35+(n-side*.5)/1.5
         finish=begin+1/1.5
         start=(center_at(begin)+offset*scale,810)
         end=(center_at(finish)+offset*scale,810)
         ankle_world=ankle_path(start,end,phase,lift=9)
+        # Settle both feet into the final contact before the close-up cut.
+        stop=smooth((t-3.15)/.45)
+        ankle_world=(ankle_world[0]*(1-stop)+(center_at(3.60)+offset*scale)*stop, ankle_world[1]*(1-stop)+810*stop)
         ax=240+(ankle_world[0]-sx)/scale
         ay=675+(ankle_world[1]-body_y)/scale-17
         hip=(240+offset,495)
