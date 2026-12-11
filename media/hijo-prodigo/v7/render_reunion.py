@@ -151,6 +151,15 @@ def frame(t):
     bg.set('width','540'); bg.set('height','960')
     group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
     scene.append(bg)
+    # A distant swallow crosses the upper sky, with independently drawn
+    # wing poses. Use the actual groups rather than SVG2 href references.
+    bird=load('distant-swallow.svg')
+    flight=E.SubElement(scene,tag('g'),opacity='.68',
+        transform=f'translate({45+82*t:.2f} {185+9*math.sin(t*2.1):.2f}) scale(.115)')
+    phase=int(t*12)%4
+    pose=('up','level','down','level')[phase]
+    for ident in (pose,'body'):
+        flight.append(copy.deepcopy(group(bird,ident)))
     # Soft atmospheric wash: break the flat distant silhouettes with
     # translucent, irregular horizontal strokes, behind the actors.
     haze=E.SubElement(scene,tag('g'),opacity='.22')
