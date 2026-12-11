@@ -103,6 +103,27 @@ def closeup(t):
     sway=1.4*math.sin((t-3.65)*1.8)
     near=E.SubElement(scene,tag('g'),transform=f'translate({-view[2]*.025*settle:.3f} 0) rotate({sway:.3f} {pivot_x} {pivot_y})')
     near.append(olive)
+    # Original upper canopy: separate depth plane, counter-sway to the
+    # lower branch. Keep the central faces clear in the close shot.
+    canopy=load('foreground-olive.svg')
+    canopy.set('width',str(view[2])); canopy.set('height',str(view[3]))
+    canopy.set('x',str(view[0])); canopy.set('y',str(view[1]))
+    # CairoSVG uses xlink for SVG 1.1 references; namespace paint IDs
+    # to avoid collisions with the lower olive layer.
+    ids={e.get('id'):'upper_'+e.get('id') for e in canopy.iter() if e.get('id')}
+    for e in canopy.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,ids[v])
+            elif k=='href':
+                del e.attrib[k]
+                e.set('{http://www.w3.org/1999/xlink}href','#'+ids[v[1:]])
+            else:
+                for old,new in ids.items():
+                    v=v.replace('url(#'+old+')','url(#'+new+')')
+                e.set(k,v)
+    upper=E.SubElement(scene,tag('g'),opacity='.88',
+        transform=f'translate({-view[2]*.018*settle:.3f} 0) rotate({-.9*math.sin((t-3.65)*1.8+.6):.3f} {view[0]} {view[1]})')
+    upper.append(canopy)
     import random
     rng=random.Random(27)
     grain=E.SubElement(scene,tag('g'),opacity='.12')
