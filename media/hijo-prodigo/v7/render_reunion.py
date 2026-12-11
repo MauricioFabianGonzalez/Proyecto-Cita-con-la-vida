@@ -43,23 +43,23 @@ def closeup(t):
     breath=math.sin((t-3.65)*3.0)
     figures=next(e for e in scene if e.tag==tag('g') and e.get('stroke')=='#634d42')
     paths=list(figures)
-    # Replace the old schematic close-up heads with the original profile
-    # study. Preserve necks and torso layering; fit each profile to its
-    # existing crown and chin landmarks. Both faces look inward.
-    profiles=load('reunion-face-study-refinement.svg')
+    # Continuous head, neck and shoulder drawings replace the separate
+    # neck and profile layers. Keep torso silhouettes and arm depth order.
+    study=load('reunion-neck-study.svg')
     defs=next(e for e in scene if e.tag==tag('defs'))
-    paint=copy.deepcopy(group(profiles,'skin'))
-    paint.set('id','profile_skin')
-    defs.append(paint)
+    for ident in ('skin','cloth'):
+        paint=copy.deepcopy(group(study,ident))
+        paint.set('id','neck_'+ident)
+        defs.append(paint)
     for ident,old,placement in (
-        ('son',paths[2:7],'translate(520 388) scale(-1.03 1.03)'),
-        ('father',paths[10:16],'translate(174 407) scale(1.08)'),
+        ('son',paths[1:7],'translate(-16 294) scale(.94)'),
+        ('father',paths[8:16],'translate(112 333) scale(.96)'),
     ):
-        profile=copy.deepcopy(group(profiles,ident))
-        profile.attrib.pop('transform',None)
+        profile=copy.deepcopy(group(study,ident))
         for e in profile.iter():
-            if e.get('fill')=='url(#skin)': e.set('fill','url(#profile_skin)')
-        # Profile art uses local coordinates; retain original neck below.
+            for paint in ('skin','cloth'):
+                if e.get('fill')=='url(#'+paint+')':
+                    e.set('fill','url(#neck_'+paint+')')
         profile.set('transform',placement)
         index=list(figures).index(old[0])
         for element in old: figures.remove(element)
