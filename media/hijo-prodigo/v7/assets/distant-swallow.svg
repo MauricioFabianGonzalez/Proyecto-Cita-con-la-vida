@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="120" viewBox="0 0 240 120">
+<!-- Original vector study: distant swallow, three independent wing poses sharing body anchor (120,60). -->
+<defs>
+<g id="body"><path fill="#66594f" d="M95 61 Q108 49 125 54 Q137 51 145 57 L154 60 L143 64 Q128 70 112 66 L91 79 L99 65 L83 69Z"/></g>
+<g id="up"><path fill="#76665a" d="M119 59 Q91 43 76 12 Q103 20 119 40 L129 57Z M125 58 Q150 35 177 23 Q165 47 137 63Z"/></g>
+<g id="level"><path fill="#76665a" d="M119 60 Q79 38 34 47 Q69 53 99 69 L124 64Z M125 59 Q162 42 204 49 Q169 55 138 67Z"/></g>
+<g id="down"><path fill="#76665a" d="M119 60 Q91 73 76 106 Q103 97 121 76 L129 61Z M125 61 Q150 83 177 95 Q165 71 137 59Z"/></g>
+</defs>
+<use href="#level" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#level"/><use href="#body" xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#body"/>
+</svg>

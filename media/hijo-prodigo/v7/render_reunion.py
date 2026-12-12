@@ -1,0 +1,334 @@
+"""Original V7 motion study. Requires Python 3, cairosvg, ffmpeg.
+Run from any directory: python render_reunion.py
+No network, paid services or published website changes.
+This is a blocking/rig test, not an approved artistic shot.
+"""
+from pathlib import Path
+import copy, math, subprocess, tempfile
+import xml.etree.ElementTree as E
+import cairosvg
+
+ROOT = Path(__file__).resolve().parent
+NS = 'http://www.w3.org/2000/svg'
+E.register_namespace('', NS)
+def tag(s): return '{'+NS+'}'+s
+def load(name): return E.parse(ROOT/'assets'/name).getroot()
+def group(root, ident):
+    return next(e for e in root.iter() if e.get('id') == ident)
+def smooth(x):
+    x=max(0,min(1,x))
+    return x*x*(3-2*x)
+def rotate(root, ident, angle, x,y):
+    group(root,ident).set('transform',f'rotate({angle} {x} {y})')
+def character(scene, original, x,y,scale, tilt, prefix):
+    node=copy.deepcopy(original)
+    # Avoid duplicate gradient IDs between nested SVGs.
+    ids={e.get('id'):prefix+e.get('id') for e in node.iter() if e.get('id')}
+    for e in node.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,ids[v])
+            else:
+                for old,new in ids.items(): v=v.replace('url(#'+old+')','url(#'+new+')')
+                e.set(k,v)
+    node.set('width','480'); node.set('height','720')
+    g=E.SubElement(scene,tag('g'),transform=f'translate({x} {y}) scale({scale}) rotate({tilt} 240 675) translate(-240 -675)')
+    g.append(node)
+
+def closeup(t):
+    # Editorial cut to a separately drawn embrace; animate the two arms
+    # around their shoulder pivots, then settle into a quiet hold.
+    scene=E.parse(ROOT/'embrace-pose-study.svg').getroot()
+    scene.set('width','720'); scene.set('height','1280')
+    settle=smooth((t-3.65)/1.05)
+    breath=math.sin((t-3.65)*3.0)
+    figures=next(e for e in scene if e.tag==tag('g') and e.get('stroke')=='#634d42')
+    paths=list(figures)
+    # Continuous head, neck and shoulder drawings replace the separate
+    # neck and profile layers. Keep torso silhouettes and arm depth order.
+    study=load('reunion-neck-study.svg')
+    defs=next(e for e in scene if e.tag==tag('defs'))
+    for ident in ('skin','cloth','hairFather','hairSon','blueCloth'):
+        paint=copy.deepcopy(group(study,ident))
+        paint.set('id','neck_'+ident)
+        defs.append(paint)
+    for ident,old,placement in (
+        ('son',paths[1:7],'translate(-16 294) scale(.94)'),
+        ('father',paths[8:16],'translate(112 333) scale(.96)'),
+    ):
+        profile=copy.deepcopy(group(study,ident))
+        for e in profile.iter():
+            for paint in ('skin','cloth','hairFather','hairSon','blueCloth'):
+                if e.get('fill')=='url(#'+paint+')':
+                    e.set('fill','url(#neck_'+paint+')')
+        profile.set('transform',placement)
+        index=list(figures).index(old[0])
+        for element in old: figures.remove(element)
+        figures.insert(index,profile)
+    # The last four paths are sleeve/hand pairs, in depth order.
+    for pair,pivot,angle in [(paths[-4:-2],(510,700),-5*(1-settle)+.5*breath),(paths[-2:],(180,785),7*(1-settle)-.6*breath)]:
+        for p in pair:
+            p.set('transform',f'rotate({angle:.3f} {pivot[0]} {pivot[1]})')
+    # Both hands use the new original pose sheet. Extract only the selected
+    # group and its paint server; anchor each wrist to its rotating sleeve.
+    def posed_hand(old, ident, placement, prefix):
+        study=load('reunion-hand-study.svg')
+        paint=copy.deepcopy(group(study,'skin'))
+        paint.set('id',prefix+'skin')
+        defs.append(paint)
+        source=copy.deepcopy(group(study,ident))
+        source.attrib.pop('transform',None)
+        wrist=E.Element(tag('g'),transform=old.get('transform',''))
+        art=E.SubElement(wrist,tag('g'),transform=placement,
+            fill='url(#'+prefix+'skin)',stroke='#80563e',
+            **{'stroke-width':'1.6','stroke-linejoin':'round','stroke-linecap':'round'})
+        art.append(source)
+        index=list(figures).index(old)
+        figures.remove(old)
+        figures.insert(index,wrist)
+        return wrist
+    # Local wrist midpoints: father (15,138), son (160,122).
+    rear_wrist=posed_hand(paths[-3],'son-gripping-hand',
+        'translate(224 716) rotate(12) scale(.38) translate(-160 -122)','rear_hand_')
+    wrist=posed_hand(paths[-1],'father-resting-hand',
+        'translate(511 788) rotate(-24) scale(.43) translate(-15 -138)','front_hand_')
+    # Cloth shading must follow the sleeve, not float over the animated arm.
+    # The pose's final two groups contain the painted fold overlays.
+    # Move the sleeve-specific paths into the corresponding rotating pair.
+    overlays=[e for e in scene if e.tag==tag('g') and e is not figures]
+    for overlay in overlays:
+        for p in list(overlay):
+            d=p.get('d','')
+            if d.startswith(('M205 787','M202 778','M206 805','M367 890')):
+                overlay.remove(p)
+                p.set('transform',paths[-2].get('transform',''))
+                figures.insert(list(figures).index(wrist),p)
+            elif d.startswith('M257 748'):
+                overlay.remove(p)
+                p.set('transform',paths[-4].get('transform',''))
+                figures.insert(list(figures).index(rear_wrist),p)
+    # Composite the atmosphere in output-pixel coordinates, independent of
+    # the embrace drawing's native viewBox. CairoSVG does not implement
+    # turbulence; use deterministic, translucent paper flecks instead.
+    view = [float(v) for v in scene.get('viewBox','0 0 720 1280').split()]
+    atmosphere=load('embrace-atmosphere.svg')
+    for child in list(atmosphere):
+        if child.get('filter') == 'url(#paper)':
+            atmosphere.remove(child)
+    atmosphere.set('x',str(view[0])); atmosphere.set('y',str(view[1]))
+    atmosphere.set('width',str(view[2])); atmosphere.set('height',str(view[3]))
+    scene.append(atmosphere)
+    # Foreground olive in the close shot: subtle wind-driven sway, with
+    # its root outside the frame and leaves confined to the lower left.
+    olive=load('olive-foreground.svg')
+    olive.set('width',str(view[2])); olive.set('height',str(view[3]))
+    olive.set('x',str(view[0])); olive.set('y',str(view[1]))
+    pivot_x=view[0]; pivot_y=view[1]+view[3]
+    sway=1.4*math.sin((t-3.65)*1.8)
+    near=E.SubElement(scene,tag('g'),transform=f'translate({-view[2]*.025*settle:.3f} 0) rotate({sway:.3f} {pivot_x} {pivot_y})')
+    near.append(olive)
+    # Original upper canopy: separate depth plane, counter-sway to the
+    # lower branch. Keep the central faces clear in the close shot.
+    canopy=load('foreground-olive.svg')
+    canopy.set('width',str(view[2])); canopy.set('height',str(view[3]))
+    canopy.set('x',str(view[0])); canopy.set('y',str(view[1]))
+    # CairoSVG uses xlink for SVG 1.1 references; namespace paint IDs
+    # to avoid collisions with the lower olive layer.
+    ids={e.get('id'):'upper_'+e.get('id') for e in canopy.iter() if e.get('id')}
+    for e in canopy.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,ids[v])
+            elif k=='href':
+                del e.attrib[k]
+                e.set('{http://www.w3.org/1999/xlink}href','#'+ids[v[1:]])
+            else:
+                for old,new in ids.items():
+                    v=v.replace('url(#'+old+')','url(#'+new+')')
+                e.set(k,v)
+    upper=E.SubElement(scene,tag('g'),opacity='.88',
+        transform=f'translate({-view[2]*.018*settle:.3f} 0) rotate({-.9*math.sin((t-3.65)*1.8+.6):.3f} {view[0]} {view[1]})')
+    upper.append(canopy)
+    import random
+    rng=random.Random(27)
+    grain=E.SubElement(scene,tag('g'),opacity='.12')
+    for _ in range(1100):
+        x=view[0]+rng.random()*view[2]
+        y=view[1]+rng.random()*view[3]
+        E.SubElement(grain,tag('circle'),cx=f'{x:.2f}',cy=f'{y:.2f}',
+                     r=f'{rng.uniform(.18,.65)*view[2]/720:.3f}',
+                     fill=rng.choice(('#fff1d4','#694b37')))
+    return E.tostring(scene,encoding='utf-8')
+
+def frame(t):
+    if t>=3.65:
+        return closeup(t)
+    approach=smooth((t-.35)/2.85)
+    # Finish the contact before the editorial cut; otherwise the wide shot
+    # jumps from an unfinished reach to a fully closed embrace.
+    embrace=smooth((t-2.85)/.75)
+    walk=math.sin(t*math.pi*2*1.5)*(1-smooth((t-2.55)/.65))
+    breathe=math.sin(t*2.4)
+    scene=E.Element(tag('svg'),width='720',height='1280',viewBox='0 0 540 960')
+    bg=load('reunion-landscape-textured.svg')
+    fg=group(bg,'foreground')
+    bg.remove(fg)
+    bg.set('width','540'); bg.set('height','960')
+    group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
+    scene.append(bg)
+    # A distant swallow crosses the upper sky, with independently drawn
+    # wing poses. Use the actual groups rather than SVG2 href references.
+    bird=load('distant-swallow.svg')
+    flight=E.SubElement(scene,tag('g'),opacity='.68',
+        transform=f'translate({45+82*t:.2f} {185+9*math.sin(t*2.1):.2f}) scale(.115)')
+    phase=int(t*12)%4
+    pose=('up','level','down','level')[phase]
+    for ident in (pose,'body'):
+        flight.append(copy.deepcopy(group(bird,ident)))
+    # Soft atmospheric wash: break the flat distant silhouettes with
+    # translucent, irregular horizontal strokes, behind the actors.
+    haze=E.SubElement(scene,tag('g'),opacity='.22')
+    for i in range(36):
+        x=(i*73.17)%540
+        y=315+(i*31.71)%180
+        w=18+(i*13)%64
+        E.SubElement(haze,tag('path'),d=f'M{x:.2f} {y:.2f} q{w*.45:.2f} -4 {w:.2f} 1',
+                     fill='none',stroke='#e8d4ad',**{'stroke-width':str(1+i%3),'stroke-linecap':'round','opacity':'.35'})
+    # Warm airborne dust, individually drifting in world space.
+    for i in range(28):
+        px=(i*83.71+ t*(2.1+i%4))%540
+        py=420+(i*47.3)%430+3*math.sin(t*.8+i)
+        alpha=.10+.12*(.5+.5*math.sin(t*1.3+i))
+        E.SubElement(scene,tag('circle'),cx=f'{px:.2f}',cy=f'{py:.2f}',r=str(.5+(i%3)*.35),fill='#ffe6b3',opacity=f'{alpha:.3f}')
+    fx=155+58*approach; sx=385-104*approach
+    # Ease into shoulder contact rather than leaving a gap at the hold.
+    fx+=7*embrace; sx-=7*embrace
+    # Painted contact layer, anchored to each actor in world coordinates.
+    # Keep dust separate from the shadow so it can dissipate after landing.
+    for idx,(x,lift) in enumerate(((fx,0),(sx,abs(walk)*2))):
+        contact=load('reunion-ground-contact.svg')
+        ids={e.get('id'):f'contact{idx}_'+e.get('id') for e in contact.iter() if e.get('id')}
+        for e in contact.iter():
+            for k,v in list(e.attrib.items()):
+                if k=='id': e.set(k,ids[v])
+                else:
+                    for old,new in ids.items():
+                        v=v.replace('url(#'+old+')','url(#'+new+')')
+                    e.set(k,v)
+        group(contact,ids['dust']).set('opacity',f'{(.12 if idx==0 else .65*(1-embrace)):.3f}')
+        contact.set('width','108'); contact.set('height','30')
+        contact.set('x',f'{x-54:.3f}'); contact.set('y','791')
+        contact.set('opacity',f'{1-lift*.07:.3f}')
+        scene.append(contact)
+    # Small dust puffs follow the alternating footfalls, not the camera.
+    for step in range(5):
+        impact=.35+step/1.5
+        age=t-impact
+        if 0<=age<.55:
+            at=smooth((impact-.35)/2.85)
+            foot=385-104*at+(-1 if step%2 else 1)*12
+            for k in range(6):
+                E.SubElement(scene,tag('ellipse'),cx=f'{foot+(k-2.5)*age*17:.2f}',
+                             cy=f'{810-age*(8+k*2):.2f}',rx=f'{1+age*5:.2f}',ry=f'{.6+age*2:.2f}',
+                             fill='#d9bc8a',opacity=f'{.22*(1-age/.55):.3f}')
+    father=load('father-reaching-study.svg')
+    son=load('son-returning-study.svg')
+    rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
+    # Use the original three-quarter expression study as the articulated
+    # head, retaining the existing body, neck and shoulder silhouette.
+    study=load('father-expression-study-02.svg')
+    art=next(e for e in study if e.tag==tag('g'))
+    # First three paths are the bust garments and neck; the rig owns those.
+    for p in list(art)[:3]:
+        art.remove(p)
+    # Match the study's chin and crown to the existing head pivot.
+    study.set('width','360'); study.set('height','420')
+    head=group(father,'head')
+    for p in list(head): head.remove(p)
+    # Avoid collisions with the body's skin gradient before character()
+    # applies its scene-wide prefix.
+    for e in study.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,'portrait_'+v)
+            else: e.set(k,v.replace('url(#skin)','url(#portrait_skin)').replace('url(#hair)','url(#portrait_hair)'))
+    placement=E.SubElement(head,tag('g'),transform='translate(106 51) scale(.61)')
+    placement.append(study)
+    rotate(father,'head',5*embrace+1.2*breathe,218,242)
+    rotate(son,'near-arm',-23*(1-approach)+12*embrace,176,270)
+    rotate(son,'far-arm',8*walk,270,275)
+    # World-space foot contacts: draw continuous cloth around the IK chain.
+    legs=group(son,'legs')
+    for shape in list(legs): legs.remove(shape)
+    from foot_contact import knee_position, ankle_path
+    scale=.55
+    # Body transform is kept upright in the walking shot so planted feet
+    # remain fixed in scene coordinates. The head and arms carry the lean.
+    body_y=810-abs(walk)*2
+    def center_at(time):
+        return 385-104*smooth((time-.35)/2.85)-7*smooth((time-2.85)/.75)
+    for side,offset in enumerate((-25,25)):
+        cycle=max(0,(min(t,3.60)-.35)*1.5)+side*.5
+        n=math.floor(cycle); phase=cycle-n
+        begin=.35+(n-side*.5)/1.5
+        finish=begin+1/1.5
+        start=(center_at(begin)+offset*scale,810)
+        end=(center_at(finish)+offset*scale,810)
+        ankle_world=ankle_path(start,end,phase,lift=9)
+        # Settle both feet into the final contact before the close-up cut.
+        stop=smooth((t-3.15)/.45)
+        ankle_world=(ankle_world[0]*(1-stop)+(center_at(3.60)+offset*scale)*stop, ankle_world[1]*(1-stop)+810*stop)
+        ax=240+(ankle_world[0]-sx)/scale
+        ay=675+(ankle_world[1]-body_y)/scale-17
+        hip=(240+offset,495)
+        knee=knee_position(hip,(ax,ay),94,94,bend=1)
+        kx,ky=knee
+        hx,hy=hip
+        # Single continuous silhouette avoids seams at the bent knee.
+        E.SubElement(legs,tag('path'),fill='#88745c',
+            d=f'M{hx-22} {hy} Q{kx-24} {ky-12} {kx-20} {ky} L{ax-16} {ay} Q{ax} {ay+8} {ax+17} {ay} L{kx+20} {ky} Q{kx+24} {ky-12} {hx+22} {hy} Z')
+        E.SubElement(legs,tag('path'),fill='none',stroke='#b09a79',
+            d=f'M{hx-9} {hy+25} Q{kx-10} {ky} {ax-7} {ay-8}')
+        E.SubElement(legs,tag('path'),fill='#74513c',
+            d=f'M{ax-15} {ay-4} Q{ax-23} {ay+8} {ax-40} {ay+12} Q{ax-46} {ay+17} {ax-28} {ay+17} L{ax+15} {ay+17} Q{ax+22} {ay+13} {ax+16} {ay-4} Z')
+    # Original portrait faces right; mirror it toward the father.
+    head=group(son,'head')
+    study=load('son-expression-study.svg')
+    art=next(e for e in study if e.tag==tag('g'))
+    parts=list(art)
+    # Keep only the head, excluding the bust, neck and collar.
+    for i in (0,1,14,15):
+        art.remove(parts[i])
+    blink=max(0,1-abs(t-1.15)/.105)
+    closed=max(blink,smooth((t-3.05)/.48))
+    for p in parts[8:11]:
+        p.set('opacity',f'{1-closed:.3f}')
+    E.SubElement(art,tag('path'),d='M94 126 Q108 131 122 126 M150 124 Q161 129 172 124',fill='none',stroke='#634333',opacity=f'{closed:.3f}')
+    for e in study.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,'son_portrait_'+v)
+            else: e.set(k,v.replace('url(#skin)','url(#son_portrait_skin)').replace('url(#cloth)','url(#son_portrait_cloth)'))
+    study.set('width','240'); study.set('height','300')
+    for p in list(head): head.remove(p)
+    # Crown y=24 maps to 65; chin y=207 maps to 233.
+    placement=E.SubElement(head,tag('g'),transform='translate(322 43) scale(-.92 .92)')
+    placement.append(study)
+    rotate(son,'head',-10*embrace+1.5*breathe,220,245)
+    character(scene,father,fx,810-2*breathe,.58,-3*embrace,'f_')
+    character(scene,son,sx,body_y,.55,0,'s_')
+    fg.set('transform',f'translate({-5*approach} 0) scale(1.015)')
+    scene.append(fg)
+    # Near-plane olive, independent of the painted background. Keep the
+    # trunk outside the actors' silhouettes and let the canopy frame the sky.
+    olive=E.parse(ROOT/'art'/'olive-grove-painted-overlay.svg').getroot()
+    olive.set('width','540'); olive.set('height','960')
+    near=E.SubElement(scene,tag('g'),transform=f'translate({-14-12*approach:.3f} {-2*approach:.3f}) scale(1.025)')
+    near.append(olive)
+    return E.tostring(scene,encoding='utf-8')
+
+def main():
+    output=ROOT/'reunion-motion-study.mp4'
+    if output.exists(): raise SystemExit('Existing render; move it before rerendering.')
+    with tempfile.TemporaryDirectory() as d:
+        for i in range(144):
+            cairosvg.svg2png(bytestring=frame(i/24),write_to=str(Path(d)/f'{i:04d}.png'))
+        subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-framerate','24','-i',str(Path(d)/'%04d.png'),'-c:v','libx264','-pix_fmt','yuv420p','-movflags','+faststart',str(output)],check=True)
+        subprocess.run(['ffprobe','-v','error','-show_entries','stream=width,height,r_frame_rate:format=duration','-of','json',str(output)],check=True)
+if __name__=='__main__': main()
