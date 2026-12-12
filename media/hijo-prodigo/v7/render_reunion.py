@@ -47,7 +47,7 @@ def closeup(t):
     # neck and profile layers. Keep torso silhouettes and arm depth order.
     study=load('reunion-neck-study.svg')
     defs=next(e for e in scene if e.tag==tag('defs'))
-    for ident in ('skin','cloth'):
+    for ident in ('skin','cloth','hairFather','hairSon','blueCloth'):
         paint=copy.deepcopy(group(study,ident))
         paint.set('id','neck_'+ident)
         defs.append(paint)
@@ -57,7 +57,7 @@ def closeup(t):
     ):
         profile=copy.deepcopy(group(study,ident))
         for e in profile.iter():
-            for paint in ('skin','cloth'):
+            for paint in ('skin','cloth','hairFather','hairSon','blueCloth'):
                 if e.get('fill')=='url(#'+paint+')':
                     e.set('fill','url(#neck_'+paint+')')
         profile.set('transform',placement)
