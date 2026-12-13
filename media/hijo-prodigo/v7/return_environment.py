@@ -31,7 +31,15 @@ def environment(t):
     u = t/6
     scene = E.Element(tag('svg'), width='720', height='1280', viewBox='0 0 720 1280')
     far = E.SubElement(scene,tag('g'), transform=f'translate({-8*u:.3f} {-5*u:.3f}) scale(1.025)')
-    far.append(layer('return-road-background-study.svg','bg_'))
+    painted = layer('return_gouache_study.svg','paint_')
+    # CairoSVG does not implement turbulence; omit unsupported paper filter.
+    for parent in painted.iter():
+        for child in list(parent):
+            if child.tag == tag('filter'):
+                parent.remove(child)
+        if parent.get('filter'):
+            del parent.attrib['filter']
+    far.append(painted)
     dust = layer('return-dust-overlay.svg','dust_')
     for i,e in enumerate(dust.iter(tag('ellipse'))):
         x=float(e.get('cx','0')); y=float(e.get('cy','0'))
