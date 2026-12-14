@@ -91,6 +91,23 @@ def closeup(t):
         'translate(224 716) rotate(12) scale(.38) translate(-160 -122)','rear_hand_')
     wrist=posed_hand(paths[-1],'father-resting-hand',
         'translate(511 788) rotate(-24) scale(.43) translate(-15 -138)','front_hand_')
+    # Replace the front hand with the detailed shoulder-contact drawing.
+    # Extract only skin and knuckle details: the existing animated sleeve
+    # already supplies the cuff. Anchor the new wrist at the old wrist pivot.
+    contact=load('reunion-hand-shoulder.svg')
+    paint=copy.deepcopy(group(contact,'skin'))
+    paint.set('id','shoulder_contact_skin')
+    defs.append(paint)
+    art=E.SubElement(wrist,tag('g'),
+        transform='translate(511 788) rotate(-24) scale(.23) translate(-171 -241)')
+    for element in list(contact)[2:4]:
+        part=copy.deepcopy(element)
+        for e in part.iter():
+            if e.get('fill')=='url(#skin)':
+                e.set('fill','url(#shoulder_contact_skin)')
+        art.append(part)
+    # Remove the previous hand only after the replacement is assembled.
+    wrist.remove(list(wrist)[0])
     # Cloth shading must follow the sleeve, not float over the animated arm.
     # The pose's final two groups contain the painted fold overlays.
     # Move the sleeve-specific paths into the corresponding rotating pair.
