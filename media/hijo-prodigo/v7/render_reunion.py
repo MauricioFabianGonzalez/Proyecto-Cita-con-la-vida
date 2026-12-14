@@ -260,6 +260,19 @@ def frame(t):
     # First three paths are the bust garments and neck; the rig owns those.
     for p in list(art)[:3]:
         art.remove(p)
+    # Animate the father's recognition and relief without changing his silhouette.
+    # Indices refer to the original portrait after removing its three bust paths.
+    portrait=list(art)
+    recognition=smooth((t-.35)/.65)
+    joy=smooth((t-1.1)/1.5)
+    blink=max(0,1-abs(t-.92)/.12,1-abs(t-2.72)/.13)
+    closed=max(blink,smooth((t-3.02)/.55))
+    portrait[6].set('d',f'M137 {151-5*recognition:.2f} Q155 {140-8*recognition+5*joy:.2f} 173 149 M207 146 Q224 {138-7*recognition+4*joy:.2f} 237 147')
+    portrait[7].set('opacity',f'{1-closed:.3f}')
+    portrait[8].set('opacity',f'{1-closed:.3f}')
+    E.SubElement(art,tag('path'),d='M138 166 Q155 173 174 166 M207 162 Q223 169 237 162',fill='none',stroke='#60483d',opacity=f'{closed:.3f}')
+    portrait[4].set('d',f'M152 240 Q181 {251+4*joy:.2f} 218 {238-4*joy:.2f} Q202 {259+4*joy:.2f} 181 258 Q165 254 152 240Z')
+    portrait[5].set('d',f'M165 247 Q185 {252+3*joy:.2f} 205 {246-3*joy:.2f} Q190 258 176 254Z')
     # Match the study's chin and crown to the existing head pivot.
     study.set('width','360'); study.set('height','420')
     head=group(father,'head')
