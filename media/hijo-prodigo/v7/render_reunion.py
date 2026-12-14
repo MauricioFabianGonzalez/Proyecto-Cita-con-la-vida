@@ -342,6 +342,20 @@ def frame(t):
     olive.set('width','540'); olive.set('height','960')
     near=E.SubElement(scene,tag('g'),transform=f'translate({-14-12*approach:.3f} {-2*approach:.3f}) scale(1.025)')
     near.append(olive)
+    # Dry grasses on the nearest depth plane. Their base stays below the
+    # frame; the stems bend independently around their own root positions.
+    grasses=load('reunion-foreground-grasses.svg')
+    grasses.set('width','540'); grasses.set('height','960')
+    for i,stem in enumerate(e for e in grasses.iter() if e.tag==tag('g') and e.get('stroke')):
+        first=next(iter(stem),None)
+        if first is None: continue
+        root=first.get('d','').split()
+        if len(root)<2 or not root[0].startswith('M'): continue
+        x=float(root[0][1:]); y=float(root[1])
+        bend=1.8*math.sin(t*2.1+i*.31)+.7*math.sin(t*3.7+i*.17)
+        stem.set('transform',f'rotate({bend:.3f} {x} {y})')
+    plane=E.SubElement(scene,tag('g'),transform=f'translate({-8*approach:.3f} 0) scale(1.025)')
+    plane.append(grasses)
     return E.tostring(scene,encoding='utf-8')
 
 def main():
