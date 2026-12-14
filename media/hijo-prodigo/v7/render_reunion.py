@@ -317,6 +317,18 @@ def frame(t):
     # Keep only the head, excluding the bust, neck and collar.
     for i in (0,1,14,15):
         art.remove(parts[i])
+    # Preserve the existing three-quarter head silhouette while animating
+    # the emotional beats from the expression continuity sheet.
+    surprise=smooth((t-.65)/.65)*(1-smooth((t-1.85)/.65))
+    relief=smooth((t-2.55)/.85)
+    # Interpolate quadratic control points instead of swapping whole heads.
+    brow=parts[7]
+    brow.set('d',f'M93 {112-3*surprise:.2f} Q107 {102-8*surprise+3*relief:.2f} 122 {108-3*surprise:.2f} M151 {107-4*surprise:.2f} Q163 {101-7*surprise+3*relief:.2f} 173 {109-3*surprise:.2f}')
+    mouth=parts[12]
+    mouth.set('d',f'M131 {175-3*relief:.2f} Q143 {168-3*surprise+8*relief:.2f} 155 {171+3*relief:.2f} Q163 {170-2*surprise:.2f} 169 {174-4*relief:.2f} Q151 {182+4*surprise+2*relief:.2f} 131 {175-3*relief:.2f}Z')
+    # A restrained tear catches the light during the approach, then fades.
+    tear=smooth((t-.25)/.8)*(1-smooth((t-2.4)/.8))
+    E.SubElement(art,tag('path'),d='M101 135 Q97 144 100 149 Q105 146 101 135Z',fill='#e4d9c3',stroke='none',opacity=f'{.65*tear:.3f}')
     blink=max(0,1-abs(t-1.15)/.105)
     closed=max(blink,smooth((t-3.05)/.48))
     for p in parts[8:11]:
