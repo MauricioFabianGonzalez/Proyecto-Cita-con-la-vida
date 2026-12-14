@@ -164,6 +164,27 @@ def closeup(t):
     upper=E.SubElement(scene,tag('g'),opacity='.88',
         transform=f'translate({-view[2]*.018*settle:.3f} 0) rotate({-.9*math.sin((t-3.65)*1.8+.6):.3f} {view[0]} {view[1]})')
     upper.append(canopy)
+    # A small fruit-bearing branch adds a nearer, independently moving
+    # silhouette at the extreme left. Scale it down to protect the faces.
+    twig=load('foreground-olive-branch.svg')
+    ids={e.get('id'):'twig_'+e.get('id') for e in twig.iter() if e.get('id')}
+    for e in twig.iter():
+        for k,v in list(e.attrib.items()):
+            if k=='id': e.set(k,ids[v])
+            elif k=='href':
+                del e.attrib[k]
+                e.set('{http://www.w3.org/1999/xlink}href','#'+ids[v[1:]])
+            else:
+                for old_id,new_id in ids.items():
+                    v=v.replace('url(#'+old_id+')','url(#'+new_id+')')
+                e.set(k,v)
+    twig.set('width',str(view[2]*.52))
+    twig.set('height',str(view[3]*.52))
+    twig.set('x',str(view[0]-view[2]*.065))
+    twig.set('y',str(view[1]-view[3]*.025))
+    twig_plane=E.SubElement(scene,tag('g'),opacity='.78',
+        transform=f'translate({-view[2]*.035*settle:.3f} 0) rotate({1.8*math.sin(t*2.2+.9):.3f} {view[0]} {view[1]})')
+    twig_plane.append(twig)
     import random
     rng=random.Random(27)
     grain=E.SubElement(scene,tag('g'),opacity='.12')
