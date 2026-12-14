@@ -60,6 +60,19 @@ def closeup(t):
             for paint in ('skin','cloth','hairFather','hairSon','blueCloth'):
                 if e.get('fill')=='url(#'+paint+')':
                     e.set('fill','url(#neck_'+paint+')')
+        # Close-shot acting: the eyelid and mouth settle independently.
+        # Keep the original contour and neck fixed to avoid a sliding head.
+        line=next(e for e in profile if e.get('fill')=='none' and e.get('stroke-linecap')=='round')
+        d=line.get('d')
+        if ident=='father':
+            d=d.replace('M206 194 Q215 199 222 194',f'M206 194 Q215 {197+3*settle:.2f} 222 194')
+            d=d.replace('M221 225 Q230 227 237 223',f'M221 225 Q230 {227+2*settle:.2f} 237 {223-2*settle:.2f}')
+            E.SubElement(profile,tag('path'),d='M192 185 Q198 187 201 191 M195 202 Q201 205 204 204 M218 229 Q224 232 229 230',fill='none',stroke='#956c53',opacity='.55',**{'stroke-width':'1.2','stroke-linecap':'round'})
+        else:
+            d=d.replace('M399 199 Q409 204 417 199',f'M399 199 Q409 {201+4*settle:.2f} 417 199')
+            d=d.replace('M389 240 Q401 245 410 238',f'M389 240 Q401 {243+3*settle:.2f} 410 {238-2*settle:.2f}')
+            E.SubElement(profile,tag('path'),d='M403 205 Q398 213 400 220 Q404 223 406 218 Q407 213 403 205Z',fill='#e8d6b6',stroke='none',opacity=f'{.48*(1-.65*settle):.3f}')
+        line.set('d',d)
         profile.set('transform',placement)
         index=list(figures).index(old[0])
         for element in old: figures.remove(element)
