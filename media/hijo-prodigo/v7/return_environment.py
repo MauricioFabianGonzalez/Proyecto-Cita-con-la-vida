@@ -21,9 +21,15 @@ def layer(name, prefix):
             else:
                 for old,new in ids.items():
                     v = v.replace('url(#'+old+')', 'url(#'+new+')')
+                    if v == '#'+old and k.endswith('href'):
+                        v = '#'+new
                 e.set(k,v)
     node.set('width','720')
     node.set('height','1280')
+    # CairoSVG expects SVG 1.1 xlink references for reusable drawings.
+    for e in node.iter(tag('use')):
+        if 'href' in e.attrib:
+            e.set('{http://www.w3.org/1999/xlink}href', e.attrib.pop('href'))
     return node
 
 def environment(t):
@@ -49,6 +55,11 @@ def environment(t):
     near = E.SubElement(scene,tag('g'),id='foreground',
         transform=f'translate({-24*u:.3f} 0) scale(1.06)')
     near.append(layer('return-road-foreground.svg','fg_'))
+    wheat = layer('foreground-wheat.svg','wheat_')
+    for i,e in enumerate(wheat.iter(tag('use'))):
+        original = e.get('transform','')
+        e.set('transform', original + f' rotate({2.8*math.sin(2.1*t+i*.37):.3f})')
+    near.append(wheat)
     return scene
 
 def insert_actor(scene, actor):
