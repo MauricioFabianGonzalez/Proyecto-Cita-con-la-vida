@@ -225,27 +225,13 @@ def frame(t):
     bg.set('width','540'); bg.set('height','960')
     group(bg,'distance').set('transform',f'translate({-2*approach} 0) scale(1.01)')
     scene.append(bg)
-    # Original mid-distance terraces: muted broken gouache strokes and
-    # irregular dry-stone walls, behind the actors and foreground.
-    terraces=E.SubElement(scene,tag('g'),transform=f'translate({-3.5*approach:.3f} 0)',opacity='.72')
-    import random
-    rng=random.Random(71)
-    for row in range(3):
-        y=475+row*47
-        E.SubElement(terraces,tag('path'),d=f'M0 {y+20} Q135 {y-22} 270 {y+5} T540 {y-12} L540 {y+1} Q405 {y+20} 270 {y+17} T0 {y+32} Z',fill=('#a69a72','#b2a17b','#a8956d')[row])
-        for i in range(48):
-            px=rng.uniform(0,540)
-            py=y+12-20*math.sin(px/540*math.pi*2)+rng.uniform(-3,4)
-            w=rng.uniform(3,12)
-            E.SubElement(terraces,tag('path'),d=f'M{px:.2f} {py:.2f} l{w:.2f} -1 l2 3 l{-w:.2f} 2 Z',fill=rng.choice(('#d4bd91','#897b60','#b7a783')),opacity='.48')
-    # Small olive crowns use overlapping asymmetrical brush marks, not
-    # circular symbols; the distant scale keeps attention on the reunion.
-    for px,py,s in ((65,470,.75),(120,493,.9),(438,481,.85),(491,512,1.0)):
-        tree=E.SubElement(terraces,tag('g'),transform=f'translate({px} {py}) scale({s})')
-        E.SubElement(tree,tag('path'),d='M-2 12 Q2 -1 -4 -18 L0 -19 Q7 -3 4 12Z',fill='#77694e')
-        for i in range(19):
-            cx=rng.uniform(-20,20); cy=rng.uniform(-29,-12)
-            E.SubElement(tree,tag('path'),d=f'M{cx:.2f} {cy:.2f} q-8 -5 -3 -9 q12 -5 17 3 q-3 8 -14 6Z',fill=rng.choice(('#78805c','#92976c','#a6a47b')),opacity='.7')
+    # Original painted hillside plane replaces procedural terrace symbols.
+    # Its transparent artwork belongs behind the house and near olive tree.
+    hills=load('reunion-hills-gouache.svg')
+    hills.set('width','540'); hills.set('height','960')
+    layer=E.Element(tag('g'),transform=f'translate({-3.5*approach:.3f} 0) scale(1.01)',opacity='.85')
+    layer.append(hills)
+    bg.insert(list(bg).index(group(bg,'midground')),layer)
     # A distant swallow crosses the upper sky, with independently drawn
     # wing poses. Use the actual groups rather than SVG2 href references.
     bird=load('distant-swallow.svg')
