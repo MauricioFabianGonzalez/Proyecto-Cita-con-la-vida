@@ -136,6 +136,28 @@ def closeup(t):
                 overlay.remove(p)
                 p.set('transform',paths[-4].get('transform',''))
                 figures.insert(list(figures).index(rear_wrist),p)
+    # Integrate the original foreground arm study as painted sleeve detail.
+    # Map its shoulder-to-cuff axis onto the existing animated sleeve.
+    # Clip to the rig silhouette so the new art cannot create a second arm.
+    sleeve=paths[-2]
+    clip=E.SubElement(defs,tag('clipPath'),id='father_sleeve_clip')
+    E.SubElement(clip,tag('path'),d=sleeve.get('d'))
+    study=load('father-embrace-foreground.svg')
+    paint=copy.deepcopy(group(study,'cloth'))
+    paint.set('id','foreground_arm_cloth')
+    defs.append(paint)
+    moving=E.Element(tag('g'),transform=sleeve.get('transform',''))
+    clipped=E.SubElement(moving,tag('g'),**{'clip-path':'url(#father_sleeve_clip)'})
+    # Affine mapping: study shoulder (72,45) -> (205,785),
+    # cuff (265,240) -> (510,788). Preserve the curved elbow.
+    detail=E.SubElement(clipped,tag('g'),transform='matrix(1.05 -.52 .524 .53 105.82 798.59)',opacity='.72')
+    source=next(e for e in study if e.tag==tag('g'))
+    for element in list(source)[:4]:
+        part=copy.deepcopy(element)
+        if part.get('fill')=='url(#cloth)':
+            part.set('fill','url(#foreground_arm_cloth)')
+        detail.append(part)
+    figures.insert(list(figures).index(sleeve)+1,moving)
     # Composite the atmosphere in output-pixel coordinates, independent of
     # the embrace drawing's native viewBox. CairoSVG does not implement
     # turbulence; use deterministic, translucent paper flecks instead.
