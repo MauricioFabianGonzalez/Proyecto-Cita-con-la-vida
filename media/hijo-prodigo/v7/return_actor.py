@@ -55,6 +55,14 @@ def frame(t):
     x += 1.8*math.sin(phase-.35)
     wrapper = E.Element(tag('g'),transform=f'translate({x-220*scale:.3f} {y:.3f}) scale({scale:.4f})')
     wrapper.append(actor)
+    # Soft contact shadow follows the actor, beneath both feet, not the camera.
+    shadow = E.Element(tag('g'), {'id':'son_contact_shadow'})
+    for rx, ry, opacity in ((58,12,.09),(43,8,.12),(29,5,.15)):
+        E.SubElement(shadow,tag('ellipse'),{
+            'cx':f'{x+8*scale:.3f}', 'cy':f'{970+2*scale:.3f}',
+            'rx':f'{rx*scale:.3f}', 'ry':f'{ry*scale:.3f}',
+            'fill':'#594638','opacity':str(opacity)})
+    insert_actor(scene,shadow)
     insert_actor(scene,wrapper)
     return scene
 
