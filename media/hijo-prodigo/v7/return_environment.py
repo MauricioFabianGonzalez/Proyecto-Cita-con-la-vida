@@ -46,6 +46,21 @@ def environment(t):
         if parent.get('filter'):
             del parent.attrib['filter']
     far.append(painted)
+    # Original dry-brush marks: deterministic, fixed to the painted landscape.
+    # Short translucent strokes break the flat road surface without flicker.
+    import random
+    rng = random.Random(713)
+    texture = E.SubElement(far, tag('g'), id='road_dry_brush')
+    for i in range(340):
+        yy = rng.uniform(1000, 1250)
+        xx = rng.uniform(12, 708)
+        length = rng.uniform(3, 18)
+        E.SubElement(texture, tag('path'), {
+            'd': f'M{xx:.2f} {yy:.2f} q{length*.45:.2f} {-rng.uniform(.3,2):.2f} {length:.2f} {rng.uniform(-1,1):.2f}',
+            'fill':'none', 'stroke':rng.choice(('#a17d53','#e7cba0','#8c785a')),
+            'stroke-width':f'{rng.uniform(.4,1.5):.2f}',
+            'stroke-linecap':'round','opacity':f'{rng.uniform(.05,.17):.3f}'})
+
     dust = layer('return-dust-overlay.svg','dust_')
     for i,e in enumerate(dust.iter(tag('ellipse'))):
         x=float(e.get('cx','0')); y=float(e.get('cy','0'))
