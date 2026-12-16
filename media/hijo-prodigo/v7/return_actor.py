@@ -2,6 +2,7 @@
 Uses only Python stdlib. Export SVG keyframes before committing to video render.
 """
 import math
+from foot_contact import ankle_path, knee_position
 import xml.etree.ElementTree as E
 from return_environment import environment, insert_actor, layer, tag
 
@@ -19,16 +20,30 @@ def frame(t):
     torso.set('transform', f'rotate({-1.8*swing:.3f} 225 378)')
     cloth = list(torso)[0]
     cloth.set('d', cloth.get('d').replace('302 526 278 520 266 534 239 525 220 538 194 528 170 534 151 520', f'{302+3*swing:.2f} 526 {278+4*swing:.2f} 520 {266+5*swing:.2f} 534 {239+5*swing:.2f} 525 {220+4*swing:.2f} 538 {194+3*swing:.2f} 528 {170+2*swing:.2f} 534 151 520'))
-    # Split the existing paired leg paths into independent limbs.
+    # Solve legs against planted screen-space contacts, compensating actor scale.
     legs = groups['son_legs']
-    originals = list(legs)
-    for p in originals: legs.remove(p)
-    for i in range(2):
-        g = E.SubElement(legs,tag('g'),transform=f'rotate({(1-2*i)*9*swing:.3f} {207+51*i} 493)')
-        for p in originals:
-            d = p.get('d').split(' M')
-            q = E.SubElement(g,tag('path'),dict(p.attrib))
-            q.set('d',d[0] if i==0 else 'M'+d[1])
+    for p in list(legs): legs.remove(p)
+    scale = .70 + .025*t
+    x = 355-22*t+1.8*math.sin(phase-.35)
+    y = 970-678*scale-3*(1-math.cos(2*phase))
+    for i, hx in enumerate((207,258)):
+        cycle = t/1.45+i*.5
+        step = math.floor(cycle)
+        p = cycle-step
+        def contact(k):
+            time = (k-i*.5)*1.45
+            return (355-22*time+(hx-220)*(.70+.025*time)+12, 970)
+        wx, wy = ankle_path(contact(step),contact(step+1),p,lift=12)
+        ax = (wx-x)/scale+220
+        ay = (wy-y)/scale-15
+        hip = (hx,493)
+        kx, ky = knee_position(hip,(ax,ay),91,91,bend=1)
+        E.SubElement(legs,tag('path'),{
+            'd':f'M{hx-23} 490 L{hx+23} 490 Q{kx+20} {ky} {ax+17} {ay} L{ax-18} {ay} Q{kx-20} {ky} {hx-23} 490Z',
+            'fill':'#88745c'})
+        E.SubElement(legs,tag('path'),{
+            'd':f'M{ax-17} {ay-5} Q{ax-26} {ay+7} {ax-43} {ay+11} Q{ax-48} {ay+18} {ax-17} {ay+15} L{ax+19} {ay+12} {ax+17} {ay-5}Z',
+            'fill':'#74513c'})
     groups['son_near-arm'].set('transform',f'rotate({-10+8*swing:.3f} 181 270)')
     groups['son_far-arm'].set('transform',f'rotate({-8*swing:.3f} 270 270)')
     # Brief, asymmetrical blinks; replace eye whites, pupils and glints
