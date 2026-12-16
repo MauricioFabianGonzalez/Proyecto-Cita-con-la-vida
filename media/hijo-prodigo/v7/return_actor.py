@@ -25,7 +25,24 @@ def frame(t):
             q.set('d',d[0] if i==0 else 'M'+d[1])
     groups['son_near-arm'].set('transform',f'rotate({-10+8*swing:.3f} 181 270)')
     groups['son_far-arm'].set('transform',f'rotate({-8*swing:.3f} 270 270)')
-    groups['son_head'].set('transform',f'rotate({2*math.sin(phase+.5):.3f} 220 230)')
+    # Brief, asymmetrical blinks; replace eye whites, pupils and glints
+    # together, keeping eyebrows and facial contours intact.
+    head = groups['son_head']
+    blink = max(math.exp(-((t-c)/.065)**2) for c in (1.18, 3.84, 5.42))
+    if blink > .08:
+        for eye in list(head):
+            d = eye.get('d','')
+            if d.startswith(('M172 154','M177 151','M179 151')):
+                eye.set('opacity',f'{1-blink:.4f}')
+        E.SubElement(head,tag('path'),{
+            'd':'M172 154 Q182 158 192 154 M208 154 Q219 158 230 154',
+            'fill':'none','stroke':'#634637','stroke-width':'1.8',
+            'opacity':f'{blink:.4f}'})
+    # The returning son gradually raises his gaze rather than looping
+    # an identical head pose throughout the shot.
+    gaze = max(0., min(1., (t-3.1)/2.1))
+    gaze = gaze*gaze*(3-2*gaze)
+    head.set('transform',f'rotate({2*math.sin(phase+.5)-5*gaze:.3f} 220 230)')
     scale = .70 + .025*t
     x = 355-22*t
     y = 970-678*scale-5*abs(math.sin(phase))
