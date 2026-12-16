@@ -41,9 +41,19 @@ def frame(t):
         E.SubElement(legs,tag('path'),{
             'd':f'M{hx-23} 490 L{hx+23} 490 Q{kx+20} {ky} {ax+17} {ay} L{ax-18} {ay} Q{kx-20} {ky} {hx-23} 490Z',
             'fill':'#88745c'})
+        # Detailed sandal: map the sole to the existing ground-contact
+        # height (+15), preserving the ankle target and left-facing pose.
+        sandal = layer('son-sandal-detail.svg', f'sandal{i}_')
+        sandal.set('width','90')
+        sandal.set('height','45')
+        shoe = E.SubElement(legs,tag('g'),{
+            'transform':f'translate({ax-62.5:.3f} {ay-24:.3f})'})
+        shoe.append(sandal)
+        # Soft fabric folds follow the solved knee rather than the root.
         E.SubElement(legs,tag('path'),{
-            'd':f'M{ax-17} {ay-5} Q{ax-26} {ay+7} {ax-43} {ay+11} Q{ax-48} {ay+18} {ax-17} {ay+15} L{ax+19} {ay+12} {ax+17} {ay-5}Z',
-            'fill':'#74513c'})
+            'd':f'M{hx-12} 505 Q{kx-12} {ky-12} {ax-8} {ay-10} M{kx+7} {ky-8} Q{kx+15} {ky+10} {ax+8} {ay-8}',
+            'fill':'none','stroke':'#b29a78','stroke-width':'2',
+            'stroke-linecap':'round','opacity':'.55'})
     groups['son_near-arm'].set('transform',f'rotate({-10+8*swing:.3f} 181 270)')
     groups['son_far-arm'].set('transform',f'rotate({-8*swing:.3f} 270 270)')
     # Brief, asymmetrical blinks; replace eye whites, pupils and glints
