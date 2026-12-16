@@ -66,6 +66,24 @@ def environment(t):
             'stroke-width':f'{rng.uniform(.4,1.5):.2f}',
             'stroke-linecap':'round','opacity':f'{rng.uniform(.05,.17):.3f}'})
 
+    # Hand-shaped dry-stone terrace walls, following the hillside perspective.
+    # Each stone is individually shaded; fixed seed prevents temporal flicker.
+    walls = E.SubElement(far, tag('g'), id='terrace_walls')
+    import random
+    stone_rng = random.Random(418)
+    for x0, y0, width, slope, size in ((-12, 691, 275, -.19, 13), (480, 665, 255, .13, 10), (-8, 824, 205, -.24, 20)):
+        for row in range(2):
+            x = x0 - row*size*.4
+            while x < x0+width:
+                w = stone_rng.uniform(size*.7, size*1.5)
+                y = y0 + (x-x0)*slope + row*size*.48
+                h = size*.55
+                E.SubElement(walls, tag('path'), {
+                    'd': f'M{x:.2f} {y:.2f} l{w*.18:.2f} {-h*.18:.2f} {w*.65:.2f} {h*.12:.2f} {w*.17:.2f} {h*.28:.2f} {-w*.08:.2f} {h*.65:.2f} {-w*.82:.2f} {-h*.08:.2f} Z',
+                    'fill': stone_rng.choice(('#b2a17b','#a39370','#c2ad83','#918569')),
+                    'stroke':'#786b50','stroke-width':'.65','opacity':'.78'})
+                x += w*.94
+
     dust = layer('return-dust-overlay.svg','dust_')
     for i,e in enumerate(dust.iter(tag('ellipse'))):
         x=float(e.get('cx','0')); y=float(e.get('cy','0'))
