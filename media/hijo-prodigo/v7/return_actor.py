@@ -13,6 +13,12 @@ def frame(t):
     groups = {e.get('id'):e for e in actor.iter() if e.get('id')}
     phase = 2*math.pi*t/1.45
     swing = math.sin(phase)
+    # Separate pelvis motion from the upper body: subtle counter-rotation
+    # and delayed cloth follow-through give weight to the walking cycle.
+    torso = groups['son_torso']
+    torso.set('transform', f'rotate({-1.8*swing:.3f} 225 378)')
+    cloth = list(torso)[0]
+    cloth.set('d', cloth.get('d').replace('302 526 278 520 266 534 239 525 220 538 194 528 170 534 151 520', f'{302+3*swing:.2f} 526 {278+4*swing:.2f} 520 {266+5*swing:.2f} 534 {239+5*swing:.2f} 525 {220+4*swing:.2f} 538 {194+3*swing:.2f} 528 {170+2*swing:.2f} 534 151 520'))
     # Split the existing paired leg paths into independent limbs.
     legs = groups['son_legs']
     originals = list(legs)
@@ -45,7 +51,8 @@ def frame(t):
     head.set('transform',f'rotate({2*math.sin(phase+.5)-5*gaze:.3f} 220 230)')
     scale = .70 + .025*t
     x = 355-22*t
-    y = 970-678*scale-5*abs(math.sin(phase))
+    y = 970-678*scale-3*(1-math.cos(2*phase))
+    x += 1.8*math.sin(phase-.35)
     wrapper = E.Element(tag('g'),transform=f'translate({x-220*scale:.3f} {y:.3f}) scale({scale:.4f})')
     wrapper.append(actor)
     insert_actor(scene,wrapper)
