@@ -84,6 +84,21 @@ def environment(t):
                     'stroke':'#786b50','stroke-width':'.65','opacity':'.78'})
                 x += w*.94
 
+    # Painted olive scrub: irregular silhouettes and layered leaf strokes.
+    # Fixed world-space placement keeps the foliage attached to the terraces.
+    scrub = E.SubElement(far, tag('g'), id='terrace_olive_scrub')
+    foliage_rng = random.Random(912)
+    for x, y, s in ((42,675,.55),(123,659,.45),(215,640,.38),(530,670,.42),(650,684,.65),(37,809,.8),(145,782,.62)):
+        g = E.SubElement(scrub, tag('g'), transform=f'translate({x} {y}) scale({s})')
+        E.SubElement(g, tag('path'), {'d':'M0 0 Q-5 -17 3 -36 M0 -12 Q-17 -23 -25 -34 M1 -18 Q16 -29 24 -39','fill':'none','stroke':'#71674c','stroke-width':'2.8','stroke-linecap':'round'})
+        for j in range(55):
+            lx = foliage_rng.gauss(0,16)
+            ly = foliage_rng.gauss(-34,9)
+            if abs(lx)>37 or ly>-12 or ly<-58:
+                continue
+            angle = foliage_rng.uniform(-65,65)
+            E.SubElement(g, tag('ellipse'), {'cx':f'{lx:.2f}','cy':f'{ly:.2f}','rx':f'{foliage_rng.uniform(3,8):.2f}','ry':f'{foliage_rng.uniform(1.4,3.1):.2f}','transform':f'rotate({angle:.1f} {lx:.2f} {ly:.2f})','fill':foliage_rng.choice(('#777b50','#92956a','#a9a77a','#59674d','#c1b78a')),'opacity':'.85'})
+
     dust = layer('return-dust-overlay.svg','dust_')
     for i,e in enumerate(dust.iter(tag('ellipse'))):
         x=float(e.get('cx','0')); y=float(e.get('cy','0'))
