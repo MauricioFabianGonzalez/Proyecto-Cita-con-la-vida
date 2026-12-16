@@ -46,6 +46,11 @@ def environment(t):
         if parent.get('filter'):
             del parent.attrib['filter']
     far.append(painted)
+    # Distant settlement stays behind the actor and foreground, anchored to terrain.
+    # Lower the base onto the hillside and share the far camera transform.
+    village = E.SubElement(far, tag('g'), id='distant_settlement',
+                           transform='translate(0 22)')
+    village.append(layer('return-distant-village.svg', 'village_'))
     # Original dry-brush marks: deterministic, fixed to the painted landscape.
     # Short translucent strokes break the flat road surface without flicker.
     import random
