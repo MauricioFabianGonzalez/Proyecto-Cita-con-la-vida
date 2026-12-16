@@ -11,6 +11,7 @@ import tempfile
 import xml.etree.ElementTree as E
 import cairosvg
 from return_actor import frame
+from return_motion_validation import validate
 
 FPS = 24
 COUNT = 144
@@ -19,15 +20,20 @@ def render(output):
     output = Path(output).resolve()
     if output.exists():
         raise FileExistsError("Refusing duplicate render: " + str(output))
+    validate()
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         root = Path(directory)
         hashes = set()
+        raster_hashes = set()
         for i in range(COUNT):
             svg = E.tostring(frame(i / FPS), encoding="utf-8")
             hashes.add(hashlib.sha256(svg).hexdigest())
             cairosvg.svg2png(bytestring=svg, write_to=str(root / f"{i:04d}.png"),
                              output_width=720, output_height=1280)
+            raster_hashes.add(hashlib.sha256((root / f"{i:04d}.png").read_bytes()).hexdigest())
+        if len(raster_hashes) != COUNT:
+            raise RuntimeError("Repeated raster frames")
         if len(hashes) != COUNT:
             raise RuntimeError("Repeated SVG frames")
         candidate = root / "preview.mp4"
@@ -47,7 +53,9 @@ def render(output):
                 (root / f"{i:04d}.png").read_bytes())
         output.with_suffix(".json").write_text(json.dumps({
             "frames": COUNT, "fps": FPS, "duration": COUNT/FPS,
-            "distinct_svg_frames": len(hashes), "decode": "passed",
+            "distinct_svg_frames": len(hashes),
+            "distinct_raster_frames": len(raster_hashes),
+            "geometry_preflight": "passed", "decode": "passed",
             "artistic_approval": False,
             "sha256": hashlib.sha256(output.read_bytes()).hexdigest()
         }, indent=2))
