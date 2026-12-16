@@ -54,7 +54,20 @@ def frame(t):
             'd':f'M{hx-12} 505 Q{kx-12} {ky-12} {ax-8} {ay-10} M{kx+7} {ky-8} Q{kx+15} {ky+10} {ax+8} {ay-8}',
             'fill':'none','stroke':'#b29a78','stroke-width':'2',
             'stroke-linecap':'round','opacity':'.55'})
-    groups['son_near-arm'].set('transform',f'rotate({-10+8*swing:.3f} 181 270)')
+    # Acting beat: the exhausted traveller lowers his extended hand, then
+    # reaches toward home as recognition grows. Smoothstep avoids a pose pop.
+    reach = max(0., min(1., (t-3.6)/1.8))
+    reach = reach*reach*(3-2*reach)
+    groups['son_near-arm'].set('transform',f'rotate({-30+24*reach+5*swing*(1-.65*reach):.3f} 181 270)')
+    # The belt knot and loose ends follow the torso with delayed inertia.
+    belt = E.SubElement(torso,tag('g'),{
+        'transform':f'rotate({4*math.sin(phase-.7):.3f} 203 389)'})
+    E.SubElement(belt,tag('path'),{
+        'd':'M199 385 Q207 380 214 389 L209 397 199 395Z M204 394 Q197 420 185 437 L195 441 Q208 420 210 395Z M210 394 Q220 416 218 430 L226 428 Q227 407 215 391Z',
+        'fill':'#9d8564','stroke':'#62513e','stroke-width':'1.4'})
+    E.SubElement(belt,tag('path'),{
+        'd':'M204 399 Q200 419 191 433 M216 399 Q222 413 222 425',
+        'fill':'none','stroke':'#c2a77d','stroke-width':'1.1'})
     groups['son_far-arm'].set('transform',f'rotate({-8*swing:.3f} 270 270)')
     # Brief, asymmetrical blinks; replace eye whites, pupils and glints
     # together, keeping eyebrows and facial contours intact.
