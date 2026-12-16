@@ -381,6 +381,16 @@ def frame(t):
             d=f'M{hx-9} {hy+25} Q{kx-10} {ky} {ax-7} {ay-8}')
         E.SubElement(legs,tag('path'),fill='#74513c',
             d=f'M{ax-15} {ay-4} Q{ax-23} {ay+8} {ax-40} {ay+12} Q{ax-46} {ay+17} {ax-28} {ay+17} L{ax+15} {ay+17} Q{ax+22} {ay+13} {ax+16} {ay-4} Z')
+    # The trailing hem responds to the alternating stride and settles at contact.
+    # Keep this detail inside the actor's local coordinate system.
+    hem=E.SubElement(legs,tag('g'),opacity='.8')
+    flutter=walk*5*(1-embrace)
+    E.SubElement(hem,tag('path'),fill='none',stroke='#62594b',
+        d=f'M207 510 Q240 {519+flutter:.2f} 273 510',
+        **{'stroke-width':'2','stroke-linecap':'round'})
+    E.SubElement(hem,tag('path'),fill='none',stroke='#b4a083',
+        d=f'M209 514 Q240 {523+flutter:.2f} 271 514',
+        **{'stroke-width':'1.3','stroke-linecap':'round'})
     # Original portrait faces right; mirror it toward the father.
     head=group(son,'head')
     study=load('son-expression-study.svg')
