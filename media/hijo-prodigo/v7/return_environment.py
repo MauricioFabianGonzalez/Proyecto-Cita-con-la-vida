@@ -99,6 +99,23 @@ def environment(t):
             angle = foliage_rng.uniform(-65,65)
             E.SubElement(g, tag('ellipse'), {'cx':f'{lx:.2f}','cy':f'{ly:.2f}','rx':f'{foliage_rng.uniform(3,8):.2f}','ry':f'{foliage_rng.uniform(1.4,3.1):.2f}','transform':f'rotate({angle:.1f} {lx:.2f} {ly:.2f})','fill':foliage_rng.choice(('#777b50','#92956a','#a9a77a','#59674d','#c1b78a')),'opacity':'.85'})
 
+    # Two distant swallows: original three-pose wing artwork, staggered
+    # flight cycles and curved world-space trajectories above the settlement.
+    birds = E.SubElement(far, tag('g'), id='distant_swallow_flight', opacity='.62')
+    for i in range(2):
+        bird = layer('distant-swallow.svg', f'flight_{i}_')
+        bird.set('width', '34')
+        bird.set('height', '17')
+        bird.set('x', f'{145 + 49*t - 46*i:.3f}')
+        bird.set('y', f'{365 - 11*t + 19*i + 7*math.sin(t*1.4-i):.3f}')
+        phase = int((t*7 + i*1.7) % 4)
+        pose = ('up', 'level', 'down', 'level')[phase]
+        wing = next(bird.iter(tag('use')))
+        href = '{http://www.w3.org/1999/xlink}href'
+        wing.set(href, f'#flight_{i}_{pose}')
+        wing.attrib.pop('href', None)
+        birds.append(bird)
+
     dust = layer('return-dust-overlay.svg','dust_')
     for i,e in enumerate(dust.iter(tag('ellipse'))):
         x=float(e.get('cx','0')); y=float(e.get('cy','0'))
