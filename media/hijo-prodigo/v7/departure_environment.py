@@ -24,6 +24,14 @@ def frame(t):
     # A soft, fixed threshold shadow provides a contact plane for actors.
     shadow=E.Element(tag('path'),{'d':'M75 750 L228 700 L344 738 L176 805 Z','fill':'#594738','opacity':'.17'})
     camera.append(shadow)
+    # Original household pottery and basket, anchored beside the left wall.
+    # Keep the same world transform as the architecture, behind the actor.
+    props=layer('departure-courtyard-props.svg','court_props_')
+    props.set('x','-12')
+    props.set('y','632')
+    props.set('width','160')
+    props.set('height','116')
+    camera.append(props)
     return scene
 
 if __name__=='__main__':
