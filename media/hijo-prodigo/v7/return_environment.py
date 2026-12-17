@@ -113,6 +113,12 @@ def environment(t):
         original = e.get('transform','')
         e.set('transform', original + f' rotate({2.8*math.sin(2.1*t+i*.37):.3f})')
     near.append(wheat)
+    # Independent near-camera grass bank. Keep its roots below the frame
+    # and use a small wind shear around the ground line, not a sliding root.
+    grass = E.SubElement(near, tag('g'), id='wild_grass_bank',
+        transform=f'translate({-10*u:.3f} 0) translate(0 1280) skewX({1.3*math.sin(1.7*t):.3f}) translate(0 -1280)',
+        opacity='.86')
+    grass.append(layer('foreground-wild-grass.svg','wildgrass_'))
     return scene
 
 def insert_actor(scene, actor):
