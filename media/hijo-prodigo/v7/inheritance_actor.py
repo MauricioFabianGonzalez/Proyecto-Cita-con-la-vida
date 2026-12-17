@@ -15,6 +15,13 @@ def frame(t):
     release=ease((t-3.1)/1.3)
     scene=E.Element(tag('svg'),width='720',height='1280',viewBox='0 0 720 1280')
     scene.append(layer('background_interior_inheritance_v1.svg','room_'))
+    # Warm window light is behind the actors; dust drifts without flicker.
+    light=layer('inheritance-window-light.svg','light_')
+    for i,e in enumerate(light.iter(tag('circle'))):
+        x=float(e.get('cx')); y=float(e.get('cy'))
+        e.set('cx',f'{x+3*t+2*math.sin(t+i):.3f}')
+        e.set('cy',f'{y-1.8*t+2*math.cos(t*.8+i):.3f}')
+    scene.append(light)
     actors=[]
     for name,prefix,x,s in [('father-reaching-study.svg','dad_',28,.79),('son-returning-study.svg','son_',340,.76)]:
         a=layer(name,prefix)
