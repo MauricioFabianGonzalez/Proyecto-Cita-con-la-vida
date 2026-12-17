@@ -87,6 +87,26 @@ def frame(t):
     gaze = max(0., min(1., (t-3.1)/2.1))
     gaze = gaze*gaze*(3-2*gaze)
     head.set('transform',f'rotate({2*math.sin(phase+.5)-5*gaze:.3f} 220 230)')
+    # Warm reflected light on the travel-worn tunic, with irregular
+    # brush-like strokes anchored to the articulated torso.
+    reflected = E.SubElement(torso,tag('g'),{'stroke-linecap':'round','fill':'none'})
+    for d, color, width, opacity in (
+        ('M176 300 Q170 322 174 343','#b6ad83',2.1,.45),
+        ('M178 396 Q174 420 173 436','#b9a17a',1.7,.48),
+        ('M170 453 Q166 479 160 493','#c4a77d',2.4,.40),
+        ('M193 503 Q198 488 199 476','#c2b394',1.2,.34),
+        ('M274 409 Q280 442 281 460','#182f35',2.2,.42),
+        ('M233 425 Q237 448 233 467','#91a39a',1.4,.40),
+    ):
+        E.SubElement(reflected,tag('path'),{'d':d,'stroke':color,
+            'stroke-width':str(width),'opacity':str(opacity)})
+    # Recognition changes the mouth from a tense line to a slightly
+    # relaxed expression, preserving the established facial landmarks.
+    for feature in list(head):
+        d = feature.get('d','')
+        if d.startswith('M198 153 Q195 165'):
+            feature.set('d',d.replace('M186 194 Q200 187 215 192',
+                f'M186 194 Q200 {187+7*gaze:.3f} 215 {192-2*gaze:.3f}'))
     scale = .70 + .025*t
     x = 355-22*t
     y = 970-678*scale-3*(1-math.cos(2*phase))
