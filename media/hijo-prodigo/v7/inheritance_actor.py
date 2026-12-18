@@ -62,6 +62,25 @@ def frame(t):
     prop.set('width','720'); prop.set('height','1280')
     g=E.SubElement(scene,tag('g'),transform=f'translate({x} {y+22}) scale(.23) translate(-350 -722)')
     g.append(prop)
+    # Foreground fingers from the original contact study: retain the existing
+    # sleeves and arm silhouettes, but paint the grip above the leather.
+    # The study's palm paths are in 600x360 coordinates.
+    study=layer('inheritance-hand-contact-study.svg','grip_')
+    group=next(e for e in study if e.tag==tag('g'))
+    paths=list(group)
+    for defs in study.findall(tag('defs')):
+        scene.append(defs)
+    for who,indices,anchor,alpha in (
+        ('father',(4,5),(296,213),1-release),
+        ('son',(7,8),(326,141),blend)):
+        if alpha<=0: continue
+        import copy
+        # Keep the father's palm under the bag and the son's fingers at its tie.
+        offset=34 if who=='father' else 3
+        grip=E.SubElement(scene,tag('g'),transform=f'translate({x} {y+offset}) scale(.23) translate({-anchor[0]} {-anchor[1]})',opacity=f'{alpha:.4f}',stroke='#674735', **{'stroke-width':'2.5','stroke-linejoin':'round','stroke-linecap':'round'})
+        # Copy only skin and finger lines, not the study's bag or sleeves.
+        for index in indices:
+            grip.append(copy.deepcopy(paths[index]))
     return scene
 
 if __name__=='__main__':
