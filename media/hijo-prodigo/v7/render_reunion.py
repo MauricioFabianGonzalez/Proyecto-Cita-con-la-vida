@@ -298,17 +298,28 @@ def frame(t):
         contact.set('x',f'{x-54:.3f}'); contact.set('y','791')
         contact.set('opacity',f'{1-lift*.07:.3f}')
         scene.append(contact)
-    # Small dust puffs follow the alternating footfalls, not the camera.
+    # Painted footfall dust: each impact stays anchored in world space.
     for step in range(5):
         impact=.35+step/1.5
         age=t-impact
-        if 0<=age<.55:
+        if 0<=age<.65:
             at=smooth((impact-.35)/2.85)
             foot=385-104*at+(-1 if step%2 else 1)*12
-            for k in range(6):
-                E.SubElement(scene,tag('ellipse'),cx=f'{foot+(k-2.5)*age*17:.2f}',
-                             cy=f'{810-age*(8+k*2):.2f}',rx=f'{1+age*5:.2f}',ry=f'{.6+age*2:.2f}',
-                             fill='#d9bc8a',opacity=f'{.22*(1-age/.55):.3f}')
+            dust=load('reunion-dust-footfall.svg')
+            ident=f'footfall_{step}_dust'
+            group(dust,'dust').set('id',ident)
+            for e in dust.iter():
+                if e.get('fill')=='url(#dust)': e.set('fill','url(#'+ident+')')
+            fade=(1-age/.65)**2
+            group(dust,'ground').set('opacity',str(.35*fade))
+            group(dust,'low').set('opacity',str(.8*fade))
+            group(dust,'lift').set('opacity',str(fade*smooth(age/.12)))
+            group(dust,'lift').set('transform',f'translate({age*9:.2f} {-age*24:.2f})')
+            group(dust,'grains').set('opacity',str(.48*fade))
+            group(dust,'grains').set('transform',f'translate({age*15:.2f} {-age*32:.2f})')
+            dust.set('width','72'); dust.set('height','30')
+            dust.set('x',str(foot-36)); dust.set('y','786')
+            scene.append(dust)
     father=load('father-reaching-study.svg')
     son=load('son-returning-study.svg')
     rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
