@@ -322,6 +322,18 @@ def frame(t):
             scene.append(dust)
     father=load('father-reaching-study.svg')
     son=load('son-returning-study.svg')
+    # Sample the original cloth in actor coordinates, behind the reaching arm.
+    from mantle_sampler import sample_mantle
+    mantle=sample_mantle(t)
+    mantle.set('width','360'); mantle.set('height','480')
+    for e in mantle.iter():
+        if e.get('id'): e.set('id','mantle_'+e.get('id'))
+        if e.get('fill')=='url(#cloth)': e.set('fill','url(#mantle_cloth)')
+    arm=group(father,'reaching-arm')
+    torso=next(e for e in father.iter() if arm in list(e))
+    drape=E.Element(tag('g'),transform='translate(75 192) scale(.78)')
+    drape.append(mantle)
+    torso.insert(list(torso).index(arm),drape)
     rotate(father,'reaching-arm',-18*(1-approach)-12*embrace,275,278)
     # Use the original three-quarter expression study as the articulated
     # head, retaining the existing body, neck and shoulder silhouette.
