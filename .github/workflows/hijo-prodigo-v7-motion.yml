@@ -1,0 +1,42 @@
+name: Hijo prodigo V7 motion study
+on:
+  push:
+    branches: [media/hijo-prodigo-v7-illustrated]
+    paths:
+      - 'media/hijo-prodigo/v7/**'
+      - '.github/workflows/hijo-prodigo-v7-motion.yml'
+permissions:
+  contents: read
+concurrency:
+  group: hijo-prodigo-v7-motion
+  cancel-in-progress: false
+jobs:
+  motion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libcairo2
+          python -m pip install cairosvg
+      - working-directory: media/hijo-prodigo/v7
+        run: |
+          python render_reunion.py
+          ffmpeg -v error -i reunion-motion-study.mp4 -f null -
+          mkdir -p review
+          for t in 0 2 4 5; do
+            ffmpeg -v error -ss "$t" -i reunion-motion-study.mp4 -frames:v 1 "review/frame-$t.png"
+          done
+          ffprobe -v error -show_streams -show_format -of json reunion-motion-study.mp4 > review/probe.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-motion-study
+          path: |
+            media/hijo-prodigo/v7/reunion-motion-study.mp4
+            media/hijo-prodigo/v7/review/
+          if-no-files-found: error
+          retention-days: 14
