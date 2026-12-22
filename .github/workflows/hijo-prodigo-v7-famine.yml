@@ -1,0 +1,34 @@
+name: V7 famine preview
+on:
+  pull_request:
+    paths:
+      - 'media/hijo-prodigo/v7/famine_*.py'
+      - 'media/hijo-prodigo/v7/render_famine_preview.py'
+      - 'media/hijo-prodigo/v7/assets/*famine*.svg'
+      - '.github/workflows/hijo-prodigo-v7-famine.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v7-famine-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.event.pull_request.number == 5 && github.head_ref == 'media/hijo-prodigo-v7-illustrated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libcairo2
+          python -m pip install cairosvg==2.7.1
+      - run: python media/hijo-prodigo/v7/render_famine_preview.py "${{ runner.temp }}/v7-famine/famine.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-famine-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/v7-famine/
+          if-no-files-found: error
+          retention-days: 14
