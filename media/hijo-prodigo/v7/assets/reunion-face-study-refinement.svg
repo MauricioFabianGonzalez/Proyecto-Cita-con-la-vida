@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="320" viewBox="0 0 600 320">
+<defs><linearGradient id="skin" x2=".7" y2="1"><stop stop-color="#e9b58a"/><stop offset="1" stop-color="#bd805f"/></linearGradient></defs>
+<!-- Original profile studies, transparent, facing inward; not yet rigged. -->
+<g id="father" transform="translate(45 18)" stroke="#685344" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#b7ada0" d="M45 153 Q19 120 29 75 Q39 25 90 20 Q147 10 166 60 L155 103 53 166Z"/>
+<path fill="url(#skin)" d="M55 70 Q94 74 139 48 Q151 62 151 88 L155 103 169 120 Q172 125 159 129 L157 140 Q162 147 154 151 Q157 167 139 174 L119 184 115 215 70 209 75 173 Q44 151 44 119 Q30 101 42 91 Q50 85 57 99Z"/>
+<path fill="#c8bfb0" d="M56 122 Q67 139 81 145 Q109 159 139 143 L154 141 Q163 170 143 190 Q123 213 96 198 Q67 184 59 155Z"/>
+<path fill="none" d="M118 97 Q130 90 141 97 M122 109 Q133 116 143 108 M135 139 Q146 143 153 139 M43 105 Q50 97 54 111"/>
+<g stroke="#93877b" fill="none" stroke-width="1.5"><path d="M40 78 Q63 37 115 33 M42 88 Q82 52 136 44 M72 151 Q83 182 108 193 M91 159 Q104 184 123 190 M112 158 Q123 175 138 178"/></g>
+</g>
+<g id="son" transform="translate(515 12) scale(-1 1)" stroke="#61473b" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#skin)" d="M50 78 Q67 39 117 42 Q151 46 154 88 L155 105 170 122 Q172 128 158 132 L158 143 Q164 149 154 154 Q155 174 137 183 L116 188 112 223 65 213 76 176 Q52 158 50 126 Q34 128 34 109 Q35 92 50 99Z"/>
+<path fill="#44312a" d="M39 100 Q18 66 42 35 Q67 4 108 15 Q145 8 164 45 Q172 65 153 91 L145 63 Q118 83 83 69 Q74 98 55 111 L49 99Z"/>
+<path fill="none" d="M119 99 Q130 94 143 100 M122 112 Q132 119 143 111 M137 149 Q147 153 155 148 M42 110 Q48 102 52 115"/>
+<g stroke="#765344" stroke-width="1.6" fill="none"><path d="M36 69 Q65 23 117 29 M48 83 Q85 38 143 44 M72 65 Q112 47 147 54"/></g>
+<path fill="#ad7058" stroke="none" opacity=".3" d="M105 126 Q124 116 138 130 Q129 143 109 139Z"/>
+</g></svg>

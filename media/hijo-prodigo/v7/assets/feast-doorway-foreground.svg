@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<title>Feast doorway — original painted foreground plane</title>
+<defs><linearGradient id="stone" x2="1" y2=".3"><stop stop-color="#59453e"/><stop offset=".55" stop-color="#a17b59"/><stop offset="1" stop-color="#d9aa72"/></linearGradient><linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="#783f32"/><stop offset=".5" stop-color="#c17b50"/><stop offset="1" stop-color="#713c34"/></linearGradient></defs>
+<g id="arch" fill="url(#stone)" stroke="#70513f" stroke-width="2"><path d="M0 0H720V154Q620 86 537 75Q360 22 183 75Q80 105 0 238Z"/><path d="M0 170Q46 136 91 120L75 1280H0Z"/><path d="M720 130Q678 103 637 91L658 1280H720Z"/></g>
+<g fill="none" stroke="#e4b981" opacity=".45" stroke-width="3"><path d="M0 305L80 291M0 457L79 445M0 612L77 601M0 768L77 757M0 927L76 911M0 1092L75 1077M641 282L720 298M644 442L720 459M647 605L720 622M650 765L720 782M653 925L720 943M655 1090L720 1109"/></g>
+<g id="hanging-cloth"><path d="M0 65Q100 101 187 61Q151 167 106 225Q76 286 55 389Q31 340 0 366Z" fill="url(#cloth)" stroke="#704437" stroke-width="2"/><g fill="none" stroke="#e4a46d" stroke-width="3" opacity=".6"><path d="M24 82Q98 144 55 337M71 91Q126 130 94 229M123 84Q146 115 124 174"/></g><path d="M0 360Q29 334 55 389" fill="none" stroke="#e4b77c" stroke-width="6"/></g>
+<g id="floor-shadow" fill="#563e35" opacity=".22"><path d="M0 1190Q165 1211 280 1280H0ZM720 1178Q560 1211 465 1280H720Z"/></g></svg>

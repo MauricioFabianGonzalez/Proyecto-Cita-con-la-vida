@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">
+<defs><linearGradient id="cloth" x2=".8" y2="1"><stop stop-color="#e8d4a5"/><stop offset=".55" stop-color="#b79a70"/><stop offset="1" stop-color="#76634e"/></linearGradient><linearGradient id="skin" x2=".7" y2="1"><stop stop-color="#e9bd91"/><stop offset=".65" stop-color="#c28c68"/><stop offset="1" stop-color="#93604c"/></linearGradient></defs>
+<!-- Separate transparent foreground overlay: father's bent sleeve and hand resting on son's back. -->
+<g stroke="#665344" stroke-width="2.2" stroke-linejoin="round">
+<path fill="url(#cloth)" d="M32 38 Q71 17 112 48 Q146 91 163 145 Q184 178 235 198 L277 211 Q285 247 260 282 Q208 283 155 254 Q104 229 73 183 Q42 138 32 38Z"/>
+<path fill="#9e805e" stroke="none" opacity=".65" d="M54 76 Q82 154 131 204 Q174 250 259 270 L260 282 Q181 284 124 240 Q66 196 54 76Z"/>
+<path fill="none" stroke="#8b7357" d="M81 58 Q95 119 130 158 M108 178 Q154 229 215 244 M173 187 Q209 216 253 222"/>
+<path fill="#d7c19b" d="M247 205 Q269 203 285 217 L278 268 Q264 283 247 279 Q263 246 247 205Z"/>
+<path fill="url(#skin)" d="M280 220 Q301 207 320 213 L350 226 Q359 231 354 238 Q350 242 337 238 L318 232 L360 249 Q369 254 363 261 Q358 265 346 261 L315 249 L354 270 Q361 277 353 282 Q348 285 337 279 L308 264 L335 285 Q343 293 335 298 Q329 301 317 292 L290 274 Q279 266 273 253Z"/>
+<path fill="none" stroke="#9a6752" stroke-width="1.3" d="M292 232 Q303 239 305 252 M284 247 Q294 252 296 264 M327 230 L337 234 M339 252 L349 256 M330 271 L340 276"/>
+<path fill="#f1c9a1" stroke="none" opacity=".55" d="M285 224 Q304 216 318 220 L340 229 Q312 224 295 235Z"/>
+</g></svg>

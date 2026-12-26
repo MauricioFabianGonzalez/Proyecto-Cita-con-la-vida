@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300">
+<defs><linearGradient id="skin" x2=".7" y2="1"><stop stop-color="#efc49b"/><stop offset=".55" stop-color="#ce946e"/><stop offset="1" stop-color="#9e604b"/></linearGradient><linearGradient id="cloth" x2="1" y2=".8"><stop stop-color="#e7d4ad"/><stop offset="1" stop-color="#a38b69"/></linearGradient></defs>
+<!-- Original pose study: father right hand, resting on son's shoulder; transparent background. -->
+<g stroke="#67483c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<path fill="url(#cloth)" d="M0 120 Q46 112 93 128 L139 150 119 226 Q59 239 0 220Z"/>
+<path fill="none" stroke="#9b8062" d="M5 140 Q63 137 112 163 M8 203 Q66 218 111 202"/>
+<path fill="url(#skin)" d="M112 151 Q143 144 168 129 Q190 115 211 105 Q228 97 246 103 L298 122 Q311 127 309 135 Q306 143 292 140 L249 131 277 149 322 168 Q334 175 329 184 Q325 190 313 185 L269 167 245 157 264 177 304 200 Q315 207 309 215 Q304 221 291 214 L252 194 230 181 244 201 272 223 Q281 231 275 238 Q269 244 258 236 L226 211 Q210 198 198 191 Q183 198 164 200 L124 216 Q117 183 112 151Z"/>
+<path fill="url(#skin)" d="M168 157 Q186 139 208 136 Q221 136 225 145 Q227 153 216 159 L194 172 Q185 185 166 188" />
+<g fill="none" stroke="#a16c55" stroke-width="1.5"><path d="M249 131 Q240 127 234 126 M245 157 Q237 152 230 150 M230 181 Q224 176 217 174 M278 173 l-5 8 M266 198 l-5 7 M246 216 l-5 5 M146 174 Q157 169 164 165"/></g>
+<g fill="none" stroke="#f4d0aa" stroke-width="2" opacity=".7"><path d="M190 121 Q215 107 238 111 M252 144 L288 158 M249 171 L283 190 M235 195 L257 215"/></g>
+</g></svg>
