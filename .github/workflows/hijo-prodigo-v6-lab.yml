@@ -1,0 +1,46 @@
+name: Hijo prodigo V6 - character laboratory
+on:
+  pull_request:
+    paths:
+      - 'media/hijo-prodigo/v6/**'
+      - '.github/workflows/hijo-prodigo-v6-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  portraits:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download only CC0 source assets and verify their Git blob hashes
+        run: |
+          mkdir -p v6-assets
+          base=https://raw.githubusercontent.com/makehumancommunity/mpfb2/master/src/mpfb/data
+          fetch() {
+            curl --fail --location --retry 3 "$base/$1" -o "v6-assets/$2"
+            test "$(git hash-object "v6-assets/$2")" = "$3"
+          }
+          fetch 3dobjs/base.obj base.obj d26635e9326e3cca30778fd7b9c00062b03cce09
+          fetch targets/macrodetails/caucasian-male-young.target.gz caucasian-male-young.target.gz a422546d7026c93e17f04679249f5c7e2d3b7800
+          fetch targets/macrodetails/caucasian-male-old.target.gz caucasian-male-old.target.gz f14d7c89660d73c12758623634c4d4f9d0160fb2
+          fetch targets/macrodetails/asian-male-young.target.gz asian-male-young.target.gz bdf5b7e7c91df84ef277e312d9809ee62475f2c4
+          fetch targets/macrodetails/asian-male-old.target.gz asian-male-old.target.gz e142a2b4327ff25a6b1b48b99d3e9f7db8de5ee8
+      - name: Install Blender software renderer
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y blender xvfb xauth libgl1-mesa-dri
+      - name: Render four character close-ups
+        run: |
+          mkdir -p v6-preview
+          xvfb-run -a blender -b -t 4 --python-exit-code 1 --python media/hijo-prodigo/v6/character_lab.py -- v6-assets v6-preview
+          test "$(find v6-preview -name '*.png' | wc -l)" -eq 4
+          cp media/hijo-prodigo/v6/MPFB_ASSETS_LICENSE.md v6-preview/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: V6-character-lab
+          path: v6-preview/
+          retention-days: 14
+          if-no-files-found: error
