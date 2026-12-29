@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+<defs><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#efc49a"/><stop offset="1" stop-color="#b77d60"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#e6d2a5"/><stop offset="1" stop-color="#a28a66"/></linearGradient></defs>
+<!-- Original close-up overlay: father's hand resting on son's shoulder. Transparent canvas. -->
+<path d="M0 278 Q75 202 160 189 L243 235 190 400H0Z" fill="url(#cloth)" stroke="#75634d" stroke-width="3"/>
+<path d="M144 203 Q180 187 211 168 Q245 140 283 134 L344 114 Q361 110 367 122 Q371 132 353 141 L307 161 392 139 Q409 136 413 149 Q416 161 398 167 L329 187 407 173 Q425 172 427 184 Q429 196 411 201 L333 216 391 214 Q407 215 406 228 Q405 240 387 241 L302 247 Q270 263 233 259 L191 279Z" fill="url(#skin)" stroke="#775445" stroke-width="3" stroke-linejoin="round"/>
+<g fill="none" stroke="#9a6852" stroke-width="2" stroke-linecap="round"><path d="M307 161 Q286 166 272 179 M329 187 Q303 191 290 200 M333 216 Q311 217 299 226 M224 195 Q245 181 267 186 M234 231 Q252 239 275 230 M182 212 Q199 229 202 248"/><path d="M351 122l8 1 M398 148l7 1 M411 183l7 1 M392 224l7 1" stroke="#f4d4b1"/></g>
+<g fill="none" stroke="#8e785a" stroke-width="3" opacity=".6"><path d="M12 310Q82 249 151 232 M37 365Q100 286 171 261 M108 400Q141 331 188 290"/></g>
+</svg>

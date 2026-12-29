@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240">
+<defs><linearGradient id="skin" x2=".8" y2="1"><stop stop-color="#e4b58a"/><stop offset="1" stop-color="#a66b4d"/></linearGradient><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#f3dfb5"/><stop offset="1" stop-color="#b49a70"/></linearGradient></defs>
+<!-- Father's reaching forearm, pivot 24,120; transparent background -->
+<g stroke="#614b3b" stroke-linejoin="round" stroke-linecap="round">
+<path d="M8 74 Q48 66 89 89 L153 109 Q163 124 151 151 L83 158 Q39 149 8 166Z" fill="url(#cloth)" stroke-width="2.5"/>
+<path d="M24 92 Q71 102 112 119 M22 147 Q65 130 105 143 M126 104 Q116 127 128 151" fill="none" stroke="#9d805b" stroke-width="2"/>
+<path d="M145 111 Q166 105 184 92 Q197 80 208 81 L249 63 Q258 61 260 67 Q261 73 252 79 L225 95 L275 81 Q286 80 286 87 Q286 93 277 96 L235 111 L284 105 Q295 105 294 113 Q293 119 282 121 L237 128 L273 131 Q283 133 280 140 Q278 145 267 144 L223 143 Q203 158 183 153 L150 147 Q157 128 145 111Z" fill="url(#skin)" stroke-width="2.2"/>
+<path d="M184 92 Q194 99 194 111 Q204 104 214 106 Q222 111 214 118 L202 130 M225 95 L218 99 M235 111 L226 115 M237 128 L227 130 M169 119 Q178 127 174 138" fill="none" stroke="#96654d" stroke-width="1.6"/>
+<path d="M152 115 Q169 114 182 103 M205 145 Q216 141 222 135" fill="none" stroke="#f2c49a" stroke-width="2" opacity=".75"/>
+</g></svg>

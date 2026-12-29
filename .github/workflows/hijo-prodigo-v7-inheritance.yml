@@ -1,0 +1,35 @@
+name: V7 inheritance preview
+on:
+  pull_request:
+    paths:
+      - 'media/hijo-prodigo/v7/inheritance_actor.py'
+      - 'media/hijo-prodigo/v7/render_inheritance_preview.py'
+      - 'media/hijo-prodigo/v7/assets/background_interior_inheritance_v1.svg'
+      - 'media/hijo-prodigo/v7/assets/inheritance-purse-prop-v1.svg'
+      - '.github/workflows/hijo-prodigo-v7-inheritance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: v7-inheritance-${{ github.event.pull_request.head.sha }}
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.event.pull_request.number == 5 && github.head_ref == 'media/hijo-prodigo-v7-illustrated'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg libcairo2
+          python -m pip install cairosvg==2.7.1
+      - run: python media/hijo-prodigo/v7/render_inheritance_preview.py "${{ runner.temp }}/v7-inheritance/inheritance.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v7-inheritance-${{ github.event.pull_request.head.sha }}
+          path: ${{ runner.temp }}/v7-inheritance/
+          if-no-files-found: error
+          retention-days: 14

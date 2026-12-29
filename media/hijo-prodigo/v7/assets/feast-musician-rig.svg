@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+<title>Original feast musician, articulated frame drum player</title>
+<g id="musician" transform="translate(540 750)">
+<ellipse cx="0" cy="190" rx="70" ry="14" fill="#41363b" opacity=".35"/>
+<path d="M-38 70Q-55 125-57 178L-15 181 3 112 20 181 59 179 40 70" fill="#695348" stroke="#473b38" stroke-width="3"/>
+<path d="M-57 177Q-72 184-70 192L-15 192-15 178M20 179L20 192 73 192Q76 183 59 178" fill="#453a35"/>
+<path d="M-31-55Q-57-38-52 18L-42 91Q0 107 47 88L51-17Q46-45 24-55" fill="#b78250" stroke="#654b3e" stroke-width="3"/>
+<path d="M-40 52Q0 66 48 51L47 66Q0 79-40 65Z" fill="#79554a"/>
+<path d="M-20-66L-19-42Q0-29 20-44L19-66" fill="#b87957"/>
+<path d="M-32-107Q-36-135-7-145Q25-151 37-122L31-86Q20-62 0-65Q-25-70-32-107" fill="#c58d65" stroke="#65473c" stroke-width="2"/>
+<path d="M-34-105Q-48-137-20-151Q15-166 38-137L37-115Q18-134-3-131L-24-113-25-91Z" fill="#493b37"/>
+<path d="M-18-107Q-10-112-3-107M12-109Q20-113 26-108M4-104L0-92 7-91M-5-80Q7-75 17-83" fill="none" stroke="#69483d" stroke-width="2.5" stroke-linecap="round"/>
+<g id="support-arm"><path d="M-43-32Q-69-21-65 12L-35 45 1 28" fill="none" stroke="#a66e46" stroke-width="24" stroke-linecap="round"/><path d="M-35 45L1 28" stroke="#c58d65" stroke-width="15" stroke-linecap="round"/></g>
+<g id="drum" transform="translate(15 23) rotate(-18)"><ellipse rx="47" ry="59" fill="#79503b" stroke="#503c35" stroke-width="4"/><ellipse rx="40" ry="51" fill="#d8b481" stroke="#a47b55" stroke-width="3"/><path d="M-23-36Q10-49 29-23M-28 27Q0 44 22 32" fill="none" stroke="#efd3a0" stroke-width="3" opacity=".6"/></g>
+<g id="striking-upper" transform="translate(40 -30)"><path d="M0 0Q24 12 27 42" fill="none" stroke="#bd8957" stroke-width="23" stroke-linecap="round"/><g id="striking-forearm" transform="translate(27 42)"><path d="M0 0Q-15-15-37-28" fill="none" stroke="#c58d65" stroke-width="14" stroke-linecap="round"/><path d="M-35-25Q-48-34-51-41M-38-28L-48-45M-35-29L-42-46" fill="none" stroke="#c58d65" stroke-width="4" stroke-linecap="round"/></g></g>
+<path d="M-28-34Q-15-4-20 42M30-38Q19-9 25 4M-25 75L-31 88M22 74L30 87" fill="none" stroke="#e2ad70" stroke-width="3" opacity=".6"/>
+</g></svg>

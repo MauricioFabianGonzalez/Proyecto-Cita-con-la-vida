@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1280" viewBox="0 0 720 1280">
+<title>Famine pen — original articulated pig study</title>
+<defs>
+<linearGradient id="hide" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b99a80"/><stop offset=".55" stop-color="#92745f"/><stop offset="1" stop-color="#675348"/></linearGradient>
+<g id="pig-body"><path d="M-88 -34 Q-83 -81 -24 -86 Q37 -96 73 -55 Q91 -20 65 4 Q20 26 -45 9 Q-86 5 -88 -34Z" fill="url(#hide)" stroke="#58483e" stroke-width="2.5"/><path d="M-66 -56 Q-20 -83 30 -67 M-60 -48 Q-35 -65 -12 -64 M12 5 Q39 4 56 -8" fill="none" stroke="#d0ae8c" stroke-width="2" opacity=".55" stroke-linecap="round"/></g>
+<g id="pig-head"><path d="M-8 -40 Q-29 -63 -41 -48 L-35 -21 Q-53 -4 -42 14 L-65 24 Q-72 39 -52 43 L-20 38 Q9 30 12 5 Q14 -24 -8 -40Z" fill="url(#hide)" stroke="#58483e" stroke-width="2.5"/><path d="M-34 -42 Q-20 -39 -20 -23 L-33 -27Z" fill="#78594f"/><path d="M-64 25 Q-48 21 -43 33 Q-45 44 -59 42 Q-72 40 -64 25Z" fill="#b58d7b"/><ellipse cx="-58" cy="33" rx="2.5" ry="3" fill="#60483f"/><path d="M-36 -3 Q-29 -9 -23 -3" stroke="#493a32" stroke-width="2.4" fill="none"/><circle cx="-29" cy="-2" r="2" fill="#392e28"/></g>
+<g id="pig-leg"><path d="M-10 -8 Q-7 14 -12 29 L-15 40 L3 40 Q8 17 10 -8Z" fill="#806450" stroke="#58483e" stroke-width="2"/><path d="M-15 36 L4 36 L3 43 L-15 43Z" fill="#4f453c"/></g>
+</defs>
+<g id="pig" transform="translate(520 835) scale(.85)">
+<ellipse cx="0" cy="45" rx="107" ry="15" fill="#44382d" opacity=".22"/>
+<g id="far-legs" opacity=".78"><use href="#pig-leg" x="-50" y="0"/><use href="#pig-leg" x="51" y="0"/></g>
+<use href="#pig-body"/>
+<g id="near-legs"><use href="#pig-leg" x="-65" y="4"/><use href="#pig-leg" x="57" y="4"/></g>
+<g id="rooting-head" transform="translate(-70 -20) rotate(-12)"><use href="#pig-head"/></g>
+<path id="tail" d="M77 -44 Q101 -61 104 -45 Q106 -31 96 -36 Q90 -43 100 -48" fill="none" stroke="#785d4d" stroke-width="4" stroke-linecap="round"/>
+</g></svg>
